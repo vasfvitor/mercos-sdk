@@ -2,7 +2,7 @@
 
 This project follows [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.7.0 - 2026-12-21
 
 - A `FormData` body goes out as `multipart/form-data`, in the generic methods. Invoices
   (`POST` and `PUT` on `/v2/nota_fiscal`) take only that, and now work through the SDK. Their types
