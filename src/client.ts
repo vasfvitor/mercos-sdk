@@ -8,7 +8,7 @@ import {
   type MercosAttempt,
   type SleepLike,
 } from "./http.ts";
-import { crud, readOnly } from "./resources/base.ts";
+import { byIntegrationCode, crud, readOnly } from "./resources/base.ts";
 import type {
   CategoriasResource,
   ClientesResource,
@@ -113,7 +113,7 @@ export function createMercos(options: MercosOptions): Mercos {
 
   const client: Mercos = {
     pedidos: pedidos(http),
-    clientes: crud(http, PATHS.clientes),
+    clientes: { ...crud(http, PATHS.clientes), ...byIntegrationCode(http, PATHS.clientes) },
     produtos: produtos(http),
     tabelasPreco: readOnly(http, PATHS.tabelasPreco),
     produtosTabelaPreco: readOnly(http, PATHS.produtosTabelaPreco),

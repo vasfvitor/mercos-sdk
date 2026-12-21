@@ -2,7 +2,14 @@ import type { StatusFaturamento, StatusPedido } from "../enums.ts";
 import { MercosError, type MercosErrorKind } from "../errors.ts";
 import type { CallOptions, Http } from "../http.ts";
 import type { Pedido, PedidoInput, PedidoUpdate } from "../types.ts";
-import { type CrudResource, crud, type DivisaoFilters, post } from "./base.ts";
+import {
+  byIntegrationCode,
+  type CrudResource,
+  crud,
+  type DivisaoFilters,
+  type IntegrationCodeAccess,
+  post,
+} from "./base.ts";
 import { PATHS } from "./paths.ts";
 
 export type PedidoFilters = DivisaoFilters & {
@@ -21,7 +28,8 @@ export interface PedidoCreated {
 }
 
 export interface PedidosResource
-  extends Omit<CrudResource<Pedido, PedidoInput, PedidoUpdate, PedidoFilters>, "create"> {
+  extends Omit<CrudResource<Pedido, PedidoInput, PedidoUpdate, PedidoFilters>, "create">,
+    IntegrationCodeAccess<Pedido, PedidoUpdate> {
   create(pedido: PedidoInput, options?: CallOptions): Promise<PedidoCreated>;
   /**
    * Creates the order and reads it back through the list. The response to the create has no total,
@@ -36,6 +44,7 @@ export function pedidos(http: Http): PedidosResource {
   const base = crud<Pedido, PedidoInput, PedidoUpdate, PedidoFilters>(http, PATHS.pedidos);
   return {
     ...base,
+    ...byIntegrationCode<Pedido, PedidoUpdate>(http, PATHS.pedidos),
     async createAndRead(pedido, options) {
       // The hour of slack covers a caller's clock that runs ahead of the one at Mercos.
       const since = new Date(Date.now() - 3_600_000);

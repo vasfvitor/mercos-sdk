@@ -24,7 +24,7 @@ export interface MercosAttempt {
   method: string;
   /** The path as sent: "/v2/pedidos/55". */
   path: string;
-  /** The path with each numeric segment as "{id}": "/v2/pedidos/{id}". */
+  /** The path with each numeric segment, and an integration code, as "{id}": "/v2/pedidos/{id}". */
   route: string;
   /** 1 for the first try of a call. */
   attempt: number;
@@ -163,7 +163,7 @@ export function createHttp(config: HttpConfig): Http {
     let transientFailures = 0;
     /** The wait before the next try of a read, in seconds. Absent when the tries ran out. */
     const transientWait = () => (transientFailures < transientRetries ? 2 ** transientFailures++ : undefined);
-    const route = path.replace(/\/\d+(?=\/|$)/g, "/{id}");
+    const route = path.replace(/\/integracao\/[^/]+$/, "/integracao/{id}").replace(/\/\d+(?=\/|$)/g, "/{id}");
 
     for (let retries = 0, attempt = 1; ; attempt++) {
       if (config.minIntervalMs > 0) {
@@ -249,7 +249,7 @@ export function createHttp(config: HttpConfig): Http {
           text,
           body: data,
           // Mercos blocks the read of one record in production, so the error carries a hint about that.
-          readByIdInProduction: config.production && method === "GET" && /\/\d+$/.test(path),
+          readByIdInProduction: config.production && method === "GET" && route.endsWith("/{id}"),
           ...(retryAfterSeconds === undefined ? {} : { retryAfterSeconds }),
           limits: { maxRetries: config.maxRetries, maxWaitSeconds: config.maxWaitSeconds },
         });

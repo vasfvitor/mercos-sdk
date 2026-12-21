@@ -3,13 +3,16 @@ import type { CallOptions, Http } from "../http.ts";
 import type { AjusteEstoque } from "../types.ts";
 import { PATHS } from "./paths.ts";
 
-const BATCH_LIMIT = 300;
+const BATCH_LIMIT = 5000;
 
 export interface EstoqueResource {
-  /** Sets the balance: after the call, the product's stock equals `novo_saldo`. */
+  /**
+   * Sets the balance: after the call, the product's stock equals `novo_saldo`. In accounts with
+   * several warehouses, `estoque_id` picks one; without it, the default warehouse takes the change.
+   */
   adjust(ajuste: AjusteEstoque, options?: CallOptions): Promise<void>;
   /**
-   * Returns the adjustments as the API echoes them. Mercos takes at most 300 per request, and one
+   * Returns the adjustments as the API echoes them. Mercos takes at most 5,000 per request, and one
    * bad adjustment cancels the whole batch.
    */
   adjustMany(ajustes: readonly AjusteEstoque[], options?: CallOptions): Promise<AjusteEstoque[]>;

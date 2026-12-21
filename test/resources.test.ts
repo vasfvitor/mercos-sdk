@@ -150,9 +150,51 @@ test("StatusPedido compares directly with the status the API returns, which is a
   assert.equal(StatusPedido.Orcamento, "1");
 });
 
-test("estoque.adjustMany refuses more than 300 adjustments before any request", async () => {
+test("estoque.adjustMany takes 5,000 adjustments, and refuses one more before any request", async () => {
+  const ajustes = Array.from({ length: 5001 }, (_, index) => ({ produto_id: index + 1, novo_saldo: 1 }));
+  const full = fake([{ status: 200, body: [] }]);
+  await full.mercos.estoque.adjustMany(ajustes.slice(0, 5000));
+  assert.equal(full.calls.length, 1);
+
+  const over = fake([]);
+  await assert.rejects(over.mercos.estoque.adjustMany(ajustes), rejectsWith("config"));
+  assert.equal(over.calls.length, 0);
+});
+
+test("pedidos reads and updates by integration code, with the code percent-encoded", async () => {
+  const order = fixture("get_v2_pedidos_id").responses["200"];
+  const { mercos, calls } = fake([{ body: order }, { body: { id: 2156586 } }]);
+
+  assert.deepEqual(await mercos.pedidos.getByIntegrationCode("ped-ação 1"), order);
+  await mercos.pedidos.updateByIntegrationCode("ped-ação 1", { observacoes: "x" });
+
+  assert.equal(calls[0]!.method, "GET");
+  assert.equal(calls[0]!.url.pathname, "/api/v2/pedidos/integracao/ped-a%C3%A7%C3%A3o%201");
+  assert.equal(calls[1]!.method, "PUT");
+  assert.equal(calls[1]!.url.pathname, "/api/v2/pedidos/integracao/ped-a%C3%A7%C3%A3o%201");
+  assert.deepEqual(calls[1]!.body, { observacoes: "x" });
+});
+
+test("clientes and produtos read by integration code on their v1 routes", async () => {
+  const { mercos, calls } = fake([{ body: {} }, { body: {} }]);
+  await mercos.clientes.getByIntegrationCode("CLI-7");
+  await mercos.produtos.updateByIntegrationCode("SKU 9", { nome: "Novo", preco_tabela: 10 });
+  assert.deepEqual(
+    calls.map((call) => `${call.method} ${call.url.pathname}`),
+    ["GET /api/v1/clientes/integracao/CLI-7", "PUT /api/v1/produtos/integracao/SKU%209"],
+  );
+});
+
+test("an integration code that can't go in the path is refused before any request", async () => {
   const { mercos, calls } = fake([]);
-  const ajustes = Array.from({ length: 301 }, (_, index) => ({ produto_id: index + 1, novo_saldo: 1 }));
-  await assert.rejects(mercos.estoque.adjustMany(ajustes), rejectsWith("config"));
+  await assert.rejects(mercos.pedidos.getByIntegrationCode(""), rejectsWith("config"));
+  await assert.rejects(mercos.pedidos.getByIntegrationCode("  "), rejectsWith("config"));
+  // The URL would resolve to the order list, and an update would go to the collection.
+  await assert.rejects(mercos.pedidos.getByIntegrationCode("."), rejectsWith("config"));
+  await assert.rejects(mercos.pedidos.updateByIntegrationCode("..", {}), rejectsWith("config"));
+  await assert.rejects(
+    mercos.clientes.updateByIntegrationCode("loja/7", {} as never),
+    rejectsWith("config", (error) => assert.match(error.message, /slash/)),
+  );
   assert.equal(calls.length, 0);
 });

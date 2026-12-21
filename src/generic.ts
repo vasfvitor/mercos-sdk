@@ -4,7 +4,7 @@ import { MercosError } from "./errors.ts";
 import type { paths } from "./generated/mercos.ts";
 import type { CallOptions, Http, MercosResponse, Query, RequestOptions } from "./http.ts";
 import { type ListOptions, paginate, paginatePages } from "./paginate.ts";
-import { type CrudResource, crud, type ListWithFilters, tryPost } from "./resources/base.ts";
+import { type CrudResource, crud, type ListWithFilters, pathSegment, tryPost } from "./resources/base.ts";
 
 export type KnownPath = keyof paths;
 /** `string & {}` keeps editor completion of the known paths, which a bare `string` would erase. */
@@ -129,7 +129,7 @@ function fillPath(path: string, params: ParamValues = {}): string {
     const value = params[name];
     if (value === undefined || value === "")
       throw new MercosError("config", `Missing path parameter "${name}" for ${path}.`);
-    return encodeURIComponent(String(value));
+    return pathSegment(value);
   });
 }
 

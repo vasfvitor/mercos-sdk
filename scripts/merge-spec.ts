@@ -97,6 +97,16 @@ function fixRecordSchema(path: string, operation: Json): void {
   if (required.size > 0) record.required = [...required];
 }
 
+const SAYS_NULL = /\b(?:retorna|envie) `?null\b|\bnull`?(?: ou vazio)? remove\b/i;
+
+/** Marks a field as nullable when its own description says that Mercos returns or takes null, and the schema doesn't. */
+function declareNulls(node: unknown): void {
+  if (typeof node !== "object" || node === null) return;
+  for (const field of Object.values(((node as Json).properties ?? {}) as Record<string, Json>))
+    if (SAYS_NULL.test(String(field.description))) field.nullable = true;
+  for (const child of Object.values(node)) declareNulls(child);
+}
+
 type Media = { schema?: Json; example?: unknown; examples?: Record<string, Json> };
 
 /** Example name for the operation that owns the path, next to the variants folded into it. */
@@ -176,6 +186,8 @@ for (const page of readIndex()) {
 
 // The pointers in patches.json name the variant keys, so the fixes go in before the variants fold.
 for (const patch of patches.set) for (const pointer of patch.pointers) setPointer({ paths }, pointer, patch.value);
+
+declareNulls(paths);
 
 // The divisions page says that accounts with no divisions send `representada_id` wherever the others
 // send `divisao_id`. The route pages document only the second one. This runs after the patches,

@@ -44,6 +44,50 @@ export interface CrudResource<T, Input, Update, Filters extends Query = never> e
   update(id: number, body: Update, options?: CallOptions): Promise<void>;
 }
 
+/** A value as one segment of a path. A URL resolves "." and ".." even when encoded, so they would reach another route. */
+export function pathSegment(value: string | number): string {
+  const segment = encodeURIComponent(value);
+  if (segment === "." || segment === "..")
+    throw new MercosError("config", `"${segment}" can't go in a path: the URL would point to another route.`);
+  return segment;
+}
+
+/**
+ * The routes that take the record's code in the integrating system (`codigo_pedido_integracao`,
+ * `codigo_cliente_integracao`, `codigo_produto_integracao`) where the others take the Mercos ID.
+ * Mercos ignores case and accents in the code: "PED-AÇÃO" finds "ped-acao".
+ */
+export interface IntegrationCodeAccess<T, Update> {
+  /**
+   * One record by its integration code. A code no record has is a `not_found` error. Whether
+   * production blocks this read, as it blocks `get`, is undocumented; if it does, the error has a hint.
+   */
+  getByIntegrationCode(code: string, options?: CallOptions): Promise<T>;
+  updateByIntegrationCode(code: string, body: Update, options?: CallOptions): Promise<void>;
+}
+
+export function byIntegrationCode<T, Update>(http: Http, path: string): IntegrationCodeAccess<T, Update> {
+  const codePath = (code: string) => {
+    if (typeof code !== "string" || code.trim() === "")
+      throw new MercosError("config", "An integration code must be a non-empty string.");
+    // Measured in the sandbox on 2026-12-21: Mercos saves a code with a slash, but the route decodes
+    // %2F before matching and answers an HTML 404, which would read as a wrong host.
+    if (code.includes("/")) {
+      throw new MercosError(
+        "config",
+        `The integration code "${code}" has a slash, which Mercos can't take in the path. Find the record through the list.`,
+      );
+    }
+    return `${path}/integracao/${pathSegment(code)}`;
+  };
+  return {
+    getByIntegrationCode: async (code, options) => (await http.request<T>("GET", codePath(code), options)).data,
+    async updateByIntegrationCode(code, body, options) {
+      await http.request<unknown>("PUT", codePath(code), { body, ...options });
+    },
+  };
+}
+
 /** The ID of a created record comes in the MeusPedidosID header. The body is only a fallback. */
 function findCreatedId(response: MercosResponse<unknown>): number | undefined {
   const candidates = [response.headers.get("MeusPedidosID"), (response.data as { id?: unknown } | undefined)?.id];

@@ -18,14 +18,15 @@ import type {
   Transportadora,
   Usuario,
 } from "../types.ts";
-import type { CrudResource, DivisaoFilters, ReadOnlyResource } from "./base.ts";
+import type { CrudResource, DivisaoFilters, IntegrationCodeAccess, ReadOnlyResource } from "./base.ts";
 
 export type ClienteFilters = {
   /** Whether the list includes deleted customers. */
   excluido?: boolean;
 };
 
-export type ClientesResource = CrudResource<Cliente, ClienteInput, ClienteUpdate, ClienteFilters>;
+export type ClientesResource = CrudResource<Cliente, ClienteInput, ClienteUpdate, ClienteFilters> &
+  IntegrationCodeAccess<Cliente, ClienteUpdate>;
 export type TabelasPrecoResource = ReadOnlyResource<TabelaPreco, DivisaoFilters>;
 export type ProdutosTabelaPrecoResource = ReadOnlyResource<ProdutoTabelaPreco, DivisaoFilters>;
 export type CondicoesPagamentoResource = ReadOnlyResource<CondicaoPagamento, DivisaoFilters>;

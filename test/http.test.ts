@@ -200,6 +200,14 @@ test("a read by ID gets the hint in production, and not in the sandbox", async (
   );
 });
 
+test("a read by integration code gets the same hint in production", async () => {
+  const production = fake([{ status: 404, body: { mensagem: "Pedido inexistente." } }], { environment: "production" });
+  await assert.rejects(
+    production.mercos.pedidos.getByIntegrationCode("PED-1"),
+    rejectsWith("not_found", (error) => assert.match(error.hint ?? "", /reads by ID in production/)),
+  );
+});
+
 test("a 401 on a read by ID in production doesn't get the read-by-ID hint", async () => {
   const { mercos } = fake([{ status: 401, body: "Informe os tokens de acesso." }], { environment: "production" });
   await assert.rejects(

@@ -38,6 +38,14 @@ test("onAttempt sees every attempt: the 429 with its wait, then the good one", a
   assert.ok(events.every((event) => event.durationMs >= 0));
 });
 
+test("onAttempt folds an integration code in the route, as it folds an ID", async () => {
+  const events: MercosAttempt[] = [];
+  const { mercos } = fake([{ body: {} }], { onAttempt: (event) => events.push(event) });
+  await mercos.produtos.getByIntegrationCode("SKU 9");
+  assert.equal(events[0]!.path, "/v1/produtos/integracao/SKU%209");
+  assert.equal(events[0]!.route, "/v1/produtos/integracao/{id}");
+});
+
 test("onAttempt reports a network failure with no status, and the final error status", async () => {
   const events: MercosAttempt[] = [];
   const offline = () => {

@@ -1,50 +1,54 @@
-// Tells whether the Mercos documentation changed since the last `pnpm spec`, with a single request.
+// Tells whether the Mercos documentation changed since the last `pnpm spec`, with two requests.
 // Usage: node scripts/check-spec.ts [--update]
-// Every reference page embeds the whole official OpenAPI file in its HTML. That file has the same
-// flaws as the per-page fragments, so it doesn't replace them, but its hash is a cheap change detector.
-// Exits with 1 when the documentation changed. With --update, records the current hash instead.
+// It compares the time Mercos last saved its OpenAPI file, which every reference page reports, and the
+// hash of the page index, which changes when a page is added, removed, renamed or summarized differently.
+// Exits with 1 when the documentation changed. With --update, records the current state instead.
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import { download, INDEX_URL, parseIndex } from "./lib/docs.ts";
 
 const PAGE_URL = "https://docs.mercos.com/reference/obter-todos-os-pedidos";
-const HASH_FILE = "spec/upstream.json";
+const STATE_FILE = "spec/upstream.json";
 
 interface Upstream {
-  sha256: string;
-  operations: number;
-  /** When Mercos last saved the file, as the documentation site reports it. */
-  updatedAt: string | undefined;
+  /** When Mercos last saved the OpenAPI file, as the documentation site reports it. */
+  updatedAt: string;
+  /** Reference pages in the index. */
+  pages: number;
+  /** SHA-256 of the index text. */
+  indexSha256: string;
 }
 
-const response = await fetch(PAGE_URL, { headers: { "User-Agent": "mercos-sdk spec checker" } });
-if (!response.ok) throw new Error(`${response.status} while downloading ${PAGE_URL}`);
-const state = (await response.text()).match(/<script id="ssr-props"[^>]*>([\s\S]*?)<\/script>/)?.[1];
-if (!state) throw new Error("The page no longer embeds its state. The documentation site changed its layout.");
+const [html, index] = await Promise.all([download(PAGE_URL), download(INDEX_URL)]);
 
-const props = JSON.parse(state) as {
-  document?: { api?: { schema?: { paths?: Record<string, Record<string, unknown>> } } };
-  apiDefinitions?: { updated_at?: string }[];
-};
-const schema = props.document?.api?.schema;
-if (!schema?.paths) throw new Error("The page state no longer carries the OpenAPI file at document.api.schema.");
+const state = html.match(/<script id="ssr-props"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+if (!state) throw new Error("The page no longer embeds its state. The documentation site changed its layout.");
+const updatedAt = (JSON.parse(state) as { apiDefinitions?: { updated_at?: string }[] }).apiDefinitions?.[0]?.updated_at;
+if (!updatedAt) throw new Error("The page state no longer reports when the OpenAPI file was saved.");
 
 const current: Upstream = {
-  sha256: createHash("sha256").update(JSON.stringify(schema)).digest("hex"),
-  operations: Object.values(schema.paths).reduce((count, item) => count + Object.keys(item).length, 0),
-  updatedAt: props.apiDefinitions?.[0]?.updated_at,
+  updatedAt,
+  pages: parseIndex(index).length,
+  indexSha256: createHash("sha256").update(index).digest("hex"),
 };
 
 if (process.argv.includes("--update")) {
-  writeFileSync(HASH_FILE, `${JSON.stringify(current, null, 2)}\n`);
-  console.log(`Recorded the upstream file: ${current.operations} operations, saved by Mercos at ${current.updatedAt}.`);
+  writeFileSync(STATE_FILE, `${JSON.stringify(current, null, 2)}\n`);
+  console.log(`Recorded the upstream state: ${current.pages} pages, OpenAPI file saved by Mercos at ${updatedAt}.`);
 } else {
-  const known = existsSync(HASH_FILE) ? (JSON.parse(readFileSync(HASH_FILE, "utf8")) as Upstream) : undefined;
-  if (known?.sha256 === current.sha256) {
-    console.log(`No change upstream since ${known.updatedAt}.`);
+  const known = JSON.parse(readFileSync(STATE_FILE, "utf8")) as Upstream;
+  const changes = [
+    known.updatedAt !== current.updatedAt &&
+      `the OpenAPI file was saved at ${current.updatedAt} (recorded: ${known.updatedAt})`,
+    known.indexSha256 !== current.indexSha256 &&
+      `the page index changed (${known.pages} pages recorded, ${current.pages} now)`,
+  ].filter(Boolean);
+  if (changes.length === 0) {
+    console.log(`No change upstream since ${current.updatedAt}.`);
   } else {
     console.error(
-      `The Mercos documentation changed: ${known?.operations ?? "?"} operations recorded, ${current.operations} now, ` +
-        `saved at ${current.updatedAt}. Run "pnpm spec -- --refresh" and read the diff.`,
+      `The Mercos documentation changed: ${changes.join("; ")}. ` +
+        `Run "pnpm spec:fetch --refresh", then "pnpm spec", and read the diff.`,
     );
     process.exitCode = 1;
   }

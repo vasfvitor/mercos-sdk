@@ -2,6 +2,34 @@
 
 This project follows [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+The Mercos documentation changed on 2026-12-17: integration codes, the tax reform taxes, multiple
+warehouses, and 42 new operations. The integration codes and the tax fields were checked against
+the sandbox on 2026-12-21. The warehouse fields and the new batch limit come from the documentation
+alone, because the sandbox account has neither feature.
+
+- New `getByIntegrationCode` and `updateByIntegrationCode` on `pedidos`, `clientes`, and
+  `produtos`. They take the record's code in your own system (`codigo_pedido_integracao`,
+  `codigo_cliente_integracao`, `codigo_produto_integracao`) where the other methods take the
+  Mercos ID. An empty code, or one with a slash, is a `config` error before any request: Mercos
+  saves a slash, but its route answers an HTML 404 for it.
+- A path parameter of `.` or `..` is now a `config` error in every method, because the URL would
+  resolve it to another route.
+- `estoque.adjustMany` now takes up to 5,000 adjustments, the new Mercos limit. It refused more
+  than 300 before.
+- The types follow the new documentation, 211 operations in all. Orders, customers, and products
+  gain their integration codes; order items gain `is`, `cbs`, `ibs`, `icms`, `base_icms`,
+  `valor_icms`, and `estoque_id`; products gain `saldos_por_estoque` and
+  `quantidade_itens_na_unidade`; `AjusteEstoque` gains `estoque_id`. The new routes, such as
+  `/v1/estoques` and `/v1/configuracoes_ibs`, are typed in `request`, `list`, and `resource`.
+- Two types lost something, because the documentation did. Records of
+  `/v1/funil/{funil_id}/oportunidades` no longer declare `titulo`. The body of
+  `PUT /v2/nota_fiscal/{id}` is now `unknown`: Mercos documents it as `multipart/form-data`, like
+  the `POST`, and the SDK sends only JSON.
+- The `route` of an `onAttempt` event shows an integration code as `{id}`, as it does with an ID.
+  A read by code in production gets the same hint as a read by ID when it fails.
+
 ## 0.4.3 - 2026-09-20
 
 - Fixed in the types: an item of `PedidoUpdate` now takes `id`. With it, Mercos changes that item.

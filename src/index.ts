@@ -24,6 +24,7 @@ export type {
   CrudResource,
   DivisaoFilters,
   FindOptions,
+  IntegrationCodeAccess,
   ListWithFilters,
   ReadOnlyResource,
 } from "./resources/base.ts";

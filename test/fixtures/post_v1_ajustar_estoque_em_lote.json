@@ -1,6 +1,16 @@
 {
   "method": "POST",
   "path": "/v1/ajustar_estoque_em_lote",
+  "request": [
+    {
+      "produto_id": 10,
+      "novo_saldo": 254.87
+    },
+    {
+      "produto_id": 11,
+      "novo_saldo": 100
+    }
+  ],
   "responses": {
     "200": [
       {
@@ -13,6 +23,19 @@
       }
     ],
     "401": "{\n\t\"Sem permissao para acessar recurso\"\n}",
+    "412": {
+      "mensagem": "recurso não autorizado para o plano desta empresa"
+    },
+    "422": {
+      "mensagem": "Ocorreram erros de validação",
+      "erros": [
+        [
+          "[2].estoque_id",
+          "Não foi possível encontrar o estoque 89893."
+        ]
+      ],
+      "url": "/api/v1/ajustar_estoque_em_lote"
+    },
     "429": {
       "limite_de_requisicoes": 1,
       "tempo_ate_permitir_novamente": 5

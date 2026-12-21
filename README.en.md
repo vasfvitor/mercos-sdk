@@ -71,7 +71,8 @@ the routes that your app needs.
 The Mercos request limit is global across all routes. For that reason, each client that
 `createMercos` returns sends one request at a time, even when you start several in parallel.
 On a 429 response, the SDK waits for the reported `tempo_ate_permitir_novamente` plus half a
-second, and then sends the request again. The queue stays paused during the wait.
+second, and then sends the request again. The queue stays paused during the wait. The 429
+also carries `limite_de_requisicoes`; in the sandbox on 2026-12-21 it was 1, with a 5-second wait.
 
 Two limits hand control back to you, with a `MercosError` whose `kind` is `"rate_limit"` and
 a `retryAfterSeconds` field:
@@ -192,6 +193,14 @@ an `AbortSignal` that cancels the request even while it waits in the queue:
 Orders use version 2 of the API. The `get` method works only in the sandbox. In production,
 Mercos blocks reads by identifier, and the error carries a hint about it.
 
+Orders, customers, and products also have `getByIntegrationCode` and `updateByIntegrationCode`.
+They take the record's code in your own system (`codigo_pedido_integracao`,
+`codigo_cliente_integracao`, `codigo_produto_integracao`) in place of the Mercos ID:
+`mercos.pedidos.getByIntegrationCode("PED-1")`. Mercos ignores case and accents in the code, and
+`null` in an update clears it. A code with a slash is refused before the request: Mercos saves
+it, but the route answers 404. The documentation doesn't say whether production blocks the read
+by code as it blocks `get`.
+
 Every resource also has `listPages` and `find`. The `find` method reads one record through the
 list, so it works in production: `mercos.pedidos.find(55, { since: "2026-09-20 00:00:00" })`. It
 returns `undefined` when no record with that ID changed after `since`. It sends the same
@@ -210,8 +219,10 @@ don't create it again.
 The `statusCustom` resource holds the custom order statuses, the values of the `status_custom`
 filter. The `estoque.adjust` method sets the product's balance to `novo_saldo`. It doesn't add or
 subtract. When the account has stock control turned off, Mercos refuses the adjustment with 422.
-The `estoque.adjustMany` method takes at most 300 adjustments, the Mercos limit for one request,
-and one bad adjustment cancels the whole batch.
+In accounts with several warehouses, `estoque_id` picks one; without it, the adjustment goes to
+the default warehouse. The `estoque.adjustMany` method takes at most 5,000 adjustments, the
+Mercos limit for one request since December 2026 (300 before), and one bad adjustment cancels
+the whole batch.
 
 `produtos.create`, `produtos.update`, `pedidos.create`, and `pedidos.update` also take the grid
 bodies that Mercos documents on the same routes. `ProdutoInput` and `PedidoInput` are unions of
@@ -219,7 +230,7 @@ the plain body and the grid ones. For a grid product, `produtos.create` also ret
 `produtos_grade`. That list has each child's ID and code. Mercos refuses a stock adjustment on
 the parent, so those are the IDs that `estoque.adjust` takes.
 
-The `paths` and `operations` types cover the 169 documented operations.
+The `paths` and `operations` types cover the 211 documented operations.
 
 ## Other routes
 
@@ -253,6 +264,9 @@ the result. The schemas are a reconstruction of the documentation and can be wro
 them, type the path as a `string`: `mercos.request("PUT", path as string, { body })`. The same
 goes for a route that Mercos adds later.
 
+The SDK sends only JSON. Creating and updating invoices (`/v2/nota_fiscal`) takes
+`multipart/form-data`, so neither works through it yet.
+
 ## Verified in the sandbox
 
 Tested on 2026-09-19 against `sandbox.mercos.com`, where the documentation was ambiguous:
@@ -271,9 +285,9 @@ Tested on 2026-09-19 against `sandbox.mercos.com`, where the documentation was a
   even when the product is already in the order. The documented schema of the update leaves the
   item `id` out, and the `PedidoUpdate` type has it. An item with `id` and `excluido: true` is
   removed, and still comes back on a read, marked `excluido: true`. The update is partial: an
-  item that the body doesn't name stays as it is. Measured by the `estoque_fratini` app.
+  item that the body doesn't name stays as it is. Measured by an app that uses the SDK.
 - Mercos adds the IPI of the product record to each order item, even when the item sends no
-  `ipi`. Measured on 2026-09-20 by the `estoque_fratini` app:
+  `ipi`. Measured on 2026-09-20 by an app that uses the SDK:
 
   | Item                     | Sent                     | Subtotal in Mercos | How it adds up      |
   | ------------------------ | ------------------------ | ------------------ | ------------------- |
@@ -303,6 +317,25 @@ Tested on 2026-09-19 against `sandbox.mercos.com`, where the documentation was a
   schema leaves some out: the list has no `itens`, and the read by ID has no customer fields. The
   `Pedido` type joins the two.
 
+On 2026-12-21, after the documentation gained integration codes, the tax reform taxes, and
+multiple warehouses:
+
+- Reads already carry `codigo_pedido_integracao`, `codigo_cliente_integracao`, and
+  `codigo_produto_integracao`, and each order item carries `is`, `cbs`, `ibs`, `icms`,
+  `base_icms`, and `valor_icms`. In this account they are all `null`. `saldos_por_estoque` and
+  the item's `estoque_id` are absent, because the account has no multiple warehouses:
+  `GET /v1/estoques` answers 412, "recurso não autorizado para o plano desta empresa".
+- The read by code ignores case and accents: `SDK-PROBE-ACAO 1` found the order saved with
+  `sdk-probe-ação 1`. Spaces and accents pass encoded in the path. A code with a slash is saved,
+  but `%2F` in the path gets an HTML 404. A code nobody has gets a JSON 404,
+  `{"mensagem":"Pedido inexistente."}`. The `PUT` by code answers 200 with `id`, `numero`, and
+  `itens`, like the `PUT` by ID.
+- `PUT /v1/clientes/{id}` isn't partial: without `razao_social` and `tipo` it answers 412, as the
+  schema marks. Neither is the one for products: without `nome` it answers 412, by ID and by code,
+  although the page of the route by code says to send only what changes. `PUT /v2/pedidos/{id}`
+  with only `codigo_pedido_integracao` is accepted.
+- The read of a product by code returns one object, although the page shows a list.
+
 ## Development
 
 ```sh
@@ -321,15 +354,17 @@ pnpm spec:fetch -- --refresh   # ignore the local cache in .cache/docs
 
 `pnpm spec:lint` checks that the merged file is a
 structurally valid OpenAPI document, and it's part of `pnpm verify`. `pnpm spec:check` asks the
-documentation site, with a single request, whether Mercos changed anything since the last
-`pnpm spec`. It exits with 1 when it did.
+documentation site, with two requests, whether Mercos changed anything since the last
+`pnpm spec`: it compares the date Mercos saved its OpenAPI file and the hash of the `llms.txt`
+index with `spec/upstream.json`. It exits with 1 when it did.
 
 Manual fixes to the specification live in `spec/patches.json`, each with its reason. To see
 what changed in the API, run `pnpm spec` again and read the `git diff` output.
 
-The merge script also repairs two flaws that repeat across the pages. When a page declares an
+The merge script also repairs three flaws that repeat across the pages. When a page declares an
 object and its own example shows a list, or the reverse, the example wins. When two pages
-document the same route with different bodies, the bodies become one `oneOf`.
+document the same route with different bodies, the bodies become one `oneOf`. When the
+description of a field says that Mercos returns or takes `null`, the field accepts `null`.
 
 The tests use a fake `fetch` and a fake clock, with no network access. The fixtures come from
 the examples in the public documentation.

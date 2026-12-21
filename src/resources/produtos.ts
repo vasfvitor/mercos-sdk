@@ -1,6 +1,13 @@
 import type { CallOptions, Http } from "../http.ts";
 import type { Produto, ProdutoInput, ProdutoUpdate } from "../types.ts";
-import { type CrudResource, crud, type DivisaoFilters, post } from "./base.ts";
+import {
+  byIntegrationCode,
+  type CrudResource,
+  crud,
+  type DivisaoFilters,
+  type IntegrationCodeAccess,
+  post,
+} from "./base.ts";
 import { PATHS } from "./paths.ts";
 
 export type ProdutoFilters = DivisaoFilters & {
@@ -17,13 +24,15 @@ export interface ProdutoCreated {
 
 /** `create` and `update` take a plain product or a grid one: both bodies share the route. */
 export interface ProdutosResource
-  extends Omit<CrudResource<Produto, ProdutoInput, ProdutoUpdate, ProdutoFilters>, "create"> {
+  extends Omit<CrudResource<Produto, ProdutoInput, ProdutoUpdate, ProdutoFilters>, "create">,
+    IntegrationCodeAccess<Produto, ProdutoUpdate> {
   create(produto: ProdutoInput, options?: CallOptions): Promise<ProdutoCreated>;
 }
 
 export function produtos(http: Http): ProdutosResource {
   return {
     ...crud<Produto, ProdutoInput, ProdutoUpdate, ProdutoFilters>(http, PATHS.produtos),
+    ...byIntegrationCode<Produto, ProdutoUpdate>(http, PATHS.produtos),
     async create(produto, options) {
       const { id, data } = await post<{ produtos_grade?: ProdutoCreated["produtos_grade"] }>(
         http,

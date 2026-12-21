@@ -9,6 +9,7 @@
       "nome_fantasia": "Zé Store",
       "tipo": "J",
       "cnpj": "46487899000110",
+      "codigo_cliente_integracao": null,
       "inscricao_estadual": "ISENTO",
       "suframa": "",
       "rua": "Rua Abdon Batista",

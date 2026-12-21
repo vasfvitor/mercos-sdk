@@ -321,6 +321,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/clientes/integracao/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Obter um cliente por código de integração
+         * @description Obtém um cliente pelo `codigo_cliente_integracao` (o código do cliente no sistema integrador). Código inexistente ou de cliente excluído retorna 404.
+         */
+        get: operations["get_v1_clientes_integracao_id"];
+        /**
+         * Alterar um cliente por código de integração
+         * @description Atualiza um cliente pelo seu `codigo_cliente_integracao`. Aceita os mesmos campos e regras do PUT por id. Código inexistente ou de cliente excluído retorna 404.
+         */
+        put: operations["put_v1_clientes_integracao_id"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/clientes/lote": {
         parameters: {
             query?: never;
@@ -446,6 +470,156 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/configuracoes_cbs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obter todas as configurações de CBS */
+        get: operations["get_v1_configuracoes_cbs"];
+        put?: never;
+        /** Incluir configurações de CBS em lote */
+        post: operations["post_v1_configuracoes_cbs"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/configuracoes_cbs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Obter uma configuração de CBS específica
+         * @description Obtém a regra pelo seu `id` no Mercos. A regra é retornada mesmo quando excluída, com `excluido = true`.
+         */
+        get: operations["get_v1_configuracoes_cbs_id"];
+        /**
+         * Alterar uma configuração de CBS
+         * @description Altera parcialmente a regra identificada pelo `id` no Mercos. Apenas os campos enviados são alterados. Envie `excluido = true` para excluir a regra; uma regra excluída responde 404.
+         */
+        put: operations["put_v1_configuracoes_cbs_id"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/configuracoes_cbs/integracao/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Obter uma configuração de CBS por código de integração
+         * @description Obtém a regra não excluída pelo `codigo_cbs_integracao` (o código da regra no sistema integrador). Regras excluídas respondem 404.
+         */
+        get: operations["get_v1_configuracoes_cbs_integracao_id"];
+        /**
+         * Alterar uma configuração de CBS por código de integração
+         * @description Altera parcialmente a regra identificada pelo `codigo_cbs_integracao`. Apenas os campos enviados são alterados. Envie `excluido = true` para excluir a regra; uma regra excluída responde 404.
+         */
+        put: operations["put_v1_configuracoes_cbs_integracao_id"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/configuracoes_ibs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obter todas as configurações de IBS */
+        get: operations["get_v1_configuracoes_ibs"];
+        put?: never;
+        /** Incluir configurações de IBS em lote */
+        post: operations["post_v1_configuracoes_ibs"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/configuracoes_ibs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Obter uma configuração de IBS específica
+         * @description Obtém a regra pelo seu `id` no Mercos. A regra é retornada mesmo quando excluída, com `excluido = true`.
+         */
+        get: operations["get_v1_configuracoes_ibs_id"];
+        /**
+         * Alterar uma configuração de IBS
+         * @description Altera parcialmente a regra identificada pelo `id` no Mercos. Apenas os campos enviados são alterados. Envie `excluido = true` para excluir a regra; uma regra excluída responde 404.
+         */
+        put: operations["put_v1_configuracoes_ibs_id"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/configuracoes_ibs/integracao/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Obter uma configuração de IBS por código de integração
+         * @description Obtém a regra não excluída pelo `codigo_ibs_integracao` (o código da regra no sistema integrador). Regras excluídas respondem 404.
+         */
+        get: operations["get_v1_configuracoes_ibs_integracao_id"];
+        /**
+         * Alterar uma configuração de IBS por código de integração
+         * @description Altera parcialmente a regra identificada pelo `codigo_ibs_integracao`. Apenas os campos enviados são alterados. Envie `excluido = true` para excluir a regra; uma regra excluída responde 404.
+         */
+        put: operations["put_v1_configuracoes_ibs_integracao_id"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/configuracoes_icms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obter todas as configurações de ICMS */
+        get: operations["get_v1_configuracoes_icms"];
+        put?: never;
+        /** Incluir configurações de ICMS em lote */
+        post: operations["post_v1_configuracoes_icms"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/configuracoes_icms_st": {
         parameters: {
             query?: never;
@@ -477,6 +651,120 @@ export interface paths {
         post?: never;
         /** Excluir uma configuração de ICMS-ST */
         delete: operations["delete_v1_configuracoes_icms_st_id"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/configuracoes_icms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Obter uma configuração de ICMS específica
+         * @description Obtém a regra pelo seu `id` no Mercos. A regra é retornada mesmo quando excluída, com `excluido = true`.
+         */
+        get: operations["get_v1_configuracoes_icms_id"];
+        /**
+         * Alterar uma configuração de ICMS
+         * @description Altera parcialmente a regra identificada pelo `id` no Mercos. Apenas os campos enviados são alterados. Envie `excluido = true` para excluir a regra; uma regra excluída responde 404.
+         */
+        put: operations["put_v1_configuracoes_icms_id"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/configuracoes_icms/integracao/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Obter uma configuração de ICMS por código de integração
+         * @description Obtém a regra não excluída pelo `codigo_icms_integracao` (o código da regra no sistema integrador). Regras excluídas respondem 404.
+         */
+        get: operations["get_v1_configuracoes_icms_integracao_id"];
+        /**
+         * Alterar uma configuração de ICMS por código de integração
+         * @description Altera parcialmente a regra identificada pelo `codigo_icms_integracao`. Apenas os campos enviados são alterados. Envie `excluido = true` para excluir a regra; uma regra excluída responde 404.
+         */
+        put: operations["put_v1_configuracoes_icms_integracao_id"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/configuracoes_is": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obter todas as configurações de IS */
+        get: operations["get_v1_configuracoes_is"];
+        put?: never;
+        /** Incluir configurações de IS em lote */
+        post: operations["post_v1_configuracoes_is"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/configuracoes_is/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Obter uma configuração de IS específica
+         * @description Obtém a regra pelo seu `id` no Mercos. A regra é retornada mesmo quando excluída, com `excluido = true`.
+         */
+        get: operations["get_v1_configuracoes_is_id"];
+        /**
+         * Alterar uma configuração de IS
+         * @description Altera parcialmente a regra identificada pelo `id` no Mercos. Apenas os campos enviados são alterados. Envie `excluido = true` para excluir a regra; uma regra excluída responde 404.
+         */
+        put: operations["put_v1_configuracoes_is_id"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/configuracoes_is/integracao/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Obter uma configuração de IS por código de integração
+         * @description Obtém a regra não excluída pelo `codigo_is_integracao` (o código da regra no sistema integrador). Regras excluídas respondem 404.
+         */
+        get: operations["get_v1_configuracoes_is_integracao_id"];
+        /**
+         * Alterar uma configuração de IS por código de integração
+         * @description Altera parcialmente a regra identificada pelo `codigo_is_integracao`. Apenas os campos enviados são alterados. Envie `excluido = true` para excluir a regra; uma regra excluída responde 404.
+         */
+        put: operations["put_v1_configuracoes_is_integracao_id"];
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -577,6 +865,90 @@ export interface paths {
          */
         get: operations["get_v1_divisoes_id"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/estoques": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Obter todos os estoques
+         * @description Lista os estoques da conta. O estoque padrão não é retornado.
+         */
+        get: operations["get_v1_estoques"];
+        put?: never;
+        /**
+         * Incluir um estoque
+         * @description Cria um estoque. Requer o controle de estoque ativo na divisão/representada e respeita o limite de estoques ativos do plano, que conta o estoque padrão.
+         */
+        post: operations["post_v1_estoques"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/estoques/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Obter um estoque específico
+         * @description Obtém o estoque pelo seu `id` no Mercos. O estoque é retornado mesmo quando excluído, com `excluido = true`.
+         */
+        get: operations["get_v1_estoques_id"];
+        /**
+         * Alterar um estoque
+         * @description Altera o estoque pelo seu `id` no Mercos. A alteração é parcial: apenas os campos enviados são alterados. Envie `excluido = true` para excluir o estoque.
+         */
+        put: operations["put_v1_estoques_id"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/etiquetas_oportunidade": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obter todas as etiquetas de oportunidade */
+        get: operations["get_v1_etiquetas_oportunidade"];
+        put?: never;
+        /** Incluir uma etiqueta de oportunidade */
+        post: operations["post_v1_etiquetas_oportunidade"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/etiquetas_oportunidade/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obter uma etiqueta de oportunidade específica */
+        get: operations["get_v1_etiquetas_oportunidade_id"];
+        /** Alterar uma etiqueta de oportunidade */
+        put: operations["put_v1_etiquetas_oportunidade_id"];
         post?: never;
         delete?: never;
         options?: never;
@@ -754,6 +1126,26 @@ export interface paths {
         put?: never;
         /** Criar ou atualizar oportunidades em lote */
         post: operations["post_v1_funil_funil_id_oportunidades"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/funil/{funil_id}/oportunidades/integracao/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Alterar uma oportunidade por código de integração
+         * @description Altera a oportunidade **não excluída** do funil que possui o `codigo_oportunidade_integracao` informado no caminho. O corpo é um único objeto com os mesmos campos da atualização em lote; o `id` enviado no corpo é ignorado. O código não diferencia maiúsculas de minúsculas nem acentos.
+         */
+        put: operations["put_v1_funil_funil_id_oportunidades_integracao_id"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1195,6 +1587,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/produtos/integracao/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Obter um produto por código de integração
+         * @description Obtém um produto pelo `codigo_produto_integracao` (o código do produto no sistema integrador). Produtos excluídos também são retornados, com `excluido: true`, como no GET por id; se o código pertencer a um produto ativo e a produtos excluídos, retorna o ativo. Código inexistente retorna 404.
+         */
+        get: operations["get_v1_produtos_integracao_id"];
+        /**
+         * Alterar um produto por código de integração
+         * @description Atualiza um produto pelo seu `codigo_produto_integracao`. Aceita os mesmos campos do PUT por id: envie apenas os que deseja alterar. Produto excluído não pode ser alterado e retorna 412, como no PUT por id. Código inexistente retorna 404.
+         */
+        put: operations["put_v1_produtos_integracao_id"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/promocoes": {
         parameters: {
             query?: never;
@@ -1260,6 +1676,40 @@ export interface paths {
         get: operations["get_v1_redes_id"];
         /** Alterar uma rede existente */
         put: operations["put_v1_redes_id"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resultados_atendimento": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obter todos os resultados de atendimento */
+        get: operations["get_v1_resultados_atendimento"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resultados_atendimento/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obter um resultado de atendimento específico */
+        get: operations["get_v1_resultados_atendimento_id"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -1693,6 +2143,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v2/nota_fiscal/integracao/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Alterar uma nota fiscal por código de integração
+         * @description Altera a nota fiscal **não excluída** que possui o `codigo_notafiscal_integracao` informado no caminho. O corpo segue o mesmo formato `multipart/form-data` do envio (POST), com os campos descritos em "Informações da nota fiscal". O código não diferencia maiúsculas de minúsculas nem acentos.
+         */
+        put: operations["put_v2_nota_fiscal_integracao_id"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v2/pedidos": {
         parameters: {
             query?: never;
@@ -1729,6 +2199,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v2/pedidos/integracao/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Obter um pedido por código de integração
+         * @description Obtém um pedido pelo `codigo_pedido_integracao` (o código do pedido no sistema integrador). Retorna o mesmo conteúdo do GET por id. Código sem pedido retorna 404.
+         */
+        get: operations["get_v2_pedidos_integracao_id"];
+        /**
+         * Alterar um pedido por código de integração
+         * @description Atualiza um pedido pelo seu `codigo_pedido_integracao`. Aceita os mesmos campos e regras do PUT por id. Código sem pedido retorna 404.
+         */
+        put: operations["put_v2_pedidos_integracao_id"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1752,8 +2246,13 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
+                     * @description Identificador do estoque no Mercos. Quando não informado ou `null`, o ajuste é feito no estoque padrão. Disponível para contas com o recurso Múltiplos estoques.
+                     * @example 89893
+                     */
+                    estoque_id?: number | null;
+                    /**
                      * Format: double
-                     * @description Novo saldo de estoque do produto. Após o ajuste de estoque, o saldo do produto ficará igual ao valor informado neste campo. Valor máximo suportado: 9999999.99.
+                     * @description Novo saldo de estoque do produto. Após o ajuste de estoque, o saldo do produto ficará igual ao valor informado neste campo. Aceita valores negativos. Valor máximo suportado: 99999999999.99, com até 2 casas decimais, ou 99999999999.9999, com até 4, nas contas configuradas para usar 4 casas decimais.
                      * @default 254.87
                      */
                     novo_saldo: number;
@@ -1771,15 +2270,7 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": {
-                        /**
-                         * @default 0
-                         * @example 254.87
-                         */
-                        novo_saldo: number;
-                    };
-                };
+                content?: never;
             };
             /** @description Unauthorized */
             401: {
@@ -1788,6 +2279,30 @@ export interface operations {
                 };
                 content: {
                     "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Precondition Failed */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Detalhe do erro, em texto ou em lista, conforme o caso. */
+                        erros?: unknown;
+                        mensagem?: string;
+                    };
                 };
             };
             /** @description Too Many Requests */
@@ -1812,8 +2327,13 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
+                     * @description Identificador do estoque no Mercos. Quando não informado ou `null`, o ajuste é feito no estoque padrão. Disponível para contas com o recurso Múltiplos estoques.
+                     * @example 89893
+                     */
+                    estoque_id?: number | null;
+                    /**
                      * Format: double
-                     * @description Novo saldo de estoque do produto. Após o ajuste de estoque, o saldo do produto ficará igual ao valor informado neste campo. Valor máximo suportado: 9999999.99.
+                     * @description Novo saldo de estoque do produto. Após o ajuste de estoque, o saldo do produto ficará igual ao valor informado neste campo. Aceita valores negativos. Valor máximo suportado: 99999999999.99, com até 2 casas decimais, ou 99999999999.9999, com até 4, nas contas configuradas para usar 4 casas decimais.
                      * @default 254.87
                      */
                     novo_saldo: number;
@@ -1853,6 +2373,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Precondition Failed */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Lista de pares [campo, mensagem]. O campo traz o índice do item na lista enviada. */
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
                 };
             };
             /** @description Too Many Requests */
@@ -1956,7 +2501,7 @@ export interface operations {
                          */
                         resultado_id: number;
                         /**
-                         * @description Tipo de evento (1: VISITA, 2: LIGACAO, 3: OUTROS, 4: EMAIL, 5: WHATSAPP, 6: SKYPE).
+                         * @description Tipo de evento (1: VISITA, 2: LIGACAO, 3: OUTROS, 4: EMAIL, 5: WHATSAPP, 6: VIDEOCHAMADA).
                          * @default 0
                          * @example 1
                          */
@@ -2033,7 +2578,7 @@ export interface operations {
                      * @description ID do resultado do atendimento.
                      */
                     resultado_id?: number;
-                    /** @description Tipo de evento (`1`: VISITA, `2`: LIGACAO, `3`: OUTROS, `4`: EMAIL, `5`: WHATSAPP, `6`: SKYPE) */
+                    /** @description Tipo de evento (`1`: VISITA, `2`: LIGACAO, `3`: OUTROS, `4`: EMAIL, `5`: WHATSAPP, `6`: VIDEOCHAMADA) */
                     tipo: number;
                 } | {
                     /** @description ID do cliente. */
@@ -2050,7 +2595,7 @@ export interface operations {
                     data_fim?: string;
                     /**
                      * Format: date-time
-                     * @description Tipo de evento (`1`: VISITA, `2`: LIGACAO, `3`: OUTROS, `4`: EMAIL, `5`: WHATSAPP, `6`: SKYPE)Tipo de evento (1: VISITA, 2: LIGACAO, 3: OUTROS, 4: EMAIL, 5: WHATSAPP, 6: SKYPE)
+                     * @description Tipo de evento (`1`: VISITA, `2`: LIGACAO, `3`: OUTROS, `4`: EMAIL, `5`: WHATSAPP, `6`: VIDEOCHAMADA)Tipo de evento (1: VISITA, 2: LIGACAO, 3: OUTROS, 4: EMAIL, 5: WHATSAPP, 6: VIDEOCHAMADA)
                      */
                     data_inicio?: string;
                     /** @description Descrição do evento. */
@@ -2074,7 +2619,7 @@ export interface operations {
                      * @description ID do resultado do atendimento.
                      */
                     resultado_id?: number;
-                    /** @description Tipo de evento (`1`: VISITA, `2`: LIGACAO, `3`: OUTROS, `4`: EMAIL, `5`: WHATSAPP, `6`: SKYPE)Tipo de evento (1: VISITA, 2: LIGACAO, 3: OUTROS, 4: EMAIL, 5: WHATSAPP, 6: SKYPE). */
+                    /** @description Tipo de evento (`1`: VISITA, `2`: LIGACAO, `3`: OUTROS, `4`: EMAIL, `5`: WHATSAPP, `6`: VIDEOCHAMADA)Tipo de evento (1: VISITA, 2: LIGACAO, 3: OUTROS, 4: EMAIL, 5: WHATSAPP, 6: VIDEOCHAMADA). */
                     tipo: number;
                 }[] | {
                     /** @description Indica se o atendimento foi excluído. */
@@ -2222,7 +2767,7 @@ export interface operations {
                          */
                         resultado_id: number;
                         /**
-                         * @description Tipo de evento (1: VISITA, 2: LIGACAO, 3: OUTROS, 4: EMAIL, 5: WHATSAPP, 6: SKYPE).
+                         * @description Tipo de evento (1: VISITA, 2: LIGACAO, 3: OUTROS, 4: EMAIL, 5: WHATSAPP, 6: VIDEOCHAMADA).
                          * @default 0
                          * @example 1
                          */
@@ -3240,6 +3785,8 @@ export interface operations {
                         cidade?: string;
                         /** @description `CNPJ` para pessoa jurídica, `CPF` para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação. */
                         cnpj?: string;
+                        /** @description Código do cliente no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
+                        codigo_cliente_integracao?: string | null;
                         /** @description Informações adicionais do endereço do cliente. */
                         complemento?: string;
                         /** @description Lista de objetos Contato com os contatos do cliente. - nome (String: 50) - cargo (String: 30) - excluido (Boolean) - emails (List) - telefones (List) */
@@ -3490,6 +4037,8 @@ export interface operations {
                     cidade?: string;
                     /** @description CNPJ para pessoa jurídica, CPF para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação. */
                     cnpj?: string;
+                    /** @description Código do cliente no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre os clientes não excluídos. Envie null para remover a informação. */
+                    codigo_cliente_integracao?: string | null;
                     /** @description Informações adicinais do endereço do cliente. */
                     complemento?: string;
                     /** @description Lista de objetos Contato com os contatos do cliente. */
@@ -4103,6 +4652,8 @@ export interface operations {
                          * @example 46487899000110
                          */
                         cnpj?: string;
+                        /** @description Código do cliente no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
+                        codigo_cliente_integracao?: string | null;
                         /**
                          * @description Informações adicionais do endereço do cliente.
                          * @example sala 1402
@@ -4357,6 +4908,471 @@ export interface operations {
                     cidade?: string;
                     /** @description CNPJ para pessoa jurídica, CPF para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação. */
                     cnpj?: string;
+                    /** @description Código do cliente no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre os clientes não excluídos. Envie null para remover a informação. */
+                    codigo_cliente_integracao?: string | null;
+                    /** @description Informações adicionais do endereço do cliente. */
+                    complemento?: string;
+                    /** @description Lista de objetos Contato com os contatos do cliente. */
+                    contatos?: {
+                        /** @description Cargo do contato do cliente. */
+                        cargo?: string;
+                        /** @description Lista de objetos Email com os emails do contato. */
+                        emails?: {
+                            /** @description E-mail do contato. */
+                            email?: string;
+                        }[];
+                        /** @description Nome do contato do cliente. */
+                        nome?: string;
+                        /** @description Lista de objetos Telefone com os telefones do contato. */
+                        telefones?: {
+                            /** @description Número de telefone do contato. */
+                            numero?: string;
+                        }[];
+                    }[];
+                    /** @description Lista de objetos Email com os emails do cliente. */
+                    emails?: {
+                        /** @description E-mail do cliente. */
+                        email: string;
+                    }[];
+                    /** @description Lista de objetos EnderecoAdicional do cliente. */
+                    enderecos_adicionais?: {
+                        /** @description String: 200 */
+                        bairro: string;
+                        /** @description String: 9-  Pode ser informado com ou sem hífen. */
+                        cep: string;
+                        /** @description String: 200 */
+                        cidade: string;
+                        /** @description String: 200 */
+                        complemento: string;
+                        /** @description String: 200 */
+                        endereco: string;
+                        /** @description String: 2 */
+                        estado: string;
+                        /** @description Identificador único do endereço adicional do cliente. */
+                        id?: number;
+                        /** @description String: 100 */
+                        numero: string;
+                    }[];
+                    /** @description Sigla do Estado. */
+                    estado?: string;
+                    /** @description Indica se o cliente está excluído. */
+                    excluido?: boolean;
+                    /** @description Lista de campos extras do cliente. */
+                    extras?: {
+                        /** @description Identificador único do campo extra. */
+                        campo_id?: number;
+                        /** @description Valor do campo extra. O tipo deste atributo depende do tipo do campo extra. */
+                        valor?: string;
+                    }[];
+                    /** @description Identificação da inscrição estadual do cliente. */
+                    inscricao_estadual?: string;
+                    /**
+                     * Format: float
+                     * @description Valor do limite de crédito disponível para o cliente.
+                     */
+                    limite_credito_disponivel?: number;
+                    /**
+                     * Format: float
+                     * @description Valor do limite de crédito total do cliente.
+                     */
+                    limite_credito_total?: number;
+                    /** @description Identificador único do motivo de bloqueio do cliente. Obrigatório quando bloqueado=true ao passar um ID neste campo. */
+                    motivo_bloqueio_id?: number;
+                    /** @description Exceção fiscal que identifica o(s) cliente(s) sujeito(s) a esta configuração de ICMS-ST. Exemplo: “SIMPLES”. */
+                    nome_excecao_fiscal?: string;
+                    /** @description Nome fantasia (pessoa jurídica) / Apelido (pessoa física). */
+                    nome_fantasia?: string;
+                    /** @description Número do endereço do cliente. */
+                    numero?: string;
+                    /** @description Utilize para guardar quaisquer informações que não tenham campos específicos. */
+                    observacao?: string;
+                    /** @description Razão social para pessoa jurídica. Nome do cliente para pessoa física. */
+                    razao_social: string;
+                    /** @description Identificador da rede do cliente para diferenciação em relatórios. Exemplo: 456. */
+                    rede_id?: number;
+                    /** @description Rua do endereço do cliente. */
+                    rua?: string;
+                    /** @description Identificador do segmento do cliente para diferenciação em relatórios e políticas comerciais. Exemplo: 123. */
+                    segmento_id?: number;
+                    /** @description Código Suframa para clientes da Zona Franca de Manaus. Caso seja informado, todos os pedidos deste cliente terão IPI zerado (isento). */
+                    suframa?: string;
+                    /** @description Lista de objetos Telefone com os telefones do cliente. */
+                    telefones?: {
+                        /** @description Número de telefone do cliente. */
+                        numero: string;
+                    }[];
+                    /** @description J para pessoa jurídica, F para pessoa física. */
+                    tipo: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Precondition Failed */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Lista de erros encontrados na validação dos dados enviados. */
+                        erros?: {
+                            /**
+                             * @description Campo relacionado ao erro de validação.
+                             * @example razao_social
+                             */
+                            campo?: string;
+                            /**
+                             * @description Descrição do erro de validação.
+                             * @example Este campo é obrigatório.
+                             */
+                            mensagem?: string;
+                        }[];
+                        /**
+                         * @description Mensagem geral do erro de validação.
+                         * @example Dados inválidos
+                         */
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_clientes_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código do cliente no sistema integrador (codigo_cliente_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Bairro do cliente.
+                         * @example Centro
+                         */
+                        bairro?: string;
+                        /**
+                         * @description Indica se o cliente está bloqueado.
+                         * @default true
+                         * @example false
+                         */
+                        bloqueado: boolean;
+                        /**
+                         * @description Indica se o cliente possui bloqueio de acesso ao E-commerce B2B.
+                         * @default true
+                         * @example true
+                         */
+                        bloqueado_b2b: boolean;
+                        /**
+                         * @description Pode ser informado com ou sem hífen.
+                         * @example 89201010
+                         */
+                        cep?: string;
+                        /**
+                         * @description Cidade do cliente.
+                         * @example Joinville
+                         */
+                        cidade?: string;
+                        /**
+                         * @description `CNPJ` para pessoa jurídica, `CPF` para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação.
+                         * @example 46487899000110
+                         */
+                        cnpj?: string;
+                        /** @description Código do cliente no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
+                        codigo_cliente_integracao?: string | null;
+                        /**
+                         * @description Informações adicionais do endereço do cliente.
+                         * @example sala 1402
+                         */
+                        complemento?: string;
+                        /** @description Lista de objetos Contato com os contatos do cliente. - nome (String: 50) - cargo (String: 30) - excluido (Boolean) - emails (List) - telefones (List) */
+                        contatos?: {
+                            /** @example Gerente de Compras */
+                            cargo?: string;
+                            emails?: {
+                                /** @example lucas@zestore.com.br */
+                                email?: string;
+                                /**
+                                 * @default 0
+                                 * @example 13623835
+                                 */
+                                id: number;
+                                /** @example T */
+                                tipo?: string;
+                            }[];
+                            /**
+                             * @default true
+                             * @example false
+                             */
+                            excluido: boolean;
+                            /**
+                             * @default 0
+                             * @example 3064357
+                             */
+                            id: number;
+                            /** @example Lucas da Silva */
+                            nome?: string;
+                            telefones?: {
+                                /**
+                                 * @default 0
+                                 * @example 24021707
+                                 */
+                                id: number;
+                                /** @example (21) 1111-1234 */
+                                numero?: string;
+                                /** @example T */
+                                tipo?: string;
+                            }[];
+                        }[];
+                        /**
+                         * @description Identificador do criador do cliente. Este campo foi introduzido em 2021, registros antigos podem não retornar criador.
+                         * @default 0
+                         * @example 61534
+                         */
+                        criador_id: number;
+                        /**
+                         * @description Identificadores das divisões das quais o cliente pode comprar. Retornado no lugar de `representadas_ids` quando a sua conta **é** uma indústria com divisões.
+                         * @example [
+                         *       987
+                         *     ]
+                         */
+                        divisoes_ids?: number[];
+                        /** @description Lista de objetos Email com os emails do cliente. - e-mail (String: 75) */
+                        emails?: {
+                            /** @example jose@zestore.com.br */
+                            email?: string;
+                            /**
+                             * @default 0
+                             * @example 14104340
+                             */
+                            id: number;
+                            /** @example T */
+                            tipo?: string;
+                        }[];
+                        /** @description Lista de objetos EnderecoAdicional do cliente. - cep (String: 9) Pode ser informado com ou sem hífen. - endereco (String: 200) - numero (String: 100) - complemento (String: 200) - bairro (String: 200) - cidade (String: 200) - estado (String: 2) */
+                        enderecos_adicionais?: {
+                            /** @example Bom Retiro */
+                            bairro?: string;
+                            /** @example 89223005 */
+                            cep?: string;
+                            /** @example Joinville */
+                            cidade?: string;
+                            /** @example  */
+                            complemento?: string;
+                            /** @example Av. Rolf Wiest */
+                            endereco?: string;
+                            /** @example SC */
+                            estado?: string;
+                            /**
+                             * @default 0
+                             * @example 4762589
+                             */
+                            id: number;
+                            /** @example 277 */
+                            numero?: string;
+                            /** @example 2023-06-28 15:08:26 */
+                            ultima_alteracao?: string;
+                        }[];
+                        /**
+                         * @description Sigla do Estado.
+                         * @example SC
+                         */
+                        estado?: string;
+                        /**
+                         * @description Indica se o cliente está excluído.
+                         * @default true
+                         * @example true
+                         */
+                        excluido: boolean;
+                        /** @description Lista de campos extras do cliente */
+                        extras?: {
+                            /** @description Identificador único do campo extra. */
+                            campo_extra_id?: string;
+                            /** @description Nome do campo extra. */
+                            nome?: string;
+                            /** @description Retorna o nome do arquivo se o campo for do tipo arquivo. */
+                            nome_arquivo?: string;
+                            /** @description (“0”) Texto , (“1”) Data, ("2") Numérico, ("3") Lista, ("4") Arquivo */
+                            tipo?: string;
+                            /** @description O tipo deste atributo depende do tipo do campo extra como descrito na tabela abaixo. */
+                            valor?: string;
+                            /** @description Retorna o valor do arquivo se o campo for do tipo arquivo. */
+                            valor_arquivo?: string;
+                            /** @description Retorna uma data se o campo for do tipo data. */
+                            valor_data?: string;
+                            /** @description Retorna um Double se o campo for do tipo numérico. */
+                            valor_decimal?: string;
+                            /** @description Retorna uma lista de ids e valores dos itens da lista, ex: \[\[1, "sp"], \[2, "sc"]]. */
+                            valor_lista?: Record<string, unknown>[];
+                            /** @description Retorna um texto se o campo for do tipo texto. */
+                            valor_texto?: string;
+                        }[];
+                        /**
+                         * @description Identificador único.
+                         * @default 0
+                         * @example 7318748
+                         */
+                        id: number;
+                        /**
+                         * @description Identificação da inscrição estadual do cliente.
+                         * @example ISENTO
+                         */
+                        inscricao_estadual?: string;
+                        /** @description Lista de objetos LimiteCreditoCliente, cada elemento da lista é um objeto no formato: \{"limite_disponivel": Float, "limite_total": Float\} */
+                        limite_credito?: Record<string, unknown>[];
+                        /**
+                         * @description Exceção fiscal que identifica o(s) cliente(s) sujeito(s) a esta configuração de ICMS-ST. Ex: “SIMPLES”.
+                         * @example Isento
+                         */
+                        nome_excecao_fiscal?: string;
+                        /**
+                         * @description Nome fantasia (pessoa jurídica) / Apelido (pessoa física).
+                         * @example Zé Store
+                         */
+                        nome_fantasia?: string;
+                        /**
+                         * @description Número do endereço do cliente.
+                         * @example 121
+                         */
+                        numero?: string;
+                        /**
+                         * @description Utilize para guardar quaisquer informações que não tenham campos específicos.
+                         * @example Cliente com ótimo histórico de pagamentos.
+                         */
+                        observacao?: string;
+                        /**
+                         * @description Razão social para pessoa jurídica. Nome do cliente para pessoa física.
+                         * @example Loja do Zé LTDA
+                         */
+                        razao_social?: string;
+                        /**
+                         * @description Identificadores das representadas das quais o cliente pode comprar. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example [
+                         *       987
+                         *     ]
+                         */
+                        representadas_ids?: number[];
+                        /**
+                         * @description Rua do endereço do cliente.
+                         * @example Rua Abdon Batista
+                         */
+                        rua?: string;
+                        /**
+                         * @description Código Suframa para clientes da Zona Franca de Manaus. Caso seja informado, todos os pedidos deste cliente terão IPI zerado (isento).
+                         * @example
+                         */
+                        suframa?: string;
+                        /** @description Lista de IDs das tags vinculadas ao cliente. Ex: \[1, 5, 12]. */
+                        tags?: Record<string, unknown>[];
+                        /** @description Lista de objetos Telefone com os telefones do cliente. - numero (String: 30) */
+                        telefones?: {
+                            /**
+                             * @default 0
+                             * @example 24609065
+                             */
+                            id: number;
+                            /** @example (47) 9876-5432 */
+                            numero?: string;
+                            /** @example T */
+                            tipo?: string;
+                        }[];
+                        /**
+                         * @description `J` para pessoa jurídica, `F` para pessoa física.
+                         * @example J
+                         */
+                        tipo?: string;
+                        /**
+                         * @description Data e hora da última modificação deste cliente no Mercos.
+                         * @example 2023-06-28 15:10:11
+                         */
+                        ultima_alteracao: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v1_clientes_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código do cliente no sistema integrador (codigo_cliente_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @description Bairro do cliente. */
+                    bairro?: string;
+                    /** @description Indica se o cliente está bloqueado. Ao desbloquear um cliente, motivo_bloqueio_id será alterado para null. */
+                    bloqueado?: boolean;
+                    /** @description Indica se o cliente possui bloqueio de acesso ao E-commerce B2B. */
+                    bloqueado_b2b?: boolean;
+                    /** @description CEP do cliente. Pode ser informado com ou sem hífen. */
+                    cep?: string;
+                    /** @description Cidade do cliente. */
+                    cidade?: string;
+                    /** @description CNPJ para pessoa jurídica, CPF para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação. */
+                    cnpj?: string;
+                    /** @description Código do cliente no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre os clientes não excluídos. Envie null para remover a informação. */
+                    codigo_cliente_integracao?: string | null;
                     /** @description Informações adicionais do endereço do cliente. */
                     complemento?: string;
                     /** @description Lista de objetos Contato com os contatos do cliente. */
@@ -4528,6 +5544,7 @@ export interface operations {
                  *         "nome_fantasia": "Mercearia Boa Vista",
                  *         "tipo": "J",
                  *         "cnpj": "12345678000199",
+                 *         "codigo_cliente_integracao": "ERP-1234",
                  *         "emails": [
                  *           {
                  *             "email": "compras@boavista.com.br"
@@ -4545,6 +5562,10 @@ export interface operations {
                  *         "motivo_bloqueio_id": 42,
                  *         "limite_credito_disponivel": 1500,
                  *         "limite_credito_total": 5000
+                 *       },
+                 *       {
+                 *         "codigo_cliente_integracao": "ERP-1237",
+                 *         "observacao": "Cliente identificado pelo código do ERP"
                  *       },
                  *       {
                  *         "id": 1236,
@@ -4565,6 +5586,8 @@ export interface operations {
                     cidade?: string;
                     /** @description CNPJ para pessoa jurídica, CPF para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação. Enviar vazio remove o documento do cliente. */
                     cnpj?: string;
+                    /** @description Código do cliente no sistema que está integrando ao Mercos, com até 60 caracteres. Com id, é o valor a gravar: deve ser único por empresa entre os clientes não excluídos, sem diferenciar maiúsculas, minúsculas e acentos, e null ou vazio remove a informação. Clientes do mesmo lote podem trocar de código entre si. Sem id, identifica o cliente a alterar ou excluir e não é alterado; apenas clientes não excluídos são localizados pelo código. */
+                    codigo_cliente_integracao?: string | null;
                     /** @description Informações adicionais do endereço do cliente. */
                     complemento?: string;
                     /** @description Lista de contatos do cliente. Cada item aceita id, nome, cargo, excluido, emails e telefones. */
@@ -4610,7 +5633,7 @@ export interface operations {
                     }[];
                     /** @description Sigla do Estado. */
                     estado?: string;
-                    /** @description Informe true para excluir o cliente. Neste caso os demais campos do item são ignorados. Não é possível restaurar um cliente já excluído. */
+                    /** @description Informe true para excluir o cliente, identificado pelo id ou pelo codigo_cliente_integracao. Neste caso os demais campos do item são ignorados. Não é possível restaurar um cliente já excluído. */
                     excluido?: boolean;
                     /** @description Lista de campos extras do cliente. Cada item aceita campo_id e valor, cujo tipo depende do tipo do campo extra. */
                     extras?: {
@@ -4619,8 +5642,8 @@ export interface operations {
                         /** @description Valor do campo extra. O tipo deste atributo depende do tipo do campo extra. */
                         valor?: string;
                     }[];
-                    /** @description Identificador do cliente no Mercos que será alterado ou excluído. Obrigatório em todos os itens do lote. */
-                    id: number;
+                    /** @description Identificador do cliente no Mercos que será alterado ou excluído. Cada item precisa do id ou do codigo_cliente_integracao; com os dois, vale o id. */
+                    id?: number;
                     /** @description Identificação da inscrição estadual do cliente. */
                     inscricao_estadual?: string;
                     /**
@@ -4709,10 +5732,14 @@ export interface operations {
     get_v1_comissoes: {
         parameters: {
             query?: {
+                /** @description Retorna apenas os registros alterados após a data e hora informadas. Formato "yyyy-mm-dd hh:mm:ss". */
+                alterado_apos?: string;
                 /** @description Filtra pelo identificador do colaborador. */
                 colaborador_id?: number;
                 /** @description Filtra pelo identificador do pedido. */
                 pedido_id?: number;
+                /** @description Retorna apenas os registros com `id` maior que o informado. Usado para paginar consultas grandes. */
+                ultimo_id?: number;
             };
             header?: never;
             path?: never;
@@ -4753,6 +5780,11 @@ export interface operations {
                         representada_id?: number | null;
                         /** @description Status da comissão: 0=prevista, 1=confirmada, 2=paga, 3=cancelada. */
                         status?: number;
+                        /**
+                         * @description Data e hora da última modificação desta comissão no Mercos.
+                         * @example 2026-03-10 14:32:05
+                         */
+                        ultima_alteracao: string;
                         /** @description Valor base utilizado para o cálculo da comissão. Opcional. */
                         valor_base?: number | null;
                         /** @description Valor total do pedido sem os descontos. Opcional. */
@@ -4843,6 +5875,11 @@ export interface operations {
                         representada_id?: number | null;
                         /** @description Status da comissão: 0=prevista, 1=confirmada, 2=paga, 3=cancelada. */
                         status?: number;
+                        /**
+                         * @description Data e hora da última modificação desta comissão no Mercos.
+                         * @example 2026-03-10 14:32:05
+                         */
+                        ultima_alteracao?: string;
                         /** @description Valor base utilizado para o cálculo da comissão. Opcional. */
                         valor_base?: number | null;
                         /** @description Valor total do pedido sem os descontos. Opcional. */
@@ -4901,6 +5938,11 @@ export interface operations {
                         representada_id?: number | null;
                         /** @description Status da comissão: 0=prevista, 1=confirmada, 2=paga, 3=cancelada. */
                         status?: number;
+                        /**
+                         * @description Data e hora da última modificação desta comissão no Mercos.
+                         * @example 2026-03-10 14:32:05
+                         */
+                        ultima_alteracao: string;
                         /** @description Valor base utilizado para o cálculo da comissão. Opcional. */
                         valor_base?: number | null;
                         /** @description Valor total do pedido sem os descontos. Opcional. */
@@ -4996,6 +6038,11 @@ export interface operations {
                         representada_id?: number | null;
                         /** @description Status da comissão: 0=prevista, 1=confirmada, 2=paga, 3=cancelada. */
                         status?: number;
+                        /**
+                         * @description Data e hora da última modificação desta comissão no Mercos.
+                         * @example 2026-03-10 14:32:05
+                         */
+                        ultima_alteracao?: string;
                         /** @description Valor base utilizado para o cálculo da comissão. Opcional. */
                         valor_base?: number | null;
                         /** @description Valor total do pedido sem os descontos. Opcional. */
@@ -5054,6 +6101,11 @@ export interface operations {
                         representada_id?: number | null;
                         /** @description Status da comissão: 0=prevista, 1=confirmada, 2=paga, 3=cancelada. */
                         status?: number;
+                        /**
+                         * @description Data e hora da última modificação desta comissão no Mercos.
+                         * @example 2026-03-10 14:32:05
+                         */
+                        ultima_alteracao: string;
                         /** @description Valor base utilizado para o cálculo da comissão. Opcional. */
                         valor_base?: number | null;
                         /** @description Valor total do pedido sem os descontos. Opcional. */
@@ -5510,6 +6562,2297 @@ export interface operations {
             };
         };
     };
+    get_v1_configuracoes_cbs: {
+        parameters: {
+            query?: {
+                /** @description Retorna as regras alteradas após esta data e hora, no formato `AAAA-MM-DD HH:MM:SS`. Sem este filtro, as regras excluídas não são retornadas. Com ele, as regras excluídas após a data informada também são retornadas, com `excluido = true`, para que o seu sistema possa removê-las. */
+                alterado_apos?: string;
+                /** @description Filtra os registros de uma divisão. Disponível apenas nas contas de indústria com divisões; nas demais contas o filtro é ignorado. Sem este filtro, a consulta retorna os registros de todas as divisões. O valor precisa ser o `id` de uma divisão da sua conta. */
+                divisao_id?: number;
+                /** @description Para contas sem divisões, no lugar de `divisao_id`. */
+                representada_id?: number;
+                /** @description Usado junto com `alterado_apos` para percorrer as páginas da consulta. */
+                ultimo_id?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota de CBS, em percentual, com até 4 casas decimais.
+                         * @example 8.8
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de CBS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example cbs-01
+                         */
+                        codigo_cbs_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 15
+                         */
+                        id: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome que identifica a regra (até 100 caracteres). Gerado pelo Mercos no padrão `Regra X` quando não informado.
+                         * @example CBS Alíquota Padrão
+                         */
+                        nome_regra?: string;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       12345,
+                         *       67897
+                         *     ]
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da alíquota, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_aliquota?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    }[];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Precondition Failed — `divisao_id` inválido, ou a requisição enviou o parâmetro antigo `representada_id`. */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: {
+                            campo?: string;
+                            mensagem?: string;
+                        }[];
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    post_v1_configuracoes_cbs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Alíquota de CBS, em percentual, de 0 a 100, com até 4 casas decimais.
+                     */
+                    aliquota: number;
+                    /** @description Código da regra de CBS no seu sistema (até 60 caracteres). Quando informado, precisa ser único entre as regras não excluídas da conta. */
+                    codigo_cbs_integracao?: string | null;
+                    /**
+                     * @description Identificador da divisão à qual a regra pertence. Disponível apenas nas contas de indústria com divisões: nas demais contas o campo responde `422`. Opcional: quando não informado, o Mercos usa a divisão associada à integração. Itens do mesmo lote podem informar divisões diferentes.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /** @description Códigos NCM aos quais a regra se aplica (até 20 caracteres cada, até 300 por regra). O NCM não precisa estar vinculado a um produto cadastrado. Quando `ncms` e `produtos` não são informados, a regra vale para todos os NCMs e produtos. */
+                    ncms?: string[];
+                    /** @description Nome que identifica a regra (até 100 caracteres). Precisa ser único entre as regras não excluídas da conta. Quando não informado, o Mercos gera um nome no padrão `Regra X`, usando o menor número livre. */
+                    nome_regra?: string | null;
+                    /** @description IDs dos produtos do Mercos aos quais a regra se aplica (até 300 por regra). Os produtos precisam pertencer à divisão/representada da regra. */
+                    produtos?: number[];
+                    /**
+                     * Format: double
+                     * @description Percentual de redução da alíquota, de 0 a 100, com até 4 casas decimais. Valor padrão: `0`.
+                     */
+                    reducao_aliquota?: number | null;
+                    /**
+                     * Format: date
+                     * @description Fim da vigência, no formato `AAAA-MM-DD`; a regra vale até o fim desse dia. Precisa ser igual ou posterior a `vigente_de`. Quando não informado, `null` ou vazio, a regra fica sem data final.
+                     * @example 2027-12-31
+                     */
+                    vigente_ate?: string | null;
+                    /**
+                     * Format: date
+                     * @description Início da vigência, no formato `AAAA-MM-DD`. Aceita data passada ou futura. Quando não informado, a regra começa na data da criação. Não aceita `null` nem vazio.
+                     * @example 2027-01-01
+                     */
+                    vigente_de?: string;
+                }[];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota de CBS, em percentual, com até 4 casas decimais.
+                         * @example 8.8
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de CBS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example cbs-01
+                         */
+                        codigo_cbs_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 15
+                         */
+                        id?: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome que identifica a regra (até 100 caracteres). Gerado pelo Mercos no padrão `Regra X` quando não informado.
+                         * @example CBS Alíquota Padrão
+                         */
+                        nome_regra?: string;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       12345,
+                         *       67897
+                         *     ]
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da alíquota, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_aliquota?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao?: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    }[];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_configuracoes_cbs_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID da regra de CBS no sistema Mercos. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota de CBS, em percentual, com até 4 casas decimais.
+                         * @example 8.8
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de CBS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example cbs-01
+                         */
+                        codigo_cbs_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 15
+                         */
+                        id: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome que identifica a regra (até 100 caracteres). Gerado pelo Mercos no padrão `Regra X` quando não informado.
+                         * @example CBS Alíquota Padrão
+                         */
+                        nome_regra?: string;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       12345,
+                         *       67897
+                         *     ]
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da alíquota, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_aliquota?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v1_configuracoes_cbs_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID da regra de CBS no sistema Mercos. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Alíquota de CBS, em percentual, de 0 a 100, com até 4 casas decimais.
+                     */
+                    aliquota?: number;
+                    /** @description Código da regra de CBS no seu sistema (até 60 caracteres). Quando informado, precisa ser único entre as regras não excluídas da conta. */
+                    codigo_cbs_integracao?: string | null;
+                    /**
+                     * @description Move a regra para a divisão informada. Disponível apenas nas contas de indústria com divisões. Uma regra com produtos vinculados só pode ser movida enviando `produtos` no mesmo PUT. Quando não informado, a regra permanece na divisão atual.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /** @description Envie `true` para excluir a regra. Os demais campos são ignorados e a regra não pode mais ser alterada. */
+                    excluido?: boolean;
+                    /** @description Códigos NCM aos quais a regra se aplica (até 20 caracteres cada, até 300 por regra). O NCM não precisa estar vinculado a um produto cadastrado. Quando `ncms` e `produtos` não são informados, a regra vale para todos os NCMs e produtos. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    ncms?: string[];
+                    /** @description Nome que identifica a regra (até 100 caracteres). Precisa ser único entre as regras não excluídas da conta. Quando não informado (ou enviado vazio), o Mercos gera um nome no padrão `Regra X`, usando o menor número livre. */
+                    nome_regra?: string | null;
+                    /** @description IDs dos produtos do Mercos aos quais a regra se aplica (até 300 por regra). Os produtos precisam pertencer à divisão/representada da regra. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    produtos?: number[];
+                    /**
+                     * Format: double
+                     * @description Percentual de redução da alíquota, de 0 a 100, com até 4 casas decimais. Valor padrão: `0`.
+                     */
+                    reducao_aliquota?: number | null;
+                    /**
+                     * Format: date
+                     * @description Fim da vigência, no formato `AAAA-MM-DD`; a regra vale até o fim desse dia. Precisa ser igual ou posterior a `vigente_de` (o enviado ou o atual). Quando não informado, mantém o valor atual. `null` ou vazio remove a data final.
+                     * @example 2027-12-31
+                     */
+                    vigente_ate?: string | null;
+                    /**
+                     * Format: date
+                     * @description Início da vigência, no formato `AAAA-MM-DD`. Aceita data passada ou futura. Quando não informado, mantém o valor atual. Não aceita `null` nem vazio.
+                     * @example 2027-01-01
+                     */
+                    vigente_de?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota de CBS, em percentual, com até 4 casas decimais.
+                         * @example 8.8
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de CBS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example cbs-01
+                         */
+                        codigo_cbs_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 15
+                         */
+                        id?: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome que identifica a regra (até 100 caracteres). Gerado pelo Mercos no padrão `Regra X` quando não informado.
+                         * @example CBS Alíquota Padrão
+                         */
+                        nome_regra?: string;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       12345,
+                         *       67897
+                         *     ]
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da alíquota, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_aliquota?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao?: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_configuracoes_cbs_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código da regra de CBS no sistema integrador (codigo_cbs_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota de CBS, em percentual, com até 4 casas decimais.
+                         * @example 8.8
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de CBS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example cbs-01
+                         */
+                        codigo_cbs_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 15
+                         */
+                        id: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome que identifica a regra (até 100 caracteres). Gerado pelo Mercos no padrão `Regra X` quando não informado.
+                         * @example CBS Alíquota Padrão
+                         */
+                        nome_regra?: string;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       12345,
+                         *       67897
+                         *     ]
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da alíquota, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_aliquota?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v1_configuracoes_cbs_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código da regra de CBS no sistema integrador (codigo_cbs_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Alíquota de CBS, em percentual, de 0 a 100, com até 4 casas decimais.
+                     */
+                    aliquota?: number;
+                    /** @description Código da regra de CBS no seu sistema (até 60 caracteres). Quando informado, precisa ser único entre as regras não excluídas da conta. */
+                    codigo_cbs_integracao?: string | null;
+                    /**
+                     * @description Move a regra para a divisão informada. Disponível apenas nas contas de indústria com divisões. Uma regra com produtos vinculados só pode ser movida enviando `produtos` no mesmo PUT. Quando não informado, a regra permanece na divisão atual.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /** @description Envie `true` para excluir a regra. Os demais campos são ignorados e a regra não pode mais ser alterada. */
+                    excluido?: boolean;
+                    /** @description Códigos NCM aos quais a regra se aplica (até 20 caracteres cada, até 300 por regra). O NCM não precisa estar vinculado a um produto cadastrado. Quando `ncms` e `produtos` não são informados, a regra vale para todos os NCMs e produtos. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    ncms?: string[];
+                    /** @description Nome que identifica a regra (até 100 caracteres). Precisa ser único entre as regras não excluídas da conta. Quando não informado (ou enviado vazio), o Mercos gera um nome no padrão `Regra X`, usando o menor número livre. */
+                    nome_regra?: string | null;
+                    /** @description IDs dos produtos do Mercos aos quais a regra se aplica (até 300 por regra). Os produtos precisam pertencer à divisão/representada da regra. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    produtos?: number[];
+                    /**
+                     * Format: double
+                     * @description Percentual de redução da alíquota, de 0 a 100, com até 4 casas decimais. Valor padrão: `0`.
+                     */
+                    reducao_aliquota?: number | null;
+                    /**
+                     * Format: date
+                     * @description Fim da vigência, no formato `AAAA-MM-DD`; a regra vale até o fim desse dia. Precisa ser igual ou posterior a `vigente_de` (o enviado ou o atual). Quando não informado, mantém o valor atual. `null` ou vazio remove a data final.
+                     * @example 2027-12-31
+                     */
+                    vigente_ate?: string | null;
+                    /**
+                     * Format: date
+                     * @description Início da vigência, no formato `AAAA-MM-DD`. Aceita data passada ou futura. Quando não informado, mantém o valor atual. Não aceita `null` nem vazio.
+                     * @example 2027-01-01
+                     */
+                    vigente_de?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota de CBS, em percentual, com até 4 casas decimais.
+                         * @example 8.8
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de CBS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example cbs-01
+                         */
+                        codigo_cbs_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 15
+                         */
+                        id?: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome que identifica a regra (até 100 caracteres). Gerado pelo Mercos no padrão `Regra X` quando não informado.
+                         * @example CBS Alíquota Padrão
+                         */
+                        nome_regra?: string;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       12345,
+                         *       67897
+                         *     ]
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da alíquota, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_aliquota?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao?: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_configuracoes_ibs: {
+        parameters: {
+            query?: {
+                /** @description Retorna as regras alteradas após esta data e hora, no formato `AAAA-MM-DD HH:MM:SS`. Sem este filtro, as regras excluídas não são retornadas. Com ele, as regras excluídas após a data informada também são retornadas, com `excluido = true`, para que o seu sistema possa removê-las. */
+                alterado_apos?: string;
+                /** @description Filtra os registros de uma divisão. Disponível apenas nas contas de indústria com divisões; nas demais contas o filtro é ignorado. Sem este filtro, a consulta retorna os registros de todas as divisões. O valor precisa ser o `id` de uma divisão da sua conta. */
+                divisao_id?: number;
+                /** @description Para contas sem divisões, no lugar de `divisao_id`. */
+                representada_id?: number;
+                /**
+                 * @description Retorna apenas as regras com a UF de destino informada. Não distingue maiúsculas e minúsculas. Regras válidas para todos os estados não são retornadas por este filtro.
+                 * @example SC
+                 */
+                uf?: string;
+                /** @description Usado junto com `alterado_apos` para percorrer as páginas da consulta. */
+                ultimo_id?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota estadual do IBS, em percentual, com até 4 casas decimais.
+                         * @example 17.5
+                         */
+                        aliquota_estadual?: number;
+                        /**
+                         * Format: double
+                         * @description Alíquota municipal do IBS, em percentual, com até 4 casas decimais.
+                         * @example 2.25
+                         */
+                        aliquota_municipal?: number;
+                        /**
+                         * @description Código da regra de IBS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example ibs-05
+                         */
+                        codigo_ibs_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 9
+                         */
+                        id: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da alíquota, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_aliquota?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * @description UF de destino dos clientes aos quais a regra se aplica. `null` indica que a regra vale para todos os estados.
+                         * @example SC
+                         */
+                        uf_destino?: string | null;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    }[];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Precondition Failed — `divisao_id` inválido, ou a requisição enviou o parâmetro antigo `representada_id`. */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: {
+                            campo?: string;
+                            mensagem?: string;
+                        }[];
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    post_v1_configuracoes_ibs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Alíquota estadual do IBS, em percentual, de 0 a 100, com até 4 casas decimais.
+                     */
+                    aliquota_estadual: number;
+                    /**
+                     * Format: double
+                     * @description Alíquota municipal do IBS, em percentual, de 0 a 100, com até 4 casas decimais.
+                     */
+                    aliquota_municipal: number;
+                    /** @description Código da regra de IBS no seu sistema (até 60 caracteres). Quando informado, precisa ser único entre as regras não excluídas da conta. */
+                    codigo_ibs_integracao?: string | null;
+                    /**
+                     * @description Identificador da divisão à qual a regra pertence. Disponível apenas nas contas de indústria com divisões: nas demais contas o campo responde `422`. Opcional: quando não informado, o Mercos usa a divisão associada à integração. Itens do mesmo lote podem informar divisões diferentes.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /** @description Códigos NCM aos quais a regra se aplica (até 20 caracteres cada, até 300 por regra). O NCM não precisa estar vinculado a um produto cadastrado. Quando `ncms` e `produtos` não são informados, a regra vale para todos os NCMs e produtos. */
+                    ncms?: string[];
+                    /** @description IDs dos produtos do Mercos aos quais a regra se aplica (até 300 por regra). Os produtos precisam pertencer à divisão/representada da regra. */
+                    produtos?: number[];
+                    /**
+                     * Format: double
+                     * @description Percentual de redução da alíquota, de 0 a 100, com até 4 casas decimais. Valor padrão: `0`.
+                     */
+                    reducao_aliquota?: number | null;
+                    /**
+                     * @description Sigla da UF de destino dos clientes aos quais a regra se aplica. Quando não informada, a regra vale para todos os estados.
+                     * @example SC
+                     */
+                    uf_destino?: string | null;
+                    /**
+                     * Format: date
+                     * @description Fim da vigência, no formato `AAAA-MM-DD`; a regra vale até o fim desse dia. Precisa ser igual ou posterior a `vigente_de`. Quando não informado, `null` ou vazio, a regra fica sem data final.
+                     * @example 2027-12-31
+                     */
+                    vigente_ate?: string | null;
+                    /**
+                     * Format: date
+                     * @description Início da vigência, no formato `AAAA-MM-DD`. Aceita data passada ou futura. Quando não informado, a regra começa na data da criação. Não aceita `null` nem vazio.
+                     * @example 2027-01-01
+                     */
+                    vigente_de?: string;
+                }[];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota estadual do IBS, em percentual, com até 4 casas decimais.
+                         * @example 17.5
+                         */
+                        aliquota_estadual?: number;
+                        /**
+                         * Format: double
+                         * @description Alíquota municipal do IBS, em percentual, com até 4 casas decimais.
+                         * @example 2.25
+                         */
+                        aliquota_municipal?: number;
+                        /**
+                         * @description Código da regra de IBS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example ibs-05
+                         */
+                        codigo_ibs_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 9
+                         */
+                        id?: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da alíquota, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_aliquota?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * @description UF de destino dos clientes aos quais a regra se aplica. `null` indica que a regra vale para todos os estados.
+                         * @example SC
+                         */
+                        uf_destino?: string | null;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao?: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    }[];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_configuracoes_ibs_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID da regra de IBS no sistema Mercos. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota estadual do IBS, em percentual, com até 4 casas decimais.
+                         * @example 17.5
+                         */
+                        aliquota_estadual?: number;
+                        /**
+                         * Format: double
+                         * @description Alíquota municipal do IBS, em percentual, com até 4 casas decimais.
+                         * @example 2.25
+                         */
+                        aliquota_municipal?: number;
+                        /**
+                         * @description Código da regra de IBS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example ibs-05
+                         */
+                        codigo_ibs_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 9
+                         */
+                        id: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da alíquota, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_aliquota?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * @description UF de destino dos clientes aos quais a regra se aplica. `null` indica que a regra vale para todos os estados.
+                         * @example SC
+                         */
+                        uf_destino?: string | null;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v1_configuracoes_ibs_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID da regra de IBS no sistema Mercos. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Alíquota estadual do IBS, em percentual, de 0 a 100, com até 4 casas decimais.
+                     */
+                    aliquota_estadual?: number;
+                    /**
+                     * Format: double
+                     * @description Alíquota municipal do IBS, em percentual, de 0 a 100, com até 4 casas decimais.
+                     */
+                    aliquota_municipal?: number;
+                    /** @description Código da regra de IBS no seu sistema (até 60 caracteres). Quando informado, precisa ser único entre as regras não excluídas da conta. */
+                    codigo_ibs_integracao?: string | null;
+                    /**
+                     * @description Move a regra para a divisão informada. Disponível apenas nas contas de indústria com divisões. Uma regra com produtos vinculados só pode ser movida enviando `produtos` no mesmo PUT. Quando não informado, a regra permanece na divisão atual.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /** @description Envie `true` para excluir a regra. Os demais campos são ignorados e a regra não pode mais ser alterada. */
+                    excluido?: boolean;
+                    /** @description Códigos NCM aos quais a regra se aplica (até 20 caracteres cada, até 300 por regra). O NCM não precisa estar vinculado a um produto cadastrado. Quando `ncms` e `produtos` não são informados, a regra vale para todos os NCMs e produtos. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    ncms?: string[];
+                    /** @description IDs dos produtos do Mercos aos quais a regra se aplica (até 300 por regra). Os produtos precisam pertencer à divisão/representada da regra. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    produtos?: number[];
+                    /**
+                     * Format: double
+                     * @description Percentual de redução da alíquota, de 0 a 100, com até 4 casas decimais. Valor padrão: `0`.
+                     */
+                    reducao_aliquota?: number | null;
+                    /**
+                     * @description Sigla da UF de destino dos clientes aos quais a regra se aplica. Quando não informada ou enviada como `null`, a regra vale para todos os estados.
+                     * @example SC
+                     */
+                    uf_destino?: string | null;
+                    /**
+                     * Format: date
+                     * @description Fim da vigência, no formato `AAAA-MM-DD`; a regra vale até o fim desse dia. Precisa ser igual ou posterior a `vigente_de` (o enviado ou o atual). Quando não informado, mantém o valor atual. `null` ou vazio remove a data final.
+                     * @example 2027-12-31
+                     */
+                    vigente_ate?: string | null;
+                    /**
+                     * Format: date
+                     * @description Início da vigência, no formato `AAAA-MM-DD`. Aceita data passada ou futura. Quando não informado, mantém o valor atual. Não aceita `null` nem vazio.
+                     * @example 2027-01-01
+                     */
+                    vigente_de?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota estadual do IBS, em percentual, com até 4 casas decimais.
+                         * @example 17.5
+                         */
+                        aliquota_estadual?: number;
+                        /**
+                         * Format: double
+                         * @description Alíquota municipal do IBS, em percentual, com até 4 casas decimais.
+                         * @example 2.25
+                         */
+                        aliquota_municipal?: number;
+                        /**
+                         * @description Código da regra de IBS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example ibs-05
+                         */
+                        codigo_ibs_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 9
+                         */
+                        id?: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da alíquota, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_aliquota?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * @description UF de destino dos clientes aos quais a regra se aplica. `null` indica que a regra vale para todos os estados.
+                         * @example SC
+                         */
+                        uf_destino?: string | null;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao?: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_configuracoes_ibs_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código da regra de IBS no sistema integrador (codigo_ibs_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota estadual do IBS, em percentual, com até 4 casas decimais.
+                         * @example 17.5
+                         */
+                        aliquota_estadual?: number;
+                        /**
+                         * Format: double
+                         * @description Alíquota municipal do IBS, em percentual, com até 4 casas decimais.
+                         * @example 2.25
+                         */
+                        aliquota_municipal?: number;
+                        /**
+                         * @description Código da regra de IBS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example ibs-05
+                         */
+                        codigo_ibs_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 9
+                         */
+                        id: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da alíquota, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_aliquota?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * @description UF de destino dos clientes aos quais a regra se aplica. `null` indica que a regra vale para todos os estados.
+                         * @example SC
+                         */
+                        uf_destino?: string | null;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v1_configuracoes_ibs_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código da regra de IBS no sistema integrador (codigo_ibs_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Alíquota estadual do IBS, em percentual, de 0 a 100, com até 4 casas decimais.
+                     */
+                    aliquota_estadual?: number;
+                    /**
+                     * Format: double
+                     * @description Alíquota municipal do IBS, em percentual, de 0 a 100, com até 4 casas decimais.
+                     */
+                    aliquota_municipal?: number;
+                    /** @description Código da regra de IBS no seu sistema (até 60 caracteres). Quando informado, precisa ser único entre as regras não excluídas da conta. */
+                    codigo_ibs_integracao?: string | null;
+                    /**
+                     * @description Move a regra para a divisão informada. Disponível apenas nas contas de indústria com divisões. Uma regra com produtos vinculados só pode ser movida enviando `produtos` no mesmo PUT. Quando não informado, a regra permanece na divisão atual.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /** @description Envie `true` para excluir a regra. Os demais campos são ignorados e a regra não pode mais ser alterada. */
+                    excluido?: boolean;
+                    /** @description Códigos NCM aos quais a regra se aplica (até 20 caracteres cada, até 300 por regra). O NCM não precisa estar vinculado a um produto cadastrado. Quando `ncms` e `produtos` não são informados, a regra vale para todos os NCMs e produtos. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    ncms?: string[];
+                    /** @description IDs dos produtos do Mercos aos quais a regra se aplica (até 300 por regra). Os produtos precisam pertencer à divisão/representada da regra. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    produtos?: number[];
+                    /**
+                     * Format: double
+                     * @description Percentual de redução da alíquota, de 0 a 100, com até 4 casas decimais. Valor padrão: `0`.
+                     */
+                    reducao_aliquota?: number | null;
+                    /**
+                     * @description Sigla da UF de destino dos clientes aos quais a regra se aplica. Quando não informada ou enviada como `null`, a regra vale para todos os estados.
+                     * @example SC
+                     */
+                    uf_destino?: string | null;
+                    /**
+                     * Format: date
+                     * @description Fim da vigência, no formato `AAAA-MM-DD`; a regra vale até o fim desse dia. Precisa ser igual ou posterior a `vigente_de` (o enviado ou o atual). Quando não informado, mantém o valor atual. `null` ou vazio remove a data final.
+                     * @example 2027-12-31
+                     */
+                    vigente_ate?: string | null;
+                    /**
+                     * Format: date
+                     * @description Início da vigência, no formato `AAAA-MM-DD`. Aceita data passada ou futura. Quando não informado, mantém o valor atual. Não aceita `null` nem vazio.
+                     * @example 2027-01-01
+                     */
+                    vigente_de?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota estadual do IBS, em percentual, com até 4 casas decimais.
+                         * @example 17.5
+                         */
+                        aliquota_estadual?: number;
+                        /**
+                         * Format: double
+                         * @description Alíquota municipal do IBS, em percentual, com até 4 casas decimais.
+                         * @example 2.25
+                         */
+                        aliquota_municipal?: number;
+                        /**
+                         * @description Código da regra de IBS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example ibs-05
+                         */
+                        codigo_ibs_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 9
+                         */
+                        id?: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da alíquota, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_aliquota?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * @description UF de destino dos clientes aos quais a regra se aplica. `null` indica que a regra vale para todos os estados.
+                         * @example SC
+                         */
+                        uf_destino?: string | null;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao?: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_configuracoes_icms: {
+        parameters: {
+            query?: {
+                /** @description Retorna as regras alteradas após esta data e hora, no formato `AAAA-MM-DD HH:MM:SS`. Sem este filtro, as regras excluídas não são retornadas. Com ele, as regras excluídas após a data informada também são retornadas, com `excluido = true`, para que o seu sistema possa removê-las. */
+                alterado_apos?: string;
+                /** @description Filtra os registros de uma divisão. Disponível apenas nas contas de indústria com divisões; nas demais contas o filtro é ignorado. Sem este filtro, a consulta retorna os registros de todas as divisões. O valor precisa ser o `id` de uma divisão da sua conta. */
+                divisao_id?: number;
+                /** @description Para contas sem divisões, no lugar de `divisao_id`. */
+                representada_id?: number;
+                /**
+                 * @description Retorna apenas as regras com a UF de destino informada. Não distingue maiúsculas e minúsculas. Regras válidas para todos os estados não são retornadas por este filtro.
+                 * @example SC
+                 */
+                uf?: string;
+                /** @description Usado junto com `alterado_apos` para percorrer as páginas da consulta. */
+                ultimo_id?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota do ICMS, em percentual, com até 4 casas decimais.
+                         * @example 12
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de ICMS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example icms-05
+                         */
+                        codigo_icms_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Identificador da exceção fiscal dos clientes aos quais a regra se aplica. `null` indica que a regra vale para os clientes sem exceção fiscal.
+                         * @example 7
+                         */
+                        excecao_fiscal_id?: number | null;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 9
+                         */
+                        id: number;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`.
+                         * @example 2027-01-01
+                         */
+                        inicio_vigencia?: string;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome da exceção fiscal dos clientes aos quais a regra se aplica. `null` indica que a regra vale para os clientes sem exceção fiscal.
+                         * @example SIMPLES
+                         */
+                        nome_excecao_fiscal?: string | null;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da base de cálculo do ICMS, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_de_base?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        termino_vigencia?: string | null;
+                        /**
+                         * @description UF de destino dos clientes aos quais a regra se aplica. `null` indica que a regra vale para todos os estados.
+                         * @example SC
+                         */
+                        uf_destino?: string | null;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-12-14 10:15:32
+                         */
+                        ultima_alteracao: string;
+                    }[];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Precondition Failed — `divisao_id` inválido, ou a requisição enviou o parâmetro antigo `representada_id`. */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: {
+                            campo?: string;
+                            mensagem?: string;
+                        }[];
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    post_v1_configuracoes_icms: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Alíquota do ICMS, em percentual, de 0 a 100, com até 4 casas decimais.
+                     */
+                    aliquota: number;
+                    /** @description Código da regra de ICMS no seu sistema (até 60 caracteres). Quando informado, precisa ser único entre as regras não excluídas da conta. */
+                    codigo_icms_integracao?: string | null;
+                    /**
+                     * @description Identificador da divisão à qual a regra pertence. Disponível apenas nas contas de indústria com divisões: nas demais contas o campo responde `422`. Opcional: quando não informado, o Mercos usa a divisão associada à integração. Itens do mesmo lote podem informar divisões diferentes.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /**
+                     * @description Identificador da exceção fiscal dos clientes aos quais a regra se aplica; precisa ser uma exceção fiscal não excluída da conta. Prefira `nome_excecao_fiscal`. Quando nenhum dos dois é informado, a regra vale para os clientes sem exceção fiscal.
+                     * @example 7
+                     */
+                    excecao_fiscal_id?: number | null;
+                    /**
+                     * Format: date
+                     * @description Início da vigência, no formato `AAAA-MM-DD`. Aceita data passada ou futura. Quando não informado, a regra começa na data da criação. Não aceita `null` nem vazio.
+                     * @example 2027-01-01
+                     */
+                    inicio_vigencia?: string;
+                    /** @description Códigos NCM aos quais a regra se aplica (até 20 caracteres cada, até 300 por regra). O NCM não precisa estar vinculado a um produto cadastrado. Quando `ncms` e `produtos` não são informados, a regra vale para todos os NCMs e produtos. */
+                    ncms?: string[];
+                    /**
+                     * @description Nome da exceção fiscal dos clientes aos quais a regra se aplica, com até 20 caracteres. Quando não existe exceção fiscal com esse nome na conta, ela é criada. A busca pelo nome não distingue maiúsculas, minúsculas nem acentos. Quando enviado junto com `excecao_fiscal_id`, prevalece o nome. Enviar `null` ou `""` faz a regra valer para os clientes sem exceção fiscal.
+                     * @example SIMPLES
+                     */
+                    nome_excecao_fiscal?: string | null;
+                    /** @description IDs dos produtos do Mercos aos quais a regra se aplica (até 300 por regra). Os produtos precisam pertencer à divisão/representada da regra. */
+                    produtos?: number[];
+                    /**
+                     * Format: double
+                     * @description Percentual de redução da base de cálculo do ICMS, de 0 a 100, com até 4 casas decimais. Valor padrão: `0`.
+                     */
+                    reducao_de_base?: number | null;
+                    /**
+                     * Format: date
+                     * @description Fim da vigência, no formato `AAAA-MM-DD`; a regra vale até o fim desse dia. Precisa ser igual ou posterior a `inicio_vigencia`. Quando não informado, `null` ou vazio, a regra fica sem data final.
+                     * @example 2027-12-31
+                     */
+                    termino_vigencia?: string | null;
+                    /**
+                     * @description Sigla da UF de destino dos clientes aos quais a regra se aplica. Quando não informada, a regra vale para todos os estados.
+                     * @example SC
+                     */
+                    uf_destino?: string | null;
+                }[];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota do ICMS, em percentual, com até 4 casas decimais.
+                         * @example 12
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de ICMS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example icms-05
+                         */
+                        codigo_icms_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Identificador da exceção fiscal dos clientes aos quais a regra se aplica. `null` indica que a regra vale para os clientes sem exceção fiscal.
+                         * @example 7
+                         */
+                        excecao_fiscal_id?: number | null;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 9
+                         */
+                        id?: number;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`.
+                         * @example 2027-01-01
+                         */
+                        inicio_vigencia?: string;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome da exceção fiscal dos clientes aos quais a regra se aplica. `null` indica que a regra vale para os clientes sem exceção fiscal.
+                         * @example SIMPLES
+                         */
+                        nome_excecao_fiscal?: string | null;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da base de cálculo do ICMS, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_de_base?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        termino_vigencia?: string | null;
+                        /**
+                         * @description UF de destino dos clientes aos quais a regra se aplica. `null` indica que a regra vale para todos os estados.
+                         * @example SC
+                         */
+                        uf_destino?: string | null;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-12-14 10:15:32
+                         */
+                        ultima_alteracao?: string;
+                    }[];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
     get_v1_configuracoes_icms_st: {
         parameters: {
             query: {
@@ -5918,6 +9261,1557 @@ export interface operations {
             };
         };
     };
+    get_v1_configuracoes_icms_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID da regra de ICMS no sistema Mercos. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota do ICMS, em percentual, com até 4 casas decimais.
+                         * @example 12
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de ICMS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example icms-05
+                         */
+                        codigo_icms_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Identificador da exceção fiscal dos clientes aos quais a regra se aplica. `null` indica que a regra vale para os clientes sem exceção fiscal.
+                         * @example 7
+                         */
+                        excecao_fiscal_id?: number | null;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 9
+                         */
+                        id: number;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`.
+                         * @example 2027-01-01
+                         */
+                        inicio_vigencia?: string;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome da exceção fiscal dos clientes aos quais a regra se aplica. `null` indica que a regra vale para os clientes sem exceção fiscal.
+                         * @example SIMPLES
+                         */
+                        nome_excecao_fiscal?: string | null;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da base de cálculo do ICMS, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_de_base?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        termino_vigencia?: string | null;
+                        /**
+                         * @description UF de destino dos clientes aos quais a regra se aplica. `null` indica que a regra vale para todos os estados.
+                         * @example SC
+                         */
+                        uf_destino?: string | null;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-12-14 10:15:32
+                         */
+                        ultima_alteracao: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v1_configuracoes_icms_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID da regra de ICMS no sistema Mercos. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Alíquota do ICMS, em percentual, de 0 a 100, com até 4 casas decimais.
+                     */
+                    aliquota?: number;
+                    /** @description Código da regra de ICMS no seu sistema (até 60 caracteres). Quando informado, precisa ser único entre as regras não excluídas da conta. */
+                    codigo_icms_integracao?: string | null;
+                    /**
+                     * @description Move a regra para a divisão informada. Disponível apenas nas contas de indústria com divisões. Uma regra com produtos vinculados só pode ser movida enviando `produtos` no mesmo PUT. Quando não informado, a regra permanece na divisão atual.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /**
+                     * @description Identificador da exceção fiscal dos clientes aos quais a regra se aplica; precisa ser uma exceção fiscal não excluída da conta. Prefira `nome_excecao_fiscal`. Quando nenhum dos dois é informado, a regra vale para os clientes sem exceção fiscal.
+                     * @example 7
+                     */
+                    excecao_fiscal_id?: number | null;
+                    /** @description Envie `true` para excluir a regra. Os demais campos são ignorados e a regra não pode mais ser alterada. */
+                    excluido?: boolean;
+                    /**
+                     * Format: date
+                     * @description Início da vigência, no formato `AAAA-MM-DD`. Aceita data passada ou futura. Quando não informado, mantém o valor atual. Não aceita `null` nem vazio.
+                     * @example 2027-01-01
+                     */
+                    inicio_vigencia?: string;
+                    /** @description Códigos NCM aos quais a regra se aplica (até 20 caracteres cada, até 300 por regra). O NCM não precisa estar vinculado a um produto cadastrado. Quando `ncms` e `produtos` não são informados, a regra vale para todos os NCMs e produtos. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    ncms?: string[];
+                    /**
+                     * @description Nome da exceção fiscal dos clientes aos quais a regra se aplica, com até 20 caracteres. Quando não existe exceção fiscal com esse nome na conta, ela é criada. A busca pelo nome não distingue maiúsculas, minúsculas nem acentos. Quando enviado junto com `excecao_fiscal_id`, prevalece o nome. Enviar `null` ou `""` faz a regra valer para os clientes sem exceção fiscal.
+                     * @example SIMPLES
+                     */
+                    nome_excecao_fiscal?: string | null;
+                    /** @description IDs dos produtos do Mercos aos quais a regra se aplica (até 300 por regra). Os produtos precisam pertencer à divisão/representada da regra. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    produtos?: number[];
+                    /**
+                     * Format: double
+                     * @description Percentual de redução da base de cálculo do ICMS, de 0 a 100, com até 4 casas decimais. Valor padrão: `0`.
+                     */
+                    reducao_de_base?: number | null;
+                    /**
+                     * Format: date
+                     * @description Fim da vigência, no formato `AAAA-MM-DD`; a regra vale até o fim desse dia. Precisa ser igual ou posterior a `inicio_vigencia` (o enviado ou o atual). Quando não informado, mantém o valor atual. `null` ou vazio remove a data final.
+                     * @example 2027-12-31
+                     */
+                    termino_vigencia?: string | null;
+                    /**
+                     * @description Sigla da UF de destino dos clientes aos quais a regra se aplica. Quando não informada ou enviada como `null`, a regra vale para todos os estados.
+                     * @example SC
+                     */
+                    uf_destino?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota do ICMS, em percentual, com até 4 casas decimais.
+                         * @example 12
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de ICMS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example icms-05
+                         */
+                        codigo_icms_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Identificador da exceção fiscal dos clientes aos quais a regra se aplica. `null` indica que a regra vale para os clientes sem exceção fiscal.
+                         * @example 7
+                         */
+                        excecao_fiscal_id?: number | null;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 9
+                         */
+                        id?: number;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`.
+                         * @example 2027-01-01
+                         */
+                        inicio_vigencia?: string;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome da exceção fiscal dos clientes aos quais a regra se aplica. `null` indica que a regra vale para os clientes sem exceção fiscal.
+                         * @example SIMPLES
+                         */
+                        nome_excecao_fiscal?: string | null;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da base de cálculo do ICMS, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_de_base?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        termino_vigencia?: string | null;
+                        /**
+                         * @description UF de destino dos clientes aos quais a regra se aplica. `null` indica que a regra vale para todos os estados.
+                         * @example SC
+                         */
+                        uf_destino?: string | null;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-12-14 10:15:32
+                         */
+                        ultima_alteracao?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_configuracoes_icms_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código da regra de ICMS no sistema integrador (codigo_icms_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota do ICMS, em percentual, com até 4 casas decimais.
+                         * @example 12
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de ICMS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example icms-05
+                         */
+                        codigo_icms_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Identificador da exceção fiscal dos clientes aos quais a regra se aplica. `null` indica que a regra vale para os clientes sem exceção fiscal.
+                         * @example 7
+                         */
+                        excecao_fiscal_id?: number | null;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 9
+                         */
+                        id: number;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`.
+                         * @example 2027-01-01
+                         */
+                        inicio_vigencia?: string;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome da exceção fiscal dos clientes aos quais a regra se aplica. `null` indica que a regra vale para os clientes sem exceção fiscal.
+                         * @example SIMPLES
+                         */
+                        nome_excecao_fiscal?: string | null;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da base de cálculo do ICMS, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_de_base?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        termino_vigencia?: string | null;
+                        /**
+                         * @description UF de destino dos clientes aos quais a regra se aplica. `null` indica que a regra vale para todos os estados.
+                         * @example SC
+                         */
+                        uf_destino?: string | null;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-12-14 10:15:32
+                         */
+                        ultima_alteracao: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v1_configuracoes_icms_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código da regra de ICMS no sistema integrador (codigo_icms_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Alíquota do ICMS, em percentual, de 0 a 100, com até 4 casas decimais.
+                     */
+                    aliquota?: number;
+                    /** @description Código da regra de ICMS no seu sistema (até 60 caracteres). Quando informado, precisa ser único entre as regras não excluídas da conta. */
+                    codigo_icms_integracao?: string | null;
+                    /**
+                     * @description Move a regra para a divisão informada. Disponível apenas nas contas de indústria com divisões. Uma regra com produtos vinculados só pode ser movida enviando `produtos` no mesmo PUT. Quando não informado, a regra permanece na divisão atual.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /**
+                     * @description Identificador da exceção fiscal dos clientes aos quais a regra se aplica; precisa ser uma exceção fiscal não excluída da conta. Prefira `nome_excecao_fiscal`. Quando nenhum dos dois é informado, a regra vale para os clientes sem exceção fiscal.
+                     * @example 7
+                     */
+                    excecao_fiscal_id?: number | null;
+                    /** @description Envie `true` para excluir a regra. Os demais campos são ignorados e a regra não pode mais ser alterada. */
+                    excluido?: boolean;
+                    /**
+                     * Format: date
+                     * @description Início da vigência, no formato `AAAA-MM-DD`. Aceita data passada ou futura. Quando não informado, mantém o valor atual. Não aceita `null` nem vazio.
+                     * @example 2027-01-01
+                     */
+                    inicio_vigencia?: string;
+                    /** @description Códigos NCM aos quais a regra se aplica (até 20 caracteres cada, até 300 por regra). O NCM não precisa estar vinculado a um produto cadastrado. Quando `ncms` e `produtos` não são informados, a regra vale para todos os NCMs e produtos. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    ncms?: string[];
+                    /**
+                     * @description Nome da exceção fiscal dos clientes aos quais a regra se aplica, com até 20 caracteres. Quando não existe exceção fiscal com esse nome na conta, ela é criada. A busca pelo nome não distingue maiúsculas, minúsculas nem acentos. Quando enviado junto com `excecao_fiscal_id`, prevalece o nome. Enviar `null` ou `""` faz a regra valer para os clientes sem exceção fiscal.
+                     * @example SIMPLES
+                     */
+                    nome_excecao_fiscal?: string | null;
+                    /** @description IDs dos produtos do Mercos aos quais a regra se aplica (até 300 por regra). Os produtos precisam pertencer à divisão/representada da regra. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    produtos?: number[];
+                    /**
+                     * Format: double
+                     * @description Percentual de redução da base de cálculo do ICMS, de 0 a 100, com até 4 casas decimais. Valor padrão: `0`.
+                     */
+                    reducao_de_base?: number | null;
+                    /**
+                     * Format: date
+                     * @description Fim da vigência, no formato `AAAA-MM-DD`; a regra vale até o fim desse dia. Precisa ser igual ou posterior a `inicio_vigencia` (o enviado ou o atual). Quando não informado, mantém o valor atual. `null` ou vazio remove a data final.
+                     * @example 2027-12-31
+                     */
+                    termino_vigencia?: string | null;
+                    /**
+                     * @description Sigla da UF de destino dos clientes aos quais a regra se aplica. Quando não informada ou enviada como `null`, a regra vale para todos os estados.
+                     * @example SC
+                     */
+                    uf_destino?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota do ICMS, em percentual, com até 4 casas decimais.
+                         * @example 12
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de ICMS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example icms-05
+                         */
+                        codigo_icms_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Identificador da exceção fiscal dos clientes aos quais a regra se aplica. `null` indica que a regra vale para os clientes sem exceção fiscal.
+                         * @example 7
+                         */
+                        excecao_fiscal_id?: number | null;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 9
+                         */
+                        id?: number;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`.
+                         * @example 2027-01-01
+                         */
+                        inicio_vigencia?: string;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "33049990",
+                         *       "61091000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome da exceção fiscal dos clientes aos quais a regra se aplica. `null` indica que a regra vale para os clientes sem exceção fiscal.
+                         * @example SIMPLES
+                         */
+                        nome_excecao_fiscal?: string | null;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * Format: double
+                         * @description Percentual de redução da base de cálculo do ICMS, com até 4 casas decimais. `0` quando não informado.
+                         * @example 0
+                         */
+                        reducao_de_base?: number;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        termino_vigencia?: string | null;
+                        /**
+                         * @description UF de destino dos clientes aos quais a regra se aplica. `null` indica que a regra vale para todos os estados.
+                         * @example SC
+                         */
+                        uf_destino?: string | null;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-12-14 10:15:32
+                         */
+                        ultima_alteracao?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_configuracoes_is: {
+        parameters: {
+            query?: {
+                /** @description Retorna as regras alteradas após esta data e hora, no formato `AAAA-MM-DD HH:MM:SS`. Sem este filtro, as regras excluídas não são retornadas. Com ele, as regras excluídas após a data informada também são retornadas, com `excluido = true`, para que o seu sistema possa removê-las. */
+                alterado_apos?: string;
+                /** @description Filtra os registros de uma divisão. Disponível apenas nas contas de indústria com divisões; nas demais contas o filtro é ignorado. Sem este filtro, a consulta retorna os registros de todas as divisões. O valor precisa ser o `id` de uma divisão da sua conta. */
+                divisao_id?: number;
+                /** @description Para contas sem divisões, no lugar de `divisao_id`. */
+                representada_id?: number;
+                /** @description Usado junto com `alterado_apos` para percorrer as páginas da consulta. */
+                ultimo_id?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota de IS, em percentual, com até 4 casas decimais.
+                         * @example 10
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de IS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example is-003
+                         */
+                        codigo_is_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 3
+                         */
+                        id: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "22021000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome que identifica a regra (até 100 caracteres). Gerado pelo Mercos no padrão `Regra X` quando não informado.
+                         * @example IS Bebidas Açucaradas
+                         */
+                        nome_regra?: string;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    }[];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Precondition Failed — `divisao_id` inválido, ou a requisição enviou o parâmetro antigo `representada_id`. */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: {
+                            campo?: string;
+                            mensagem?: string;
+                        }[];
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    post_v1_configuracoes_is: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Alíquota de IS, em percentual, com até 4 casas decimais. Pode ser superior a 100%; o máximo aceito é 9999.9999.
+                     */
+                    aliquota: number;
+                    /** @description Código da regra de IS no seu sistema (até 60 caracteres). Quando informado, precisa ser único entre as regras não excluídas da conta. */
+                    codigo_is_integracao?: string | null;
+                    /**
+                     * @description Identificador da divisão à qual a regra pertence. Disponível apenas nas contas de indústria com divisões: nas demais contas o campo responde `422`. Opcional: quando não informado, o Mercos usa a divisão associada à integração. Itens do mesmo lote podem informar divisões diferentes.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /** @description Códigos NCM aos quais a regra se aplica (até 20 caracteres cada, até 300 por regra). O NCM não precisa estar vinculado a um produto cadastrado. Quando `ncms` e `produtos` não são informados, a regra vale para todos os NCMs e produtos. */
+                    ncms?: string[];
+                    /** @description Nome que identifica a regra (até 100 caracteres). Precisa ser único entre as regras não excluídas da conta. Quando não informado, o Mercos gera um nome no padrão `Regra X`, usando o menor número livre. */
+                    nome_regra?: string | null;
+                    /** @description IDs dos produtos do Mercos aos quais a regra se aplica (até 300 por regra). Os produtos precisam pertencer à divisão/representada da regra. */
+                    produtos?: number[];
+                    /**
+                     * Format: date
+                     * @description Fim da vigência, no formato `AAAA-MM-DD`; a regra vale até o fim desse dia. Precisa ser igual ou posterior a `vigente_de`. Quando não informado, `null` ou vazio, a regra fica sem data final.
+                     * @example 2027-12-31
+                     */
+                    vigente_ate?: string | null;
+                    /**
+                     * Format: date
+                     * @description Início da vigência, no formato `AAAA-MM-DD`. Aceita data passada ou futura. Quando não informado, a regra começa na data da criação. Não aceita `null` nem vazio.
+                     * @example 2027-01-01
+                     */
+                    vigente_de?: string;
+                }[];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota de IS, em percentual, com até 4 casas decimais.
+                         * @example 10
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de IS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example is-003
+                         */
+                        codigo_is_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 3
+                         */
+                        id?: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "22021000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome que identifica a regra (até 100 caracteres). Gerado pelo Mercos no padrão `Regra X` quando não informado.
+                         * @example IS Bebidas Açucaradas
+                         */
+                        nome_regra?: string;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao?: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    }[];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_configuracoes_is_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID da regra de IS no sistema Mercos. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota de IS, em percentual, com até 4 casas decimais.
+                         * @example 10
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de IS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example is-003
+                         */
+                        codigo_is_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 3
+                         */
+                        id: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "22021000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome que identifica a regra (até 100 caracteres). Gerado pelo Mercos no padrão `Regra X` quando não informado.
+                         * @example IS Bebidas Açucaradas
+                         */
+                        nome_regra?: string;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v1_configuracoes_is_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID da regra de IS no sistema Mercos. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Alíquota de IS, em percentual, com até 4 casas decimais. Pode ser superior a 100%; o máximo aceito é 9999.9999.
+                     */
+                    aliquota?: number;
+                    /** @description Código da regra de IS no seu sistema (até 60 caracteres). Quando informado, precisa ser único entre as regras não excluídas da conta. */
+                    codigo_is_integracao?: string | null;
+                    /**
+                     * @description Move a regra para a divisão informada. Disponível apenas nas contas de indústria com divisões. Uma regra com produtos vinculados só pode ser movida enviando `produtos` no mesmo PUT. Quando não informado, a regra permanece na divisão atual.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /** @description Envie `true` para excluir a regra. Os demais campos são ignorados e a regra não pode mais ser alterada. */
+                    excluido?: boolean;
+                    /** @description Códigos NCM aos quais a regra se aplica (até 20 caracteres cada, até 300 por regra). O NCM não precisa estar vinculado a um produto cadastrado. Quando `ncms` e `produtos` não são informados, a regra vale para todos os NCMs e produtos. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    ncms?: string[];
+                    /** @description Nome que identifica a regra (até 100 caracteres). Precisa ser único entre as regras não excluídas da conta. Quando não informado (ou enviado vazio), o Mercos gera um nome no padrão `Regra X`, usando o menor número livre. */
+                    nome_regra?: string | null;
+                    /** @description IDs dos produtos do Mercos aos quais a regra se aplica (até 300 por regra). Os produtos precisam pertencer à divisão/representada da regra. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    produtos?: number[];
+                    /**
+                     * Format: date
+                     * @description Fim da vigência, no formato `AAAA-MM-DD`; a regra vale até o fim desse dia. Precisa ser igual ou posterior a `vigente_de` (o enviado ou o atual). Quando não informado, mantém o valor atual. `null` ou vazio remove a data final.
+                     * @example 2027-12-31
+                     */
+                    vigente_ate?: string | null;
+                    /**
+                     * Format: date
+                     * @description Início da vigência, no formato `AAAA-MM-DD`. Aceita data passada ou futura. Quando não informado, mantém o valor atual. Não aceita `null` nem vazio.
+                     * @example 2027-01-01
+                     */
+                    vigente_de?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota de IS, em percentual, com até 4 casas decimais.
+                         * @example 10
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de IS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example is-003
+                         */
+                        codigo_is_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 3
+                         */
+                        id?: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "22021000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome que identifica a regra (até 100 caracteres). Gerado pelo Mercos no padrão `Regra X` quando não informado.
+                         * @example IS Bebidas Açucaradas
+                         */
+                        nome_regra?: string;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao?: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_configuracoes_is_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código da regra de IS no sistema integrador (codigo_is_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota de IS, em percentual, com até 4 casas decimais.
+                         * @example 10
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de IS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example is-003
+                         */
+                        codigo_is_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 3
+                         */
+                        id: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "22021000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome que identifica a regra (até 100 caracteres). Gerado pelo Mercos no padrão `Regra X` quando não informado.
+                         * @example IS Bebidas Açucaradas
+                         */
+                        nome_regra?: string;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v1_configuracoes_is_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código da regra de IS no sistema integrador (codigo_is_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Alíquota de IS, em percentual, com até 4 casas decimais. Pode ser superior a 100%; o máximo aceito é 9999.9999.
+                     */
+                    aliquota?: number;
+                    /** @description Código da regra de IS no seu sistema (até 60 caracteres). Quando informado, precisa ser único entre as regras não excluídas da conta. */
+                    codigo_is_integracao?: string | null;
+                    /**
+                     * @description Move a regra para a divisão informada. Disponível apenas nas contas de indústria com divisões. Uma regra com produtos vinculados só pode ser movida enviando `produtos` no mesmo PUT. Quando não informado, a regra permanece na divisão atual.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /** @description Envie `true` para excluir a regra. Os demais campos são ignorados e a regra não pode mais ser alterada. */
+                    excluido?: boolean;
+                    /** @description Códigos NCM aos quais a regra se aplica (até 20 caracteres cada, até 300 por regra). O NCM não precisa estar vinculado a um produto cadastrado. Quando `ncms` e `produtos` não são informados, a regra vale para todos os NCMs e produtos. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    ncms?: string[];
+                    /** @description Nome que identifica a regra (até 100 caracteres). Precisa ser único entre as regras não excluídas da conta. Quando não informado (ou enviado vazio), o Mercos gera um nome no padrão `Regra X`, usando o menor número livre. */
+                    nome_regra?: string | null;
+                    /** @description IDs dos produtos do Mercos aos quais a regra se aplica (até 300 por regra). Os produtos precisam pertencer à divisão/representada da regra. Quando enviado, substitui a lista atual de vínculos da regra; `[]` remove todos. */
+                    produtos?: number[];
+                    /**
+                     * Format: date
+                     * @description Fim da vigência, no formato `AAAA-MM-DD`; a regra vale até o fim desse dia. Precisa ser igual ou posterior a `vigente_de` (o enviado ou o atual). Quando não informado, mantém o valor atual. `null` ou vazio remove a data final.
+                     * @example 2027-12-31
+                     */
+                    vigente_ate?: string | null;
+                    /**
+                     * Format: date
+                     * @description Início da vigência, no formato `AAAA-MM-DD`. Aceita data passada ou futura. Quando não informado, mantém o valor atual. Não aceita `null` nem vazio.
+                     * @example 2027-01-01
+                     */
+                    vigente_de?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Alíquota de IS, em percentual, com até 4 casas decimais.
+                         * @example 10
+                         */
+                        aliquota?: number;
+                        /**
+                         * @description Código da regra de IS no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example is-003
+                         */
+                        codigo_is_integracao?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se a regra está excluída.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único da regra no Mercos.
+                         * @example 3
+                         */
+                        id?: number;
+                        /**
+                         * @description Códigos NCM aos quais a regra se aplica. Vazio junto com `produtos` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example [
+                         *       "22021000"
+                         *     ]
+                         */
+                        ncms?: string[];
+                        /**
+                         * @description Nome que identifica a regra (até 100 caracteres). Gerado pelo Mercos no padrão `Regra X` quando não informado.
+                         * @example IS Bebidas Açucaradas
+                         */
+                        nome_regra?: string;
+                        /**
+                         * @description IDs dos produtos do Mercos aos quais a regra se aplica. Vazio junto com `ncms` vazio indica que a regra vale para todos os NCMs e produtos.
+                         * @example []
+                         */
+                        produtos?: number[];
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação da regra.
+                         * @example 2026-09-21 10:15:32
+                         */
+                        ultima_alteracao?: string;
+                        /**
+                         * Format: date
+                         * @description Fim da vigência da regra, no formato `AAAA-MM-DD`. A regra vale até o fim desse dia. `null` quando a regra não tem data final.
+                         * @example 2027-12-31
+                         */
+                        vigente_ate?: string | null;
+                        /**
+                         * Format: date
+                         * @description Início da vigência da regra, no formato `AAAA-MM-DD`. Regras criadas antes de 08/12/2026 receberam `2026-01-01`.
+                         * @example 2026-01-01
+                         */
+                        vigente_de?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
     get_v1_divisoes: {
         parameters: {
             query?: {
@@ -6220,6 +11114,873 @@ export interface operations {
             };
         };
     };
+    get_v1_estoques: {
+        parameters: {
+            query?: {
+                /** @description Retorna os estoques alterados após esta data e hora, no formato `AAAA-MM-DD HH:MM:SS`. Sem este filtro, os estoques excluídos não são retornados. */
+                alterado_apos?: string;
+                /** @description Filtra os registros de uma divisão. Disponível apenas nas contas de indústria com divisões. Sem este filtro, a consulta retorna os registros de todas as divisões. O valor precisa ser o `id` de uma divisão da sua conta. */
+                divisao_id?: number;
+                /** @description Para contas sem divisões, no lugar de `divisao_id`. */
+                representada_id?: number;
+                /** @description Usado junto com `alterado_apos` para percorrer as páginas da consulta. */
+                ultimo_id?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Indica se o estoque está ativo.
+                         * @example true
+                         */
+                        ativo?: boolean;
+                        /**
+                         * @description Código do estoque no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example CD-01
+                         */
+                        codigo_integracao?: string | null;
+                        /**
+                         * Format: date
+                         * @description Previsão de chegada da mercadoria, no formato `AAAA-MM-DD`. `null` para estoque físico.
+                         * @example 2026-11-30
+                         */
+                        data_previsao_chegada?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description `true` quando o estoque possui `data_previsao_chegada` (estoque futuro); `false` para estoque físico.
+                         * @example false
+                         */
+                        estoque_futuro?: boolean;
+                        /**
+                         * @description Indica se o estoque está excluído.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único do estoque no Mercos.
+                         * @example 321
+                         */
+                        id: number;
+                        /** @description Observações sobre o estoque (até 100 caracteres). `null` quando não informado. */
+                        informacoes_adicionais?: string | null;
+                        /**
+                         * @description Nome do estoque (até 30 caracteres).
+                         * @example CD Sul
+                         */
+                        nome?: string;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação do estoque.
+                         * @example 2026-10-08 16:36:17
+                         */
+                        ultima_alteracao: string;
+                    }[];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Precondition Failed */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    post_v1_estoques: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @description Indica se o estoque está ativo. */
+                    ativo: boolean;
+                    /** @description Código do estoque no seu sistema (até 60 caracteres). Quando informado, precisa ser único entre os estoques não excluídos da conta. */
+                    codigo_integracao?: string | null;
+                    /**
+                     * Format: date
+                     * @description Previsão de chegada, no formato `AAAA-MM-DD`. Obrigatória quando `estoque_futuro = true` e não permitida quando `estoque_futuro = false`. Não pode ser anterior à data atual.
+                     * @example 2026-11-30
+                     */
+                    data_previsao_chegada?: string | null;
+                    /**
+                     * @description Identificador da divisão à qual o estoque pertence. Disponível apenas nas contas de indústria com divisões. Opcional: quando não informado, o Mercos usa a divisão associada à integração.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /** @description Indica se o estoque é futuro. Valor padrão: `false`. */
+                    estoque_futuro?: boolean;
+                    /** @description Observações sobre o estoque (até 100 caracteres). */
+                    informacoes_adicionais?: string | null;
+                    /** @description Nome do estoque, com 1 a 30 caracteres. Não precisa ser único. */
+                    nome: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    /**
+                     * @description ID do estoque criado.
+                     * @example 322
+                     */
+                    MeusPedidosID?: number;
+                    /**
+                     * @description URL do estoque criado.
+                     * @example https://app.mercos.com/api/v1/estoques/322
+                     */
+                    MeusPedidosURL?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Indica se o estoque está ativo.
+                         * @example true
+                         */
+                        ativo?: boolean;
+                        /**
+                         * @description Código do estoque no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example CD-01
+                         */
+                        codigo_integracao?: string | null;
+                        /**
+                         * Format: date
+                         * @description Previsão de chegada da mercadoria, no formato `AAAA-MM-DD`. `null` para estoque físico.
+                         * @example 2026-11-30
+                         */
+                        data_previsao_chegada?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description `true` quando o estoque possui `data_previsao_chegada` (estoque futuro); `false` para estoque físico.
+                         * @example false
+                         */
+                        estoque_futuro?: boolean;
+                        /**
+                         * @description Indica se o estoque está excluído.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único do estoque no Mercos.
+                         * @example 321
+                         */
+                        id?: number;
+                        /** @description Observações sobre o estoque (até 100 caracteres). `null` quando não informado. */
+                        informacoes_adicionais?: string | null;
+                        /**
+                         * @description Nome do estoque (até 30 caracteres).
+                         * @example CD Sul
+                         */
+                        nome?: string;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação do estoque.
+                         * @example 2026-10-08 16:36:17
+                         */
+                        ultima_alteracao?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Precondition Failed */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_estoques_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID do estoque no sistema Mercos. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Indica se o estoque está ativo.
+                         * @example true
+                         */
+                        ativo?: boolean;
+                        /**
+                         * @description Código do estoque no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example CD-01
+                         */
+                        codigo_integracao?: string | null;
+                        /**
+                         * Format: date
+                         * @description Previsão de chegada da mercadoria, no formato `AAAA-MM-DD`. `null` para estoque físico.
+                         * @example 2026-11-30
+                         */
+                        data_previsao_chegada?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description `true` quando o estoque possui `data_previsao_chegada` (estoque futuro); `false` para estoque físico.
+                         * @example false
+                         */
+                        estoque_futuro?: boolean;
+                        /**
+                         * @description Indica se o estoque está excluído.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único do estoque no Mercos.
+                         * @example 321
+                         */
+                        id: number;
+                        /** @description Observações sobre o estoque (até 100 caracteres). `null` quando não informado. */
+                        informacoes_adicionais?: string | null;
+                        /**
+                         * @description Nome do estoque (até 30 caracteres).
+                         * @example CD Sul
+                         */
+                        nome?: string;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação do estoque.
+                         * @example 2026-10-08 16:36:17
+                         */
+                        ultima_alteracao: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Precondition Failed */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v1_estoques_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID do estoque no sistema Mercos. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @description Indica se o estoque está ativo. */
+                    ativo?: boolean;
+                    /** @description Código do estoque no seu sistema (até 60 caracteres). Quando informado, precisa ser único entre os estoques não excluídos da conta. Envie `null` para remover o código. */
+                    codigo_integracao?: string | null;
+                    /**
+                     * Format: date
+                     * @description Previsão de chegada, no formato `AAAA-MM-DD`. Obrigatória quando `estoque_futuro = true` e não permitida quando `estoque_futuro = false`. Não pode ser anterior à data atual (validado apenas quando a data muda).
+                     * @example 2026-11-30
+                     */
+                    data_previsao_chegada?: string | null;
+                    /**
+                     * @description Disponível apenas nas contas de indústria com divisões. O estoque não muda de divisão: quando informado, precisa ser a divisão atual do estoque.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /** @description Indica se o estoque é futuro. Para transformar um estoque futuro em físico, envie `false` junto com `data_previsao_chegada = null`. */
+                    estoque_futuro?: boolean;
+                    /** @description `true` exclui o estoque; os demais campos do corpo são ignorados. */
+                    excluido?: boolean;
+                    /** @description Observações sobre o estoque (até 100 caracteres). */
+                    informacoes_adicionais?: string | null;
+                    /** @description Nome do estoque, com 1 a 30 caracteres. Não precisa ser único. */
+                    nome?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Indica se o estoque está ativo.
+                         * @example true
+                         */
+                        ativo?: boolean;
+                        /**
+                         * @description Código do estoque no sistema que está integrando ao Mercos (até 60 caracteres). `null` quando não informado.
+                         * @example CD-01
+                         */
+                        codigo_integracao?: string | null;
+                        /**
+                         * Format: date
+                         * @description Previsão de chegada da mercadoria, no formato `AAAA-MM-DD`. `null` para estoque físico.
+                         * @example 2026-11-30
+                         */
+                        data_previsao_chegada?: string | null;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description `true` quando o estoque possui `data_previsao_chegada` (estoque futuro); `false` para estoque físico.
+                         * @example false
+                         */
+                        estoque_futuro?: boolean;
+                        /**
+                         * @description Indica se o estoque está excluído.
+                         * @example false
+                         */
+                        excluido?: boolean;
+                        /**
+                         * @description Identificador único do estoque no Mercos.
+                         * @example 321
+                         */
+                        id?: number;
+                        /** @description Observações sobre o estoque (até 100 caracteres). `null` quando não informado. */
+                        informacoes_adicionais?: string | null;
+                        /**
+                         * @description Nome do estoque (até 30 caracteres).
+                         * @example CD Sul
+                         */
+                        nome?: string;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação do estoque.
+                         * @example 2026-10-08 16:36:17
+                         */
+                        ultima_alteracao?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Precondition Failed */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_etiquetas_oportunidade: {
+        parameters: {
+            query: {
+                /** @description Retorna os registros que foram alterados após esta data. */
+                alterado_apos: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Código da etiqueta no sistema integrado, com até 60 caracteres. O código não é único: mais de uma etiqueta pode ter o mesmo código. Espaços no início e no fim são removidos, e um texto vazio ou só com espaços é gravado como nulo. */
+                        codigo_etiqueta_integracao?: string | null;
+                        /**
+                         * @description Cor da etiqueta: 0 = Vermelho, 1 = Amarelo, 2 = Verde, 3 = Azul, 4 = Roxo, 5 = Cinza.
+                         * @enum {integer}
+                         */
+                        cor?: 0 | 1 | 2 | 3 | 4 | 5;
+                        /** @description Indica se a etiqueta está excluída. */
+                        excluido?: boolean;
+                        /** @description Identificador único. */
+                        id: number;
+                        /** @description Nome da etiqueta. */
+                        nome?: string;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação desta etiqueta no Mercos.
+                         */
+                        ultima_alteracao: string;
+                    }[];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Precondition Failed */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    post_v1_etiquetas_oportunidade: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                /**
+                 * @example {
+                 *       "nome": "Cliente estratégico",
+                 *       "cor": 2,
+                 *       "codigo_etiqueta_integracao": "ERP-10"
+                 *     }
+                 */
+                "application/json": {
+                    /** @description Código da etiqueta no sistema integrado, com até 60 caracteres. O código não é único: mais de uma etiqueta pode ter o mesmo código. Espaços no início e no fim são removidos, e um texto vazio ou só com espaços é gravado como nulo. */
+                    codigo_etiqueta_integracao?: string | null;
+                    /**
+                     * @description Cor da etiqueta: 0 = Vermelho, 1 = Amarelo, 2 = Verde, 3 = Azul, 4 = Roxo, 5 = Cinza. Quando não informada, a etiqueta é criada com a cor 5 (Cinza).
+                     * @enum {integer}
+                     */
+                    cor?: 0 | 1 | 2 | 3 | 4 | 5;
+                    /** @description Nome da etiqueta, de 1 a 50 caracteres. */
+                    nome: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Precondition Failed */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: unknown[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_etiquetas_oportunidade_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID da etiqueta de oportunidade no sistema Mercos */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Código da etiqueta no sistema integrado, com até 60 caracteres. O código não é único: mais de uma etiqueta pode ter o mesmo código. Espaços no início e no fim são removidos, e um texto vazio ou só com espaços é gravado como nulo. */
+                        codigo_etiqueta_integracao?: string | null;
+                        /**
+                         * @description Cor da etiqueta: 0 = Vermelho, 1 = Amarelo, 2 = Verde, 3 = Azul, 4 = Roxo, 5 = Cinza.
+                         * @enum {integer}
+                         */
+                        cor?: 0 | 1 | 2 | 3 | 4 | 5;
+                        /** @description Indica se a etiqueta está excluída. */
+                        excluido?: boolean;
+                        /** @description Identificador único. */
+                        id: number;
+                        /** @description Nome da etiqueta. */
+                        nome?: string;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação desta etiqueta no Mercos.
+                         */
+                        ultima_alteracao: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Precondition Failed */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v1_etiquetas_oportunidade_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID da etiqueta de oportunidade no sistema Mercos */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                /**
+                 * @example {
+                 *       "nome": "Cliente estratégico",
+                 *       "cor": 3,
+                 *       "codigo_etiqueta_integracao": "ERP-11"
+                 *     }
+                 */
+                "application/json": {
+                    /** @description Código da etiqueta no sistema integrado, com até 60 caracteres. O código não é único: mais de uma etiqueta pode ter o mesmo código. Espaços no início e no fim são removidos, e um texto vazio ou só com espaços é gravado como nulo. Envie `null` para limpar o código; sem o campo, o código atual é mantido. */
+                    codigo_etiqueta_integracao?: string | null;
+                    /**
+                     * @description Cor da etiqueta: 0 = Vermelho, 1 = Amarelo, 2 = Verde, 3 = Azul, 4 = Roxo, 5 = Cinza.
+                     * @enum {integer}
+                     */
+                    cor?: 0 | 1 | 2 | 3 | 4 | 5;
+                    /** @description Envie `true` para excluir a etiqueta. A etiqueta também é removida das oportunidades em que estava aplicada. Uma etiqueta excluída não pode ser reativada nem alterada. */
+                    excluido?: boolean;
+                    /** @description Nome da etiqueta, de 1 a 50 caracteres. */
+                    nome?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Precondition Failed */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: unknown[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
     get_v1_eventos: {
         parameters: {
             query: {
@@ -6263,7 +12024,7 @@ export interface operations {
                         id: number;
                         /** @description Indica se o evento foi realizado. */
                         realizado?: boolean;
-                        /** @description Tipo de evento (`1`: VISITA, `2`: LIGACAO, `3`: OUTROS, `4`: EMAIL, `5`: WHATSAPP, `6`: SKYPE). */
+                        /** @description Tipo de evento (`1`: VISITA, `2`: LIGACAO, `3`: OUTROS, `4`: EMAIL, `5`: WHATSAPP, `6`: VIDEOCHAMADA). */
                         tipo?: number;
                         /**
                          * Format: date-time
@@ -6318,7 +12079,7 @@ export interface operations {
                     excluido?: boolean;
                     /** @description Indica se o evento foi realizado. */
                     realizado?: boolean;
-                    /** @description Tipo de evento (`1`: VISITA, `2:` LIGACAO, `3`: OUTROS, `4`: EMAIL, `5`: WHATSAPP, `6`: SKYPE). */
+                    /** @description Tipo de evento (`1`: VISITA, `2:` LIGACAO, `3`: OUTROS, `4`: EMAIL, `5`: WHATSAPP, `6`: VIDEOCHAMADA). */
                     tipo: number;
                 }[] | {
                     /** @description ID do cliente. */
@@ -6338,7 +12099,7 @@ export interface operations {
                     id: number;
                     /** @description Indica se o evento foi realizado. */
                     realizado?: boolean;
-                    /** @description Tipo de evento (`1`: VISITA, `2:` LIGACAO, `3`: OUTROS, `4`: EMAIL, `5`: WHATSAPP, `6`: SKYPE). */
+                    /** @description Tipo de evento (`1`: VISITA, `2:` LIGACAO, `3`: OUTROS, `4`: EMAIL, `5`: WHATSAPP, `6`: VIDEOCHAMADA). */
                     tipo?: number;
                 }[] | {
                     /** @description Indica se o evento foi excluído. */
@@ -6436,7 +12197,7 @@ export interface operations {
                         id: number;
                         /** @description Indica se o evento foi realizado. */
                         realizado?: boolean;
-                        /** @description Tipo de evento (`1`: VISITA, `2`: LIGACAO, `3`: OUTROS, `4`: EMAIL, `5`: WHATSAPP, `6`: SKYPE). */
+                        /** @description Tipo de evento (`1`: VISITA, `2`: LIGACAO, `3`: OUTROS, `4`: EMAIL, `5`: WHATSAPP, `6`: VIDEOCHAMADA). */
                         tipo?: number;
                         /**
                          * Format: date-time
@@ -7242,6 +13003,8 @@ export interface operations {
             query: {
                 /** @description Retorna os registros que foram alterados após esta data. */
                 alterado_apos: string;
+                /** @description Retorna as oportunidades do funil com este código de integração (até 60 caracteres). Sem `alterado_apos`, retorna apenas as não excluídas; com `alterado_apos`, inclui as excluídas após essa data. Não diferencia maiúsculas de minúsculas nem acentos. */
+                codigo_oportunidade_integracao?: string;
             };
             header?: never;
             path: {
@@ -7265,6 +13028,11 @@ export interface operations {
                          * @example 500
                          */
                         cliente_id: number;
+                        /**
+                         * @description Código da oportunidade no sistema que está integrando ao Mercos.
+                         * @example OP-1000
+                         */
+                        codigo_oportunidade_integracao?: string;
                         /**
                          * @description Identificador do colaborador associado.
                          * @default 0
@@ -7312,11 +13080,6 @@ export interface operations {
                          * @example 1
                          */
                         status: number;
-                        /**
-                         * @description Título da oportunidade.
-                         * @example Venda para Empresa ABC
-                         */
-                        titulo?: string;
                         /**
                          * Format: date-time
                          * @description Data e hora da última modificação desta oportunidade no Mercos.
@@ -7376,7 +13139,8 @@ export interface operations {
                  *         "fase_id": 10,
                  *         "cliente_id": 502,
                  *         "colaborador_id": 51,
-                 *         "valor": 10000
+                 *         "valor": 10000,
+                 *         "codigo_oportunidade_integracao": "OP-1002"
                  *       },
                  *       {
                  *         "id": 1000,
@@ -7394,6 +13158,8 @@ export interface operations {
                 "application/json": {
                     /** @description Identificador do cliente associado. */
                     cliente_id: number;
+                    /** @description Código da oportunidade no sistema que está integrando ao Mercos (até 60 caracteres). Quando informado, deve ser único por empresa entre as oportunidades não excluídas. */
+                    codigo_oportunidade_integracao?: string;
                     /** @description Identificador do colaborador associado. */
                     colaborador_id: number;
                     /** @description Identificador da etapa do funil. */
@@ -7453,6 +13219,106 @@ export interface operations {
                     "application/json": {
                         erros?: string[][];
                         /** @example Ocorreram erros de validação */
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v1_funil_funil_id_oportunidades_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID do Funil no sistema Mercos */
+                funil_id: number;
+                /** @description Código da oportunidade no sistema integrador (codigo_oportunidade_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                /**
+                 * @example {
+                 *       "status": 2,
+                 *       "observacao_resultado": "Fechado com sucesso"
+                 *     }
+                 */
+                "application/json": {
+                    /** @description Identificador do cliente associado. */
+                    cliente_id?: number;
+                    /** @description Código da oportunidade no sistema que está integrando ao Mercos (até 60 caracteres). Quando informado, deve ser único por empresa entre as oportunidades não excluídas. */
+                    codigo_oportunidade_integracao?: string;
+                    /** @description Identificador do colaborador associado. */
+                    colaborador_id?: number;
+                    /** @description Indica se a oportunidade deve ser excluída. */
+                    excluido?: boolean;
+                    /** @description Identificador da etapa do funil. */
+                    fase_id?: number;
+                    /** @description Identificador do motivo de perda. */
+                    motivo_perda_id?: number;
+                    /** @description Observação sobre o resultado. */
+                    observacao_resultado?: string;
+                    /** @description Identificador do pedido vinculado. */
+                    pedido_id?: number;
+                    /** @description `1` - ABERTA, `2` - GANHA ou `3` - PERDIDA. O valor padrão é 1. */
+                    status?: number;
+                    /**
+                     * Format: float
+                     * @description Valor da oportunidade.
+                     */
+                    valor?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
                         mensagem?: string;
                     };
                 };
@@ -10364,6 +16230,8 @@ export interface operations {
                         codigo?: string;
                         /** @description Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST. */
                         codigo_ncm?: string;
+                        /** @description Código do produto no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
+                        codigo_produto_integracao?: string | null;
                         /**
                          * Format: double
                          * @description Comissão do produto. Ex: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos.
@@ -10451,7 +16319,24 @@ export interface operations {
                             preco_tabela?: number;
                             /** @description Saldo de estoque do produto. Valor máximo suportado: 9999999.99 */
                             saldo_estoque?: number;
+                            /** @description Saldo do produto em cada estoque: primeiro o estoque padrão e depois os estoques não excluídos da divisão/representada do produto, ordenados pelo `id`. Retornado apenas nas contas com o recurso Múltiplos estoques. Vem vazia quando o controle de estoque está desativado. */
+                            saldos_por_estoque?: {
+                                /**
+                                 * Format: date
+                                 * @description Previsão de chegada da mercadoria, no formato `AAAA-MM-DD`. `null` para estoque físico.
+                                 */
+                                data_previsao_chegada?: string | null;
+                                /** @description Identificador do estoque no Mercos. `null` para o estoque padrão. */
+                                estoque_id?: number | null;
+                                /**
+                                 * Format: double
+                                 * @description Saldo do produto no estoque. `0` quando o produto não tem saldo no estoque.
+                                 */
+                                saldo?: number;
+                            }[];
                         }[];
+                        /** @description Quantidade de itens contidos em uma unidade do produto, por exemplo 12 para uma caixa com 12 itens. Retorna null quando não informada. */
+                        quantidade_itens_na_unidade?: number | null;
                         /**
                          * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
                          * @example 987
@@ -10462,6 +16347,21 @@ export interface operations {
                          * @description Saldo de estoque do produto. Valor máximo suportado: 9999999.99
                          */
                         saldo_estoque?: number | null;
+                        /** @description Saldo do produto em cada estoque: primeiro o estoque padrão e depois os estoques não excluídos da divisão/representada do produto, ordenados pelo `id`. Retornado apenas nas contas com o recurso Múltiplos estoques. Vem vazia quando o controle de estoque está desativado. */
+                        saldos_por_estoque?: {
+                            /**
+                             * Format: date
+                             * @description Previsão de chegada da mercadoria, no formato `AAAA-MM-DD`. `null` para estoque físico.
+                             */
+                            data_previsao_chegada?: string | null;
+                            /** @description Identificador do estoque no Mercos. `null` para o estoque padrão. */
+                            estoque_id?: number | null;
+                            /**
+                             * Format: double
+                             * @description Saldo do produto no estoque. `0` quando o produto não tem saldo no estoque.
+                             */
+                            saldo?: number;
+                        }[];
                         /**
                          * Format: double
                          * @description Percentual de Substituição Tributária do produto. Caso não possua ST ou se esse imposto deve ser calculado com base na regra vinculada ao NCM, informe null.
@@ -10547,6 +16447,8 @@ export interface operations {
                      * @default 2828.90.11
                      */
                     codigo_ncm?: string;
+                    /** @description Código do produto no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre os produtos não excluídos. Envie null para remover a informação. */
+                    codigo_produto_integracao?: string | null;
                     /**
                      * Format: double
                      * @description Comissão do produto. Ex: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos.
@@ -10627,6 +16529,8 @@ export interface operations {
                      * @default 100.50
                      */
                     preco_tabela: number;
+                    /** @description Quantidade de itens contidos em uma unidade do produto, por exemplo 12 para uma caixa com 12 itens. Número inteiro entre 1 e 999999999. Opcional. */
+                    quantidade_itens_na_unidade?: number;
                     /**
                      * @description Identificador da representada. Opcional: quando não informado, o Mercos usa a representada associada à integração. Utilize este campo se a sua conta **não é** uma indústria com divisões. Se for, utilize `divisao_id` no lugar dele.
                      * @example 987
@@ -10668,6 +16572,8 @@ export interface operations {
                     codigo?: string;
                     /** @description Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST. */
                     codigo_ncm?: string;
+                    /** @description Código do produto no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre os produtos não excluídos. Envie null para remover a informação. */
+                    codigo_produto_integracao?: string | null;
                     /** @description Comissão do produto. Exemplo: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos. */
                     comissao?: number;
                     /**
@@ -10752,6 +16658,8 @@ export interface operations {
                          */
                         preco_tabela?: number;
                     }[];
+                    /** @description Quantidade de itens contidos em uma unidade do produto, por exemplo 12 para uma caixa com 12 itens. Número inteiro entre 1 e 999999999. Opcional. */
+                    quantidade_itens_na_unidade?: number;
                     /**
                      * Format: double
                      * @description Saldo de estoque do produto. Valor máximo suportado: 9999999.99.
@@ -11325,6 +17233,8 @@ export interface operations {
                         codigo?: string;
                         /** @description Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST. */
                         codigo_ncm?: string;
+                        /** @description Código do produto no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
+                        codigo_produto_integracao?: string | null;
                         /**
                          * Format: double
                          * @description Comissão do produto. Ex: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos.
@@ -11415,7 +17325,24 @@ export interface operations {
                             preco_tabela?: number;
                             /** @description Saldo de estoque do produto. Valor máximo suportado: 9999999.99 */
                             saldo_estoque?: number;
+                            /** @description Saldo do produto em cada estoque: primeiro o estoque padrão e depois os estoques não excluídos da divisão/representada do produto, ordenados pelo `id`. Retornado apenas nas contas com o recurso Múltiplos estoques. Vem vazia quando o controle de estoque está desativado. */
+                            saldos_por_estoque?: {
+                                /**
+                                 * Format: date
+                                 * @description Previsão de chegada da mercadoria, no formato `AAAA-MM-DD`. `null` para estoque físico.
+                                 */
+                                data_previsao_chegada?: string | null;
+                                /** @description Identificador do estoque no Mercos. `null` para o estoque padrão. */
+                                estoque_id?: number | null;
+                                /**
+                                 * Format: double
+                                 * @description Saldo do produto no estoque. `0` quando o produto não tem saldo no estoque.
+                                 */
+                                saldo?: number;
+                            }[];
                         }[];
+                        /** @description Quantidade de itens contidos em uma unidade do produto, por exemplo 12 para uma caixa com 12 itens. Retorna null quando não informada. */
+                        quantidade_itens_na_unidade?: number | null;
                         /**
                          * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
                          * @example 987
@@ -11426,6 +17353,21 @@ export interface operations {
                          * @description Saldo de estoque do produto. Valor máximo suportado: 9999999.99
                          */
                         saldo_estoque?: number;
+                        /** @description Saldo do produto em cada estoque: primeiro o estoque padrão e depois os estoques não excluídos da divisão/representada do produto, ordenados pelo `id`. Retornado apenas nas contas com o recurso Múltiplos estoques. Vem vazia quando o controle de estoque está desativado. */
+                        saldos_por_estoque?: {
+                            /**
+                             * Format: date
+                             * @description Previsão de chegada da mercadoria, no formato `AAAA-MM-DD`. `null` para estoque físico.
+                             */
+                            data_previsao_chegada?: string | null;
+                            /** @description Identificador do estoque no Mercos. `null` para o estoque padrão. */
+                            estoque_id?: number | null;
+                            /**
+                             * Format: double
+                             * @description Saldo do produto no estoque. `0` quando o produto não tem saldo no estoque.
+                             */
+                            saldo?: number;
+                        }[];
                         /**
                          * Format: double
                          * @description Percentual de Substituição Tributária do produto. Caso não possua ST ou se esse imposto deve ser calculado com base na regra vinculada ao NCM, informe null.
@@ -11489,6 +17431,8 @@ export interface operations {
                     codigo?: string;
                     /** @description Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST. */
                     codigo_ncm?: string;
+                    /** @description Código do produto no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre os produtos não excluídos. Envie null para remover a informação. */
+                    codigo_produto_integracao?: string | null;
                     /**
                      * Format: double
                      * @description Comissão do produto. Exemplo: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos.
@@ -11550,6 +17494,8 @@ export interface operations {
                      * @default 150
                      */
                     preco_tabela: number;
+                    /** @description Quantidade de itens contidos em uma unidade do produto, por exemplo 12 para uma caixa com 12 itens. Número inteiro entre 1 e 999999999. Opcional. Envie null para remover a informação. */
+                    quantidade_itens_na_unidade?: number | null;
                     /**
                      * @description Identificador da representada. Opcional: quando não informado, o Mercos usa a representada associada à integração. Utilize este campo se a sua conta **não é** uma indústria com divisões. Se for, utilize `divisao_id` no lugar dele.
                      * @example 987
@@ -11583,6 +17529,8 @@ export interface operations {
                     codigo?: string;
                     /** @description Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST. */
                     codigo_ncm?: string;
+                    /** @description Código do produto no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre os produtos não excluídos. Envie null para remover a informação. */
+                    codigo_produto_integracao?: string | null;
                     /** @description Comissão do produto. Exemplo: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos. */
                     comissao?: number;
                     /**
@@ -11661,6 +17609,8 @@ export interface operations {
                          */
                         preco_tabela?: number;
                     }[];
+                    /** @description Quantidade de itens contidos em uma unidade do produto, por exemplo 12 para uma caixa com 12 itens. Número inteiro entre 1 e 999999999. Opcional. Envie null para remover a informação. */
+                    quantidade_itens_na_unidade?: number | null;
                     /**
                      * Format: double
                      * @description Saldo de estoque do produto. Valor máximo suportado: 9999999.99.
@@ -11735,6 +17685,365 @@ export interface operations {
                     /** @description Tipo do IPI do produto: `"P"` para percentual, `"V"` para valor fixo em Reais. */
                     tipo_ipi?: string;
                     /** @description Unidade de medida do produto. Ex: `"Kg"` ou `"Cx"`. Opcional. */
+                    unidade?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Identificador único do produto.
+                         * @default 0
+                         * @example 20325471
+                         */
+                        id: number;
+                        /** @description Lista de produtos grade que o produto possui. */
+                        produtos_grade?: Record<string, unknown>[];
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_produtos_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código do produto no sistema integrador (codigo_produto_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: double
+                         * @description Altura da embalagem do produto em centímetros (com até 5 casas decimais).
+                         */
+                        altura?: number;
+                        /**
+                         * @description Indica se o produto está ativo. Os produtos inativos podem ser atualizados, inclusive podendo voltar a ser ativos.
+                         * @default false
+                         */
+                        ativo: boolean;
+                        /** @description Identificador único da categoria relacionada ao produto. */
+                        categoria_id?: number;
+                        /** @description Código de referência do produto */
+                        codigo?: string;
+                        /** @description Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST. */
+                        codigo_ncm?: string;
+                        /** @description Código do produto no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
+                        codigo_produto_integracao?: string | null;
+                        /**
+                         * Format: double
+                         * @description Comissão do produto. Ex: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos.
+                         */
+                        comissao?: number;
+                        /**
+                         * Format: double
+                         * @description Comprimento da embalagem do produto em centímetros (com até 5 casas decimais).
+                         */
+                        comprimento?: number;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /**
+                         * @description Indica se o produto está excluído. Os produtos excluídos não poderão mais ser atualizados.  Após excluir um produto `"excluido": true`, este processo não tem retorno, será necessário criar outro produto.
+                         * @default false
+                         */
+                        excluido: boolean;
+                        /** @description Indica se o produto é exibido no e-commerce B2B. (`1 = Produto é exibido no e-commerce B2B` - `0 = Produto não é exibido no e-commerce B2B`) */
+                        exibir_no_b2b?: boolean;
+                        /** @description Identificador único */
+                        id: number;
+                        /**
+                         * Format: double
+                         * @description Caso não possua IPI, informe null.
+                         */
+                        ipi?: number;
+                        /**
+                         * Format: double
+                         * @description Largura da embalagem do produto em centímetros (com até 5 casas decimais).
+                         */
+                        largura?: number;
+                        /** @description Moeda do produto: Real ("0"), Dólar ("1") ou Euro ("2"). */
+                        moeda?: string;
+                        /**
+                         * Format: double
+                         * @description Múltiplo de venda do produto.
+                         */
+                        multiplo?: number;
+                        /** @description Nome do produto. */
+                        nome?: string;
+                        /** @description Utilize para guardar quaisquer informações que não tenham campos específicos. */
+                        observacoes?: string;
+                        /**
+                         * Format: double
+                         * @description Peso bruto do produto em kg (com até 3 casas decimais).
+                         */
+                        peso_bruto?: number;
+                        /** @description Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`) */
+                        peso_dimensoes_unitario?: boolean;
+                        /**
+                         * Format: double
+                         * @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro)
+                         */
+                        preco_minimo?: number;
+                        /**
+                         * Format: double
+                         * @description Preço deste produto na tabela padrão.
+                         */
+                        preco_tabela?: number;
+                        /** @description Indica se os produtos grade vão herdar do agregador as tabelas de preço, ou se terão preços específicos. */
+                        precos_especificos?: boolean;
+                        /** @description Lista de produtos grade que o produto possui. */
+                        produtos_grade?: {
+                            /** @description Indica se o produto está ativo. Os produtos inativos podem ser atualizados, inclusive podendo voltar a ser ativos. */
+                            ativo?: boolean;
+                            /** @description Código de referência do produto */
+                            codigo?: string;
+                            /** @description Indica se o produto está excluído. Os produtos excluídos não poderão mais ser atualizados.  Após excluir um produto `"excluido": true`, este processo não tem retorno, será necessário criar outro produto. */
+                            excluido?: boolean;
+                            /** @description Indica se o produto é exibido no e-commerce B2B. Por padrão esse campo é verdadeiro, caso deseje que o produto não seja exibido no B2B, esse campo deve ser enviado como falso. */
+                            exibir_no_b2b?: boolean;
+                            /** @description Identificador único do produto grade. */
+                            id?: number;
+                            /** @description Lista de itens de variação IDs que devem ser vinculadas ao produto grade. */
+                            itens_variacoes_ids?: Record<string, unknown>[];
+                            /** @description Lista de dicionários, onde é apresentado o nome das variações e dos itens de variação que devem ser vinculadas ao produto grade. */
+                            itens_variacoes_nomes?: {
+                                cor?: string;
+                                tamanho?: string;
+                            }[];
+                            /**
+                             * Format: double
+                             * @description Preço deste produto na tabela padrão. Deve ser enviado este campo quando os produtos grade possuirem preços específicos de acordo com o produto agregador.
+                             */
+                            preco_tabela?: number;
+                            /** @description Saldo de estoque do produto. Valor máximo suportado: 9999999.99 */
+                            saldo_estoque?: number;
+                            /** @description Saldo do produto em cada estoque: primeiro o estoque padrão e depois os estoques não excluídos da divisão/representada do produto, ordenados pelo `id`. Retornado apenas nas contas com o recurso Múltiplos estoques. Vem vazia quando o controle de estoque está desativado. */
+                            saldos_por_estoque?: {
+                                /**
+                                 * Format: date
+                                 * @description Previsão de chegada da mercadoria, no formato `AAAA-MM-DD`. `null` para estoque físico.
+                                 */
+                                data_previsao_chegada?: string | null;
+                                /** @description Identificador do estoque no Mercos. `null` para o estoque padrão. */
+                                estoque_id?: number | null;
+                                /**
+                                 * Format: double
+                                 * @description Saldo do produto no estoque. `0` quando o produto não tem saldo no estoque.
+                                 */
+                                saldo?: number;
+                            }[];
+                        }[];
+                        /** @description Quantidade de itens contidos em uma unidade do produto, por exemplo 12 para uma caixa com 12 itens. Retorna null quando não informada. */
+                        quantidade_itens_na_unidade?: number | null;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * Format: double
+                         * @description Saldo de estoque do produto. Valor máximo suportado: 9999999.99
+                         */
+                        saldo_estoque?: number;
+                        /** @description Saldo do produto em cada estoque: primeiro o estoque padrão e depois os estoques não excluídos da divisão/representada do produto, ordenados pelo `id`. Retornado apenas nas contas com o recurso Múltiplos estoques. Vem vazia quando o controle de estoque está desativado. */
+                        saldos_por_estoque?: {
+                            /**
+                             * Format: date
+                             * @description Previsão de chegada da mercadoria, no formato `AAAA-MM-DD`. `null` para estoque físico.
+                             */
+                            data_previsao_chegada?: string | null;
+                            /** @description Identificador do estoque no Mercos. `null` para o estoque padrão. */
+                            estoque_id?: number | null;
+                            /**
+                             * Format: double
+                             * @description Saldo do produto no estoque. `0` quando o produto não tem saldo no estoque.
+                             */
+                            saldo?: number;
+                        }[];
+                        /**
+                         * Format: double
+                         * @description Percentual de Substituição Tributária do produto. Caso não possua ST ou se esse imposto deve ser calculado com base na regra vinculada ao NCM, informe null.
+                         */
+                        st?: number;
+                        /** @description Tipo do IPI do produto: "P" para percentual, "V" para valor fixo em Reais. */
+                        tipo_ipi?: string;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação deste produto na Mercos.
+                         */
+                        ultima_alteracao: string;
+                        /** @description Unidade de medida do produto, por exemplo "Kg" ou "Cx". Opcional. */
+                        unidade?: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v1_produtos_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código do produto no sistema integrador (codigo_produto_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Altura da embalagem do produto em centímetros, com até 5 casas decimais.
+                     */
+                    altura?: number;
+                    /** @description Indica se o produto está ativo. Os produtos inativos podem ser atualizados, inclusive podendo voltar a ser ativos. */
+                    ativo?: boolean;
+                    /** @description Identificador único da categoria relacionada ao produto. */
+                    categoria_id?: number;
+                    /** @description Código de referência do produto. */
+                    codigo?: string;
+                    /** @description Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST. */
+                    codigo_ncm?: string;
+                    /** @description Código do produto no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre os produtos não excluídos. Envie null para remover a informação. */
+                    codigo_produto_integracao?: string | null;
+                    /**
+                     * Format: double
+                     * @description Comissão do produto. Exemplo: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos.
+                     */
+                    comissao?: number;
+                    /**
+                     * Format: double
+                     * @description Comprimento da embalagem do produto em centímetros, com até 5 casas decimais.
+                     */
+                    comprimento?: number;
+                    /**
+                     * @description Identificador da divisão. Opcional: quando não informado, o Mercos usa a divisão associada à integração. Utilize este campo se a sua conta **é** uma indústria com divisões. Nas demais contas, utilize `representada_id`.
+                     * @example 987
+                     */
+                    divisao_id?: number | null;
+                    /** @description Indica se o produto está excluído. Os produtos excluídos não poderão mais ser atualizados. Após excluir um produto com "excluido": true, este processo não tem retorno; será necessário criar outro produto. */
+                    excluido?: boolean;
+                    /** @description Indica se o produto é exibido no e-commerce B2B. Por padrão esse campo é verdadeiro; caso deseje que o produto não seja exibido no B2B, envie false. */
+                    exibir_b2b?: boolean;
+                    /**
+                     * Format: double
+                     * @description Valor do IPI do produto. Caso não possua IPI, informe null.
+                     */
+                    ipi?: number;
+                    /**
+                     * Format: double
+                     * @description Largura da embalagem do produto em centímetros, com até 5 casas decimais.
+                     */
+                    largura?: number;
+                    /** @description Moeda do produto: Real ("0"), Dólar ("1") ou Euro ("2"). */
+                    moeda?: string;
+                    /**
+                     * Format: double
+                     * @description Múltiplo de venda do produto.
+                     */
+                    multiplo?: number;
+                    /**
+                     * @description Nome do produto.
+                     * @default Produto Simples Alterado
+                     */
+                    nome: string;
+                    /** @description Utilize para guardar quaisquer informações que não tenham campos específicos. */
+                    observacoes?: string;
+                    /**
+                     * Format: double
+                     * @description Peso bruto do produto em kg, com até 3 casas decimais.
+                     */
+                    peso_bruto?: number;
+                    /** @description Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false. */
+                    peso_dimensoes_unitario?: boolean;
+                    /**
+                     * Format: double
+                     * @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro).
+                     */
+                    preco_minimo?: number;
+                    /**
+                     * Format: double
+                     * @description Preço deste produto na tabela padrão.
+                     * @default 150
+                     */
+                    preco_tabela: number;
+                    /** @description Quantidade de itens contidos em uma unidade do produto, por exemplo 12 para uma caixa com 12 itens. Número inteiro entre 1 e 999999999. Opcional. Envie null para remover a informação. */
+                    quantidade_itens_na_unidade?: number | null;
+                    /**
+                     * @description Identificador da representada. Opcional: quando não informado, o Mercos usa a representada associada à integração. Utilize este campo se a sua conta **não é** uma indústria com divisões. Se for, utilize `divisao_id` no lugar dele.
+                     * @example 987
+                     */
+                    representada_id?: number | null;
+                    /**
+                     * Format: double
+                     * @description Saldo de estoque do produto. Valor máximo suportado: 9999999.99.
+                     */
+                    saldo_estoque?: number;
+                    /**
+                     * Format: double
+                     * @description Percentual de Substituição Tributária do produto. Caso não possua ST ou se esse imposto deve ser calculado com base na regra vinculada ao NCM, informe null.
+                     */
+                    st?: number;
+                    /** @description Tipo do IPI do produto: "P" para percentual, "V" para valor fixo em Reais. */
+                    tipo_ipi?: string;
+                    /** @description Unidade de medida do produto, por exemplo "Kg" ou "Cx". Opcional. */
                     unidade?: string;
                 };
             };
@@ -12480,6 +18789,165 @@ export interface operations {
                         }[];
                         mensagem?: string;
                     };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_resultados_atendimento: {
+        parameters: {
+            query?: {
+                /** @description Retorna os registros que foram alterados após esta data, no formato AAAA-MM-DD HH:MM:SS. Com este filtro, os resultados excluídos também são retornados. */
+                alterado_apos?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Data e hora de criação do resultado na Mercos.
+                         * @example 2026-10-01 09:30:00
+                         */
+                        data_criacao?: string;
+                        /**
+                         * @description Identificador da empresa dona do resultado.
+                         * @default 0
+                         * @example 123
+                         */
+                        empresa_id: number;
+                        /**
+                         * @description Indica se o resultado está excluído.
+                         * @default true
+                         * @example false
+                         */
+                        excluido: boolean;
+                        /**
+                         * @description Identificador único.
+                         * @default 0
+                         * @example 1
+                         */
+                        id: number;
+                        /**
+                         * @description Nome do resultado do atendimento.
+                         * @example Venda realizada
+                         */
+                        nome?: string;
+                        /**
+                         * @description Data e hora da última modificação deste resultado na Mercos.
+                         * @example 2026-10-01 09:30:00
+                         */
+                        ultima_alteracao: string;
+                    }[];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v1_resultados_atendimento_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID do resultado de atendimento no sistema Mercos. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Data e hora de criação do resultado na Mercos.
+                         * @example 2026-10-01 09:30:00
+                         */
+                        data_criacao?: string;
+                        /**
+                         * @description Identificador da empresa dona do resultado.
+                         * @default 0
+                         * @example 123
+                         */
+                        empresa_id: number;
+                        /**
+                         * @description Indica se o resultado está excluído.
+                         * @default true
+                         * @example false
+                         */
+                        excluido: boolean;
+                        /**
+                         * @description Identificador único.
+                         * @default 0
+                         * @example 1
+                         */
+                        id: number;
+                        /**
+                         * @description Nome do resultado do atendimento.
+                         * @example Venda realizada
+                         */
+                        nome?: string;
+                        /**
+                         * @description Data e hora da última modificação deste resultado na Mercos.
+                         * @example 2026-10-01 09:30:00
+                         */
+                        ultima_alteracao: string;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Too Many Requests */
@@ -15606,6 +22074,8 @@ export interface operations {
             query: {
                 /** @description Retorna os registros alterados após esta data. */
                 alterado_apos: string;
+                /** @description Retorna as notas fiscais com este código de integração (até 60 caracteres). Sem `alterado_apos`, retorna só as não excluídas; com `alterado_apos`, retorna também as excluídas. Não diferencia maiúsculas de minúsculas nem acentos. */
+                codigo_notafiscal_integracao?: string;
             };
             header?: never;
             path?: never;
@@ -15631,6 +22101,11 @@ export interface operations {
                          * @example 1
                          */
                         cliente_id: number;
+                        /**
+                         * @description Código da nota fiscal no sistema que está integrando ao Mercos (até 60 caracteres). Opcional.
+                         * @example NF-987654321
+                         */
+                        codigo_notafiscal_integracao?: string | null;
                         /**
                          * Format: date
                          * @description Data da criação da nota fiscal no mercos. Ex: 2023-07-12.
@@ -15742,6 +22217,8 @@ export interface operations {
                         chave_acesso: string;
                         /** @description ID do cliente associado a nota fiscal. */
                         cliente_id: number;
+                        /** @description Código da nota fiscal no sistema que está integrando ao Mercos (até 60 caracteres). Opcional. Deve ser único por empresa entre as notas fiscais não excluídas. Envie vazio ("") ou null para remover o código. Se o campo não for enviado na alteração, o código atual é mantido. */
+                        codigo_notafiscal_integracao?: string | null;
                         /**
                          * Format: date
                          * @description Data de emissão da nota fiscal. Ex: 2023-07-12
@@ -15780,6 +22257,11 @@ export interface operations {
                          * @example 1
                          */
                         cliente_id: number;
+                        /**
+                         * @description Código da nota fiscal no sistema que está integrando ao Mercos (até 60 caracteres). Opcional.
+                         * @example NF-987654321
+                         */
+                        codigo_notafiscal_integracao?: string | null;
                         /** @example 2025-07-07 */
                         data_criacao?: string;
                         /** @example 2023-02-16 */
@@ -15868,6 +22350,11 @@ export interface operations {
                          * @example 11
                          */
                         cliente_id: number;
+                        /**
+                         * @description Código da nota fiscal no sistema que está integrando ao Mercos (até 60 caracteres). Opcional.
+                         * @example NF-987654321
+                         */
+                        codigo_notafiscal_integracao?: string | null;
                         /**
                          * Format: date
                          * @description Data da criação da nota fiscal no mercos. Ex: 2023-07-12.
@@ -15970,13 +22457,19 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": {
+                "multipart/form-data": {
+                    /** @description Arquivo PDF da nota fiscal. */
+                    arquivo_pdf?: string;
+                    /** @description Arquivo XML da nota fiscal */
+                    arquivo_xml?: string;
                     /** @description String em formato JSON das demais informações da nota fiscal (campos descritos abaixo). */
-                    nota_fiscal: {
+                    nota_fiscal?: {
                         /** @description Chave de acesso da nota fiscal. Ex.: 11111111111111111111111111111111111111111111 (tamanho 44 posições). */
                         chave_acesso: string;
                         /** @description ID do cliente associado a nota fiscal. */
                         cliente_id: number;
+                        /** @description Código da nota fiscal no sistema que está integrando ao Mercos (até 60 caracteres). Opcional. Deve ser único por empresa entre as notas fiscais não excluídas. Envie vazio ("") ou null para remover o código. Se o campo não for enviado na alteração, o código atual é mantido. */
+                        codigo_notafiscal_integracao?: string | null;
                         /**
                          * Format: date
                          * @description Data de emissão da nota fiscal. Ex: 2023-07-12
@@ -15984,8 +22477,14 @@ export interface operations {
                         data_emissao?: string;
                         /** @description Indica que a nota fiscal está excluída. */
                         excluido?: boolean;
+                        /** @description Link do arquivo PDF em base 64. */
+                        link_pdf?: string;
+                        /** @description Link do arquivo XML em base 64. */
+                        link_xml: string;
                         /** @description Número da nota fiscal. Ex: "123456789". */
                         numero: string;
+                        /** @description ID do pedido associado a nota fiscal. */
+                        pedido_id?: number;
                         /** @description Série da nota fiscal. Ex. "001". */
                         serie: string;
                         /** @description Valor da nota fiscal. Ex: 9999999.99 */
@@ -16013,6 +22512,110 @@ export interface operations {
                 };
                 content: {
                     "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v2_nota_fiscal_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código da nota fiscal no sistema integrador (codigo_notafiscal_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    /** @description Arquivo PDF da nota fiscal. */
+                    arquivo_pdf?: string;
+                    /** @description Arquivo XML da nota fiscal */
+                    arquivo_xml?: string;
+                    /** @description String em formato JSON das demais informações da nota fiscal (campos descritos abaixo). */
+                    nota_fiscal?: {
+                        /** @description Chave de acesso da nota fiscal. Ex.: 11111111111111111111111111111111111111111111 (tamanho 44 posições). */
+                        chave_acesso: string;
+                        /** @description ID do cliente associado a nota fiscal. */
+                        cliente_id: number;
+                        /** @description Código da nota fiscal no sistema que está integrando ao Mercos (até 60 caracteres). Opcional. Deve ser único por empresa entre as notas fiscais não excluídas. Envie vazio ("") ou null para remover o código. Se o campo não for enviado na alteração, o código atual é mantido. */
+                        codigo_notafiscal_integracao?: string | null;
+                        /**
+                         * Format: date
+                         * @description Data de emissão da nota fiscal. Ex: 2023-07-12
+                         */
+                        data_emissao?: string;
+                        /** @description Indica que a nota fiscal está excluída. */
+                        excluido?: boolean;
+                        /** @description Link do arquivo PDF em base 64. */
+                        link_pdf?: string;
+                        /** @description Link do arquivo XML em base 64. */
+                        link_xml: string;
+                        /** @description Número da nota fiscal. Ex: "123456789". */
+                        numero: string;
+                        /** @description ID do pedido associado a nota fiscal. */
+                        pedido_id?: number;
+                        /** @description Série da nota fiscal. Ex. "001". */
+                        serie: string;
+                        /** @description Valor da nota fiscal. Ex: 9999999.99 */
+                        valor: number;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        nota_fiscal_id?: number;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Nenhuma nota fiscal não excluída possui o código informado. Para reativar uma nota fiscal excluída, use a alteração pelo `id`. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: string[][];
+                        mensagem?: string;
+                        url?: string;
+                    };
                 };
             };
             /** @description Too Many Requests */
@@ -16101,6 +22704,10 @@ export interface operations {
                         cliente_suframa?: string;
                         /** @description Lista de telefones. */
                         cliente_telefone?: string;
+                        /** @description Código atual do cliente do pedido no sistema que está integrando ao Mercos (`codigo_cliente_integracao` do cliente). Retorna null quando o cliente não tem código. */
+                        codigo_cliente_integracao?: string | null;
+                        /** @description Código do pedido no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
+                        codigo_pedido_integracao?: string | null;
                         /** @description Lista de comissões por vendedor. */
                         comissoes_vendedores?: {
                             /** Format: double */
@@ -16237,6 +22844,8 @@ export interface operations {
                      * @default 7172892
                      */
                     cliente_id: number;
+                    /** @description Código do pedido no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre todos os pedidos, inclusive os cancelados; código já usado retorna 422. No PUT, envie null ou vazio para remover a informação. */
+                    codigo_pedido_integracao?: string | null;
                     /** @description Descrição da condição de pagamento em texto livre. Deve ser informado somente se não houver integração com a entidade Condições de Pagamento. Não deve ser utilizado junto com o campo condicao_pagamento_id. */
                     condicao_pagamento?: string;
                     /** @description ID da condição de pagamento. Deve ser informado somente se houver integração com a entidade Condições de Pagamento. Não deve ser utilizado junto com o campo condicao_pagamento. */
@@ -16272,6 +22881,11 @@ export interface operations {
                     itens?: {
                         /**
                          * Format: double
+                         * @description Percentual de CBS do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        cbs?: number | null;
+                        /**
+                         * Format: double
                          * @description Cotação da moeda estrangeira. Deve ser informado apenas quando a moeda for diferente de Real.
                          */
                         cotacao_moeda?: number;
@@ -16289,13 +22903,33 @@ export interface operations {
                         }[];
                         /** @description Lista de descontos aplicados pelo vendedor ao item. */
                         descontos_do_vendedor?: number[];
+                        /**
+                         * @description ID do estoque de onde o item será atendido; `null` ou ausente no POST usa o estoque padrão. No PUT, ausente mantém o estoque do item e `null` volta para o estoque padrão. Aceito apenas nas contas com o recurso Múltiplos estoques. Quando o item sai do estoque (item novo, troca de estoque ou aumento de quantidade), o estoque precisa ser da mesma divisão/representada do pedido, ativo, não excluído e, se for estoque futuro, com a previsão de chegada não vencida.
+                         * @example 12
+                         */
+                        estoque_id?: number | null;
                         /** @description Se definido como true, o item será excluído durante a alteração. */
                         excluido?: boolean;
+                        /**
+                         * Format: double
+                         * @description Percentual de IBS do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        ibs?: number | null;
+                        /**
+                         * Format: double
+                         * @description Percentual de ICMS próprio do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras de ICMS cadastradas no Mercos; sem o campo, o item fica sem ICMS. No PUT, ausente mantém o valor do item e null remove. Não há redução de base: informe a alíquota efetiva. O ICMS não soma no subtotal; quando o item tem IBS ou CBS, ele é descontado da base desses impostos e reduz o subtotal.
+                         */
+                        icms?: number | null;
                         /**
                          * Format: double
                          * @description Valor ou percentual do IPI, conforme indicado no campo tipo_ipi.
                          */
                         ipi?: number;
+                        /**
+                         * Format: double
+                         * @description Percentual de IS (Imposto Seletivo) do item, de 0 a 9999,9999, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        is?: number | null;
                         /**
                          * @description Tipo de moeda utilizada. Utilize os seguintes valores:
                          *     Real = '0' (preenchimento automático, não precisa ser enviado)
@@ -16361,6 +22995,8 @@ export interface operations {
                      * @default 7172892
                      */
                     cliente_id: number;
+                    /** @description Código do pedido no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre todos os pedidos, inclusive os cancelados; código já usado retorna 422. No PUT, envie null ou vazio para remover a informação. */
+                    codigo_pedido_integracao?: string | null;
                     /** @description Descrição da condição de pagamento em texto livre. Deve ser informado **somente se não houver integração com a entidade `Condições de Pagamento`.** **Não deve ser utilizado junto com o campo `condicao_pagamento_id`.** */
                     condicao_pagamento?: string;
                     /** @description ID da condição de pagamento. Deve ser informado somente se houver integração com a entidade Condições de Pagamento. Não deve ser utilizado junto com o campo condicao_pagamento */
@@ -16389,6 +23025,11 @@ export interface operations {
                     forma_pagamento_id?: number;
                     /** @description Lista de itens do pedido, conforme estrutura JSON definida na seção Parâmetros do JSON de envio do Item do Pedido. `Se informado, deve conter pelo menos um item` */
                     itens?: {
+                        /**
+                         * Format: double
+                         * @description Percentual de CBS do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        cbs?: number | null;
                         /**
                          * Format: double
                          * @description Cotação da moeda estrangeira. Deve ser informado apenas quando a moeda for diferente de Real.
@@ -16421,9 +23062,24 @@ export interface operations {
                         grupo_grades: string;
                         /**
                          * Format: double
+                         * @description Percentual de IBS do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        ibs?: number | null;
+                        /**
+                         * Format: double
+                         * @description Percentual de ICMS próprio do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras de ICMS cadastradas no Mercos; sem o campo, o item fica sem ICMS. No PUT, ausente mantém o valor do item e null remove. Não há redução de base: informe a alíquota efetiva. O ICMS não soma no subtotal; quando o item tem IBS ou CBS, ele é descontado da base desses impostos e reduz o subtotal.
+                         */
+                        icms?: number | null;
+                        /**
+                         * Format: double
                          * @description Valor ou percentual do IPI, conforme indicado no campo `tipo_ipi`.
                          */
                         ipi?: number;
+                        /**
+                         * Format: double
+                         * @description Percentual de IS (Imposto Seletivo) do item, de 0 a 9999,9999, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        is?: number | null;
                         /**
                          * @description Tipo de moeda utilizada. Utilize os seguintes valores:
                          *     `Real = '0'` (preenchimento automático, não precisa ser enviado)
@@ -16554,6 +23210,10 @@ export interface operations {
                          * @example 14
                          */
                         cliente_id: number;
+                        /** @description Código atual do cliente do pedido no sistema que está integrando ao Mercos (`codigo_cliente_integracao` do cliente). Retorna null quando o cliente não tem código. */
+                        codigo_cliente_integracao?: string | null;
+                        /** @description Código do pedido no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
+                        codigo_pedido_integracao?: string | null;
                         /**
                          * @description Condição de pagamento em formato texto livre.
                          * @example à vista
@@ -16656,10 +23316,30 @@ export interface operations {
                         id: number;
                         itens?: {
                             /**
+                             * Format: double
+                             * @description Base de cálculo do ICMS do item, em reais, para a quantidade total: (preço líquido + frete rateado + IPI, quando o cliente não é contribuinte do ICMS) × quantidade; quando o ICMS veio de uma regra do Mercos, já traz a redução de base da regra (o ICMS enviado pela API não tem redução de base); null quando o item não tem ICMS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 20.8
+                             */
+                            base_icms?: number | null;
+                            /**
+                             * Format: double
+                             * @description Percentual efetivo de CBS aplicado ao item, já com a redução de alíquota da regra; null quando o item não tem CBS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 8
+                             */
+                            cbs?: number | null;
+                            /** @description Código atual do produto do item no sistema que está integrando ao Mercos (`codigo_produto_integracao` do produto). Em produtos grade, é o código da variação. Retorna null quando o produto não tem código. */
+                            codigo_produto_integracao?: string | null;
+                            /**
                              * @default 0
                              * @example 1
                              */
                             cotacao_moeda: number;
+                            /**
+                             * Format: date
+                             * @description Previsão de chegada da mercadoria do estoque do item, no formato `AAAA-MM-DD`. Preenchida apenas em estoque futuro; `null` no estoque padrão e em estoque físico. Retornado apenas nas contas com o recurso Múltiplos estoques.
+                             * @example 2026-11-20
+                             */
+                            data_previsao_chegada?: string | null;
                             /**
                              * @default 0
                              * @example 10
@@ -16691,10 +23371,27 @@ export interface operations {
                             }[];
                             descontos_do_vendedor?: number[];
                             /**
+                             * @description ID do estoque de onde o item é atendido; `null` para o estoque padrão. Retornado apenas nas contas com o recurso Múltiplos estoques.
+                             * @example 12
+                             */
+                            estoque_id?: number | null;
+                            /**
                              * @default true
                              * @example false
                              */
                             excluido: boolean;
+                            /**
+                             * Format: double
+                             * @description Percentual efetivo de IBS aplicado ao item (alíquota estadual + municipal, já com a redução da regra); null quando o item não tem IBS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 0.1
+                             */
+                            ibs?: number | null;
+                            /**
+                             * Format: double
+                             * @description Percentual de ICMS próprio do item; null quando o item não tem ICMS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 18
+                             */
+                            icms?: number | null;
                             /**
                              * @default 0
                              * @example 242
@@ -16705,6 +23402,12 @@ export interface operations {
                              * @example 0
                              */
                             ipi: number;
+                            /**
+                             * Format: double
+                             * @description Percentual efetivo de IS (Imposto Seletivo) aplicado ao item; null quando o item não tem IS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 20
+                             */
+                            is?: number | null;
                             /** @example Favor enviar em fardos fechados, o cliente tem esse requisito. */
                             observacoes?: string;
                             /**
@@ -16745,6 +23448,12 @@ export interface operations {
                             tabela_preco_id: number;
                             /** @example P */
                             tipo_ipi?: string;
+                            /**
+                             * Format: double
+                             * @description Valor do ICMS do item, em reais, para a quantidade total (base_icms × icms / 100). Está embutido no preço e não soma no subtotal; quando o item tem IBS ou CBS, é descontado da base desses impostos e reduz o subtotal. null quando o item não tem ICMS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 3.74
+                             */
+                            valor_icms?: number | null;
                         }[];
                         /**
                          * @description Nome do contato principal.
@@ -16868,6 +23577,8 @@ export interface operations {
                      * @default
                      */
                     cliente_id?: number;
+                    /** @description Código do pedido no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre todos os pedidos, inclusive os cancelados; código já usado retorna 422. No PUT, envie null ou vazio para remover a informação. */
+                    codigo_pedido_integracao?: string | null;
                     /** @description Descrição da condição de pagamento em texto livre. Deve ser informado **somente se não houver integração com a entidade `Condições de Pagamento`.** **Não deve ser utilizado junto com o campo `condicao_pagamento_id`.** */
                     condicao_pagamento?: string;
                     /** @description ID da condição de pagamento. Deve ser informado somente se houver integração com a entidade Condições de Pagamento. Não deve ser utilizado junto com o campo condicao_pagamento */
@@ -16898,6 +23609,11 @@ export interface operations {
                     itens?: {
                         /**
                          * Format: double
+                         * @description Percentual de CBS do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        cbs?: number | null;
+                        /**
+                         * Format: double
                          * @description Cotação da moeda estrangeira. Deve ser informado apenas quando a moeda for diferente de Real.
                          */
                         cotacao_moeda?: number;
@@ -16915,8 +23631,23 @@ export interface operations {
                         }[];
                         /** @description Lista de descontos aplicados pelo vendedor ao item. */
                         descontos_do_vendedor?: number[];
+                        /**
+                         * @description ID do estoque de onde o item será atendido; `null` ou ausente no POST usa o estoque padrão. No PUT, ausente mantém o estoque do item e `null` volta para o estoque padrão. Aceito apenas nas contas com o recurso Múltiplos estoques. Quando o item sai do estoque (item novo, troca de estoque ou aumento de quantidade), o estoque precisa ser da mesma divisão/representada do pedido, ativo, não excluído e, se for estoque futuro, com a previsão de chegada não vencida.
+                         * @example 12
+                         */
+                        estoque_id?: number | null;
                         /** @description Se definido como `true`, o item será excluído durante a alteração. */
                         excluido?: boolean;
+                        /**
+                         * Format: double
+                         * @description Percentual de IBS do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        ibs?: number | null;
+                        /**
+                         * Format: double
+                         * @description Percentual de ICMS próprio do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras de ICMS cadastradas no Mercos; sem o campo, o item fica sem ICMS. No PUT, ausente mantém o valor do item e null remove. Não há redução de base: informe a alíquota efetiva. O ICMS não soma no subtotal; quando o item tem IBS ou CBS, ele é descontado da base desses impostos e reduz o subtotal.
+                         */
+                        icms?: number | null;
                         /** @description ID do item do pedido. Com ele o item existente é alterado. Sem ele um item novo é incluído. */
                         id?: number;
                         /**
@@ -16924,6 +23655,11 @@ export interface operations {
                          * @description Valor ou percentual do IPI, conforme indicado no campo `tipo_ipi`.
                          */
                         ipi?: number;
+                        /**
+                         * Format: double
+                         * @description Percentual de IS (Imposto Seletivo) do item, de 0 a 9999,9999, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        is?: number | null;
                         /** @description Tipo de moeda utilizada. Utilize os seguintes valores: <br /> `Real = '0'` (preenchimento automático, não precisa ser enviado) <br /> `Dólar = '1'` <br /> `Euro = '2'` <br /> `Outro = '3’` */
                         moeda?: string;
                         /** @description Informações adicionais registradas sobre o item. */
@@ -16978,6 +23714,8 @@ export interface operations {
                      * @default
                      */
                     cliente_id?: number;
+                    /** @description Código do pedido no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre todos os pedidos, inclusive os cancelados; código já usado retorna 422. No PUT, envie null ou vazio para remover a informação. */
+                    codigo_pedido_integracao?: string | null;
                     /** @description Descrição da condição de pagamento em texto livre. Deve ser informado **somente se não houver integração com a entidade `Condições de Pagamento`.** **Não deve ser utilizado junto com o campo `condicao_pagamento_id`.** */
                     condicao_pagamento?: string;
                     /** @description ID da condição de pagamento. Deve ser informado somente se houver integração com a entidade Condições de Pagamento. Não deve ser utilizado junto com o campo condicao_pagamento */
@@ -17008,6 +23746,11 @@ export interface operations {
                     itens?: {
                         /**
                          * Format: double
+                         * @description Percentual de CBS do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        cbs?: number | null;
+                        /**
+                         * Format: double
                          * @description Cotação da moeda estrangeira. Deve ser informado apenas quando a moeda for diferente de Real.
                          */
                         cotacao_moeda?: number;
@@ -17029,6 +23772,16 @@ export interface operations {
                         excluido?: boolean;
                         /** @description Identificador do conjunto de produtos relacionados por grade. <br /> Itens com o mesmo `grupo_grades` são agrupados e exibidos como um único item no pedido. <br /> Todos os produtos do grupo devem compartilhar o mesmo produto agregador. <br /> **Produtos simples não devem preencher este campo.** */
                         grupo_grades: string;
+                        /**
+                         * Format: double
+                         * @description Percentual de IBS do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        ibs?: number | null;
+                        /**
+                         * Format: double
+                         * @description Percentual de ICMS próprio do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras de ICMS cadastradas no Mercos; sem o campo, o item fica sem ICMS. No PUT, ausente mantém o valor do item e null remove. Não há redução de base: informe a alíquota efetiva. O ICMS não soma no subtotal; quando o item tem IBS ou CBS, ele é descontado da base desses impostos e reduz o subtotal.
+                         */
+                        icms?: number | null;
                         /** @description ID do item do pedido. Com ele o item existente é alterado. Sem ele um item novo é incluído. */
                         id?: number;
                         /**
@@ -17036,6 +23789,11 @@ export interface operations {
                          * @description Valor ou percentual do IPI, conforme indicado no campo `tipo_ipi`.
                          */
                         ipi?: number;
+                        /**
+                         * Format: double
+                         * @description Percentual de IS (Imposto Seletivo) do item, de 0 a 9999,9999, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        is?: number | null;
                         /** @description Tipo de moeda utilizada. Utilize os seguintes valores: <br /> `Real = '0'` (preenchimento automático, não precisa ser enviado) <br /> `Dólar = '1'` <br /> `Euro = '2'` <br /> `Outro = '3’` */
                         moeda?: string;
                         /** @description Observações do item. */
@@ -17082,6 +23840,596 @@ export interface operations {
                     /**
                      * Format: double
                      * @description Valor do frete.
+                     */
+                    valor_frete?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description O `id` do pedido criado ou alterado
+                         * @default 0
+                         * @example 10
+                         */
+                        id: number;
+                        /** @description A lista de `id`s dos itens do pedido, na **mesma ordem em que foram enviados** */
+                        itens?: {
+                            /**
+                             * @description Identificador único do item do pedido.
+                             * @default 0
+                             * @example 5
+                             */
+                            id: number;
+                        }[];
+                        /**
+                         * @description O `numero` do pedido
+                         * @default 0
+                         * @example 20
+                         */
+                        numero: number;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Precondition Failed */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        erros?: unknown[][];
+                        mensagem?: string;
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    get_v2_pedidos_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código do pedido no sistema integrador (codigo_pedido_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description ID do cliente no Mercos.
+                         * @default 0
+                         * @example 14
+                         */
+                        cliente_id: number;
+                        /** @description Código atual do cliente do pedido no sistema que está integrando ao Mercos (`codigo_cliente_integracao` do cliente). Retorna null quando o cliente não tem código. */
+                        codigo_cliente_integracao?: string | null;
+                        /** @description Código do pedido no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
+                        codigo_pedido_integracao?: string | null;
+                        /**
+                         * @description Condição de pagamento em formato texto livre.
+                         * @example à vista
+                         */
+                        condicao_pagamento?: string;
+                        /**
+                         * @description ID da condição de pagamento. (se integrado)
+                         * @default 0
+                         * @example 0
+                         */
+                        condicao_pagamento_id: number;
+                        /**
+                         * @description ID do vendedor responsável.
+                         * @default 0
+                         * @example 16
+                         */
+                        criador_id: number;
+                        /**
+                         * @description Cupom de desconto aplicado no pedido.
+                         * @example NOVOCLIENTE
+                         */
+                        cupom_de_desconto?: string;
+                        /**
+                         * @description Data em que o pedido foi criado. Preenchida apenas se fornecida. Pode diferir de `data_emissao` (ex.: pedido criado ontem e emitido hoje)
+                         * @example 2017-02-20 08:19:45
+                         */
+                        data_criacao?: string;
+                        /**
+                         * @description Data de emissão do pedido. Pode ser `null`.
+                         * @example 2017-02-20
+                         */
+                        data_emissao?: string;
+                        /**
+                         * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        divisao_id?: number;
+                        /** @description Lista com os endereços de entrega do pedido. */
+                        endereco_entrega?: {
+                            /** @example Bom Retiro */
+                            bairro?: string;
+                            /** @example 89223005 */
+                            cep?: string;
+                            /** @example Joinville */
+                            cidade?: string;
+                            /** @example Avenida */
+                            complemento?: string;
+                            /** @example Rolf Wiest */
+                            endereco?: string;
+                            /** @example SC */
+                            estado?: string;
+                            /**
+                             * @default 0
+                             * @example 5
+                             */
+                            id: number;
+                            /** @example 277 */
+                            numero?: string;
+                        };
+                        /** @description Lista com os campos extras do pedido. */
+                        extras?: {
+                            /**
+                             * @default 0
+                             * @example 1
+                             */
+                            campo_extra_id: number;
+                            /** @example Valor de frete */
+                            nome?: string;
+                            /** @example 2 */
+                            tipo?: string;
+                            /**
+                             * @default 0
+                             * @example 15
+                             */
+                            valor: number;
+                            /** @example 2001-01-01 */
+                            valor_data?: string;
+                            /**
+                             * @default 0
+                             * @example 15
+                             */
+                            valor_decimal: number;
+                            /** @example  */
+                            valor_hora?: string;
+                            valor_lista?: Record<string, unknown>[];
+                            /** @example  */
+                            valor_texto?: string;
+                        }[];
+                        /**
+                         * @description ID da forma de pagamento. (se integrado)
+                         * @default 0
+                         * @example 0
+                         */
+                        forma_pagamento_id: number;
+                        /**
+                         * @description Identificador único do pedido.
+                         * @default 0
+                         * @example 77
+                         */
+                        id: number;
+                        itens?: {
+                            /**
+                             * Format: double
+                             * @description Base de cálculo do ICMS do item, em reais, para a quantidade total: (preço líquido + frete rateado + IPI, quando o cliente não é contribuinte do ICMS) × quantidade; quando o ICMS veio de uma regra do Mercos, já traz a redução de base da regra (o ICMS enviado pela API não tem redução de base); null quando o item não tem ICMS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 20.8
+                             */
+                            base_icms?: number | null;
+                            /**
+                             * Format: double
+                             * @description Percentual efetivo de CBS aplicado ao item, já com a redução de alíquota da regra; null quando o item não tem CBS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 8
+                             */
+                            cbs?: number | null;
+                            /** @description Código atual do produto do item no sistema que está integrando ao Mercos (`codigo_produto_integracao` do produto). Em produtos grade, é o código da variação. Retorna null quando o produto não tem código. */
+                            codigo_produto_integracao?: string | null;
+                            /**
+                             * @default 0
+                             * @example 1
+                             */
+                            cotacao_moeda: number;
+                            /**
+                             * Format: date
+                             * @description Previsão de chegada da mercadoria do estoque do item, no formato `AAAA-MM-DD`. Preenchida apenas em estoque futuro; `null` no estoque padrão e em estoque físico. Retornado apenas nas contas com o recurso Múltiplos estoques.
+                             * @example 2026-11-20
+                             */
+                            data_previsao_chegada?: string | null;
+                            /**
+                             * @default 0
+                             * @example 10
+                             */
+                            desconto_de_cupom: number;
+                            descontos_de_politicas?: {
+                                /**
+                                 * @default 0
+                                 * @example 1
+                                 */
+                                desconto: number;
+                                /**
+                                 * @default 0
+                                 * @example 3
+                                 */
+                                regra_id: number;
+                            }[];
+                            descontos_de_promocoes?: {
+                                /**
+                                 * @default 0
+                                 * @example 2
+                                 */
+                                desconto: number;
+                                /**
+                                 * @default 0
+                                 * @example 2
+                                 */
+                                regra_id: number;
+                            }[];
+                            descontos_do_vendedor?: number[];
+                            /**
+                             * @description ID do estoque de onde o item é atendido; `null` para o estoque padrão. Retornado apenas nas contas com o recurso Múltiplos estoques.
+                             * @example 12
+                             */
+                            estoque_id?: number | null;
+                            /**
+                             * @default true
+                             * @example false
+                             */
+                            excluido: boolean;
+                            /**
+                             * Format: double
+                             * @description Percentual efetivo de IBS aplicado ao item (alíquota estadual + municipal, já com a redução da regra); null quando o item não tem IBS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 0.1
+                             */
+                            ibs?: number | null;
+                            /**
+                             * Format: double
+                             * @description Percentual de ICMS próprio do item; null quando o item não tem ICMS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 18
+                             */
+                            icms?: number | null;
+                            /**
+                             * @default 0
+                             * @example 242
+                             */
+                            id: number;
+                            /**
+                             * @default 0
+                             * @example 0
+                             */
+                            ipi: number;
+                            /**
+                             * Format: double
+                             * @description Percentual efetivo de IS (Imposto Seletivo) aplicado ao item; null quando o item não tem IS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 20
+                             */
+                            is?: number | null;
+                            /** @example Favor enviar em fardos fechados, o cliente tem esse requisito. */
+                            observacoes?: string;
+                            /**
+                             * @default 0
+                             * @example 2.08
+                             */
+                            preco_liquido: number;
+                            /**
+                             * @default 0
+                             * @example 2.21
+                             */
+                            preco_tabela: number;
+                            /**
+                             * @default 0
+                             * @example 130
+                             */
+                            produto_id: number;
+                            /**
+                             * @default 0
+                             * @example 10
+                             */
+                            quantidade: number;
+                            quantidade_grades?: Record<string, unknown>[];
+                            /**
+                             * @default 0
+                             * @example 0
+                             */
+                            st: number;
+                            /**
+                             * @default 0
+                             * @example 20.8
+                             */
+                            subtotal: number;
+                            /**
+                             * @default 0
+                             * @example 0
+                             */
+                            tabela_preco_id: number;
+                            /** @example P */
+                            tipo_ipi?: string;
+                            /**
+                             * Format: double
+                             * @description Valor do ICMS do item, em reais, para a quantidade total (base_icms × icms / 100). Está embutido no preço e não soma no subtotal; quando o item tem IBS ou CBS, é descontado da base desses impostos e reduz o subtotal. null quando o item não tem ICMS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 3.74
+                             */
+                            valor_icms?: number | null;
+                        }[];
+                        /**
+                         * @description Nome do contato principal.
+                         * @example João da Silva [exemplo]
+                         */
+                        nome_contato?: string;
+                        /**
+                         * @description Número sequencial (auto-incremental).
+                         * @default 0
+                         * @example 1
+                         */
+                        numero: number;
+                        /**
+                         * @description Observações do pedido.
+                         * @example Envio após 1 dia útil.
+                         */
+                        observacoes?: string;
+                        /** @description Percentual total de comissão do pedido. */
+                        percentual_total_comissao_pedido?: {
+                            /** Format: double */
+                            percentual?: number;
+                            vendedor_id?: number;
+                        }[];
+                        /**
+                         * @description Código ou link para rastreamento.
+                         * @example BB000000000000BR
+                         */
+                        rastreamento?: string;
+                        /**
+                         * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
+                         * @example 987
+                         */
+                        representada_id?: number;
+                        /**
+                         * @description Status do pedido: `0 = Cancelado`, `1 = Orçamento`, `2 = Pedido`
+                         * @example 2
+                         */
+                        status?: string;
+                        /**
+                         * @description `null = Não utiliza B2B`, `1 = Em aberto`, `2 = Concluído`
+                         * @default 0
+                         * @example 2
+                         */
+                        status_b2b: number;
+                        /** @description ID do status customizado. */
+                        status_custom_id?: string;
+                        /**
+                         * @description `0 = Não faturado`, `1 = Parcial`, `2 = Faturado`
+                         * @example 0
+                         */
+                        status_faturamento?: string;
+                        /**
+                         * @description Se integrado, é retornado o ID do tipo de pedido. Caso contrário, assume o tipo “venda” (padrão), retornado como `null`. Outros tipos cadastrados retornam seus respectivos IDs, mas **não geram métricas de faturamento.**
+                         * @default 0
+                         * @example 99
+                         */
+                        tipo_pedido_id: number;
+                        /**
+                         * @description Valor total do pedido.
+                         * @default 0
+                         * @example 76.25
+                         */
+                        total: number;
+                        /**
+                         * @description ID da transportadora. Será `null` se houver integração com a **Frenet**, só existindo o campo `transportadora_nome`e `valor_frete`.
+                         * @default 0
+                         * @example 8
+                         */
+                        transportadora_id: number;
+                        /**
+                         * @description Nome da transportadora.
+                         * @example FOB
+                         */
+                        transportadora_nome?: string;
+                        /** @example 2017-02-20 09:19:20 */
+                        ultima_alteracao: string;
+                        /**
+                         * @description Valor do frete.
+                         * @default 0
+                         * @example 0
+                         */
+                        valor_frete: number;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, unknown>;
+                };
+            };
+        };
+    };
+    put_v2_pedidos_integracao_id: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Código do pedido no sistema integrador (codigo_pedido_integracao). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description Identificador único do cliente.
+                     * @default
+                     */
+                    cliente_id?: number;
+                    /** @description Código do pedido no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre todos os pedidos, inclusive os cancelados; código já usado retorna 422. No PUT, envie null ou vazio para remover a informação. */
+                    codigo_pedido_integracao?: string | null;
+                    /** @description Descrição da condição de pagamento em texto livre. Deve ser informado **somente se não houver integração com a entidade `Condições de Pagamento`.** **Não deve ser utilizado junto com o campo `condicao_pagamento_id`.** */
+                    condicao_pagamento?: string;
+                    /** @description ID da condição de pagamento. Deve ser informado somente se houver integração com a entidade Condições de Pagamento. Não deve ser utilizado junto com o campo condicao_pagamento */
+                    condicao_pagamento_id?: number;
+                    /** @description ID do contato criado no Mercos. */
+                    contato_id?: number;
+                    /** @description ID do vendedor que responsável pelo pedido. */
+                    criador_id?: number;
+                    /** @description Data de criação do pedido. Pode ser diferente da `data_emissao`, já que um pedido pode ter sido criado em uma data e emitido em outra. Este campo somente será preenchido se for enviado no POST, pois representa a data em que o pedido foi criado (não confundir com a data de inserção no banco de dados). */
+                    data_criacao?: string;
+                    /**
+                     * @description Data de emissão do pedido.
+                     * @default
+                     */
+                    data_emissao?: string;
+                    /** @description ID do endereço de entrega. */
+                    endereco_entrega_id?: number;
+                    /** @description Lista de campos extras associados ao pedido. A estrutura esperada pode ser consultada na seção Estrutura de Retorno de Campos Extras do Pedido. */
+                    extras?: {
+                        /** @description Identificador único do campo extra. */
+                        id?: number;
+                        /** @description Valor do campo extra. O tipo depende do tipo de campo, conforme especificado na tabela abaixo. */
+                        valor?: string;
+                    }[];
+                    /** @description ID da forma de pagamento. Deve ser informado **somente se houver integração com a entidade `Formas de Pagamento`.** */
+                    forma_pagamento_id?: number;
+                    /** @description Lista de itens do pedido, conforme estrutura JSON definida na seção **Parâmetros do JSON de envio do Item do Pedido**. `Se informado, deve conter pelo menos um item` */
+                    itens?: {
+                        /**
+                         * Format: double
+                         * @description Percentual de CBS do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        cbs?: number | null;
+                        /**
+                         * Format: double
+                         * @description Cotação da moeda estrangeira. Deve ser informado apenas quando a moeda for diferente de Real.
+                         */
+                        cotacao_moeda?: number;
+                        /** @description Lista de acréscimos ou descontos decorrentes de políticas comerciais. Cada item deve seguir o formato: `{ "regra_id": Integer, "desconto": Double }` **Acréscimos são representados por valores negativos de desconto.** */
+                        descontos_de_politicas?: {
+                            /** Format: float */
+                            desconto?: number;
+                            regra_id?: number;
+                        }[];
+                        /** @description Lista de descontos promocionais aplicados ao item. Cada item deve seguir o formato:`{"regra_id": Integer, "desconto": Double}` */
+                        descontos_de_promocoes?: {
+                            /** Format: float */
+                            desconto?: number;
+                            regra_id?: number;
+                        }[];
+                        /** @description Lista de descontos aplicados pelo vendedor ao item. */
+                        descontos_do_vendedor?: number[];
+                        /**
+                         * @description ID do estoque de onde o item será atendido; `null` ou ausente no POST usa o estoque padrão. No PUT, ausente mantém o estoque do item e `null` volta para o estoque padrão. Aceito apenas nas contas com o recurso Múltiplos estoques. Quando o item sai do estoque (item novo, troca de estoque ou aumento de quantidade), o estoque precisa ser da mesma divisão/representada do pedido, ativo, não excluído e, se for estoque futuro, com a previsão de chegada não vencida.
+                         * @example 12
+                         */
+                        estoque_id?: number | null;
+                        /** @description Se definido como `true`, o item será excluído durante a alteração. */
+                        excluido?: boolean;
+                        /**
+                         * Format: double
+                         * @description Percentual de IBS do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        ibs?: number | null;
+                        /**
+                         * Format: double
+                         * @description Percentual de ICMS próprio do item, de 0 a 100, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras de ICMS cadastradas no Mercos; sem o campo, o item fica sem ICMS. No PUT, ausente mantém o valor do item e null remove. Não há redução de base: informe a alíquota efetiva. O ICMS não soma no subtotal; quando o item tem IBS ou CBS, ele é descontado da base desses impostos e reduz o subtotal.
+                         */
+                        icms?: number | null;
+                        /** @description ID do item do pedido. Com ele o item existente é alterado. Sem ele um item novo é incluído. */
+                        id?: number;
+                        /**
+                         * Format: double
+                         * @description Valor ou percentual do IPI, conforme indicado no campo `tipo_ipi`.
+                         */
+                        ipi?: number;
+                        /**
+                         * Format: double
+                         * @description Percentual de IS (Imposto Seletivo) do item, de 0 a 9999,9999, com até 4 casas decimais. Aceito apenas em contas com o recurso Reforma Tributária habilitado. Gravado sem aplicar as regras cadastradas no Mercos; no PUT, ausente mantém o valor do item e null remove.
+                         */
+                        is?: number | null;
+                        /** @description Tipo de moeda utilizada. Utilize os seguintes valores: <br /> `Real = '0'` (preenchimento automático, não precisa ser enviado) <br /> `Dólar = '1'` <br /> `Euro = '2'` <br /> `Outro = '3’` */
+                        moeda?: string;
+                        /** @description Informações adicionais registradas sobre o item. */
+                        observacoes?: string;
+                        /**
+                         * @description Preço padrão do produto no momento da venda. Corresponde ao campo `preco_tabela` da entidade `Produto` ou, se houver uma tabela de preço aplicada (`tabela_preco_id` diferente de `null`), representa o valor definido por essa tabela.
+                         * @default
+                         */
+                        preco_tabela: number;
+                        /**
+                         * @description ID do produto na Mercos. Campo obrigatório na criação de um novo item do pedido.
+                         * @default 19176097
+                         */
+                        produto_id?: number;
+                        /**
+                         * Format: double
+                         * @description Quantidade vendida do item. Se este campo for informado, o campo quantidade_grades não deve ser utilizado no mesmo item.
+                         * @default 29
+                         */
+                        quantidade?: number;
+                        /**
+                         * Format: double
+                         * @description Percentual da alíquota de ICMS-ST (Substituição Tributária). **Não deve ser preenchido se o campo `valor_unitario_st` for informado.**
+                         */
+                        st?: number;
+                        /** @description ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (`preco_tabela` da entidade Produto), este campo será `null`. */
+                        tabela_preco_id?: number;
+                        /** @description Indica o tipo de IPI aplicado. Utilize: `'P'` para percentual e `'V'` para valor fixo **Deve ser preenchido somente se o campo `ipi` for informado.** */
+                        tipo_ipi?: string;
+                        /**
+                         * Format: double
+                         * @description Valor unitário, em reais, do ICMS-ST. **Não deve ser preenchido se o campo `st` for informado.**
+                         */
+                        valor_unitario_st?: number;
+                    }[];
+                    /** @description Informações adicionais registradas no pedido. */
+                    observacoes?: string;
+                    /** @description Código ou link de rastreamento do envio do pedido. */
+                    rastreamento?: string;
+                    /** @description ID do tipo de pedido. Deve ser informado **somente se houver integração com a entidade `Tipo de Pedido`.** */
+                    tipo_pedido_id?: number;
+                    /** @description ID da transportadora. */
+                    transportadora_id?: number;
+                    /**
+                     * Format: double
+                     * @description Valor do frete aplicado ao pedido.
                      */
                     valor_frete?: number;
                 };

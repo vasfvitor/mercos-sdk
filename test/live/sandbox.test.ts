@@ -66,15 +66,27 @@ test("an order goes from rejected to created to cancelled", { skip }, async (t) 
   });
 
   // The read goes through the list from an hour ago in Brazilian time, so this also checks that zone.
-  const created = await mercos.pedidos.createAndRead({ ...pedido, condicao_pagamento: "A vista" });
+  const code = `sdk-live-${Date.now()}`;
+  const created = await mercos.pedidos.createAndRead({
+    ...pedido,
+    condicao_pagamento: "A vista",
+    codigo_pedido_integracao: code,
+  });
   try {
     assert.equal(created.status, StatusPedido.Gerado);
     assert.equal(created.itens?.[0]?.produto_id, produto.id);
     assert.equal(typeof created.total, "number");
+    assert.equal(created.codigo_pedido_integracao, code);
+    // Mercos ignores case in the code, so the upper-case spelling finds the same order.
+    assert.equal((await mercos.pedidos.getByIntegrationCode(code.toUpperCase())).id, created.id);
   } finally {
     await mercos.pedidos.cancel(created.id);
   }
   assert.equal((await mercos.pedidos.get(created.id)).status, StatusPedido.Cancelado);
+});
+
+test("a read by an integration code no record has is not_found", { skip }, async () => {
+  await assert.rejects(mercos.clientes.getByIntegrationCode("sdk-live-none"), rejectsWith("not_found"));
 });
 
 test("the new catalog lists answer with arrays of records", { skip }, async () => {

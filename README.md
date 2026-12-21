@@ -67,7 +67,8 @@ rotas de que a sua aplicação precisa.
 O limite de requisições do Mercos é global, vale para todas as rotas. Por isso cada cliente
 criado com `createMercos` envia uma requisição por vez, mesmo que você dispare várias em
 paralelo. Ao receber um 429, o SDK espera o `tempo_ate_permitir_novamente` informado mais meio
-segundo e reenvia. A fila fica parada durante a espera.
+segundo e reenvia. A fila fica parada durante a espera. O 429 também traz
+`limite_de_requisicoes`; no sandbox, em 2026-12-21, era 1, com espera de 5 segundos.
 
 Dois limites devolvem o controle para você, com um `MercosError` de `kind` igual a
 `"rate_limit"` e o campo `retryAfterSeconds`:
@@ -189,6 +190,14 @@ Todo método recebe um objeto de opções como último argumento. Ele tem `timeo
 Pedidos usam a versão 2 da API. `get` por ID só funciona no sandbox: em produção o Mercos
 bloqueia essa leitura, e o erro traz uma dica a respeito.
 
+Pedidos, clientes e produtos também têm `getByIntegrationCode` e `updateByIntegrationCode`, que
+usam o código do registro no seu sistema (`codigo_pedido_integracao`, `codigo_cliente_integracao`,
+`codigo_produto_integracao`) no lugar do ID do Mercos:
+`mercos.pedidos.getByIntegrationCode("PED-1")`. O Mercos não diferencia maiúsculas nem acentos no
+código, e `null` numa alteração apaga o código. Um código com barra é recusado antes da requisição:
+o Mercos o grava, mas a rota responde 404. A documentação não diz se a produção bloqueia a leitura
+por código como bloqueia o `get`.
+
 Todo recurso também tem `listPages` e `find`. O `find` lê um registro pela listagem, então
 funciona em produção: `mercos.pedidos.find(55, { since: "2026-09-20 00:00:00" })`. Ele devolve
 `undefined` quando nenhum registro com esse ID mudou depois de `since`. As requisições são as
@@ -206,8 +215,10 @@ crie de novo.
 
 `statusCustom` são os status personalizados de pedido, os valores do filtro `status_custom`.
 `estoque.adjust` define o saldo do produto como `novo_saldo`, não soma nem subtrai. Com o controle
-de estoque desligado na conta, o Mercos recusa o ajuste com 422. `estoque.adjustMany` aceita no
-máximo 300 ajustes, o limite do Mercos por requisição, e um ajuste com erro cancela o lote todo.
+de estoque desligado na conta, o Mercos recusa o ajuste com 422. Nas contas com múltiplos
+estoques, `estoque_id` escolhe o estoque; sem ele, o ajuste vai para o estoque padrão.
+`estoque.adjustMany` aceita no máximo 5.000 ajustes, o limite do Mercos por requisição desde
+dezembro de 2026 (antes, 300), e um ajuste com erro cancela o lote todo.
 
 `produtos.create`, `produtos.update`, `pedidos.create` e `pedidos.update` também aceitam os corpos
 de grade que o Mercos documenta nas mesmas rotas. `ProdutoInput` e `PedidoInput` são uniões do
@@ -215,7 +226,7 @@ corpo simples com os de grade. Para um produto de grade, `produtos.create` tamb�
 `produtos_grade`, o ID e o código de cada filho. O Mercos recusa ajuste de estoque no produto
 pai, então são esses os IDs que o `estoque.adjust` aceita.
 
-Os tipos `paths` e `operations` cobrem as 169 operações documentadas.
+Os tipos `paths` e `operations` cobrem as 211 operações documentadas.
 
 ## Outras rotas
 
@@ -249,6 +260,9 @@ o resultado. Os esquemas são uma reconstrução da documentação e podem estar
 ignorá-los, passe o caminho como `string`: `mercos.request("PUT", path as string, { body })`. O
 mesmo vale para uma rota que o Mercos criar depois.
 
+O SDK só envia JSON. A criação e a alteração de notas fiscais (`/v2/nota_fiscal`) são
+`multipart/form-data`, então ainda não funcionam por ele.
+
 ## Verificado no sandbox
 
 Testado em 2026-09-19 contra `sandbox.mercos.com`, onde a documentação era ambígua:
@@ -267,9 +281,9 @@ Testado em 2026-09-19 contra `sandbox.mercos.com`, onde a documentação era amb
   mesmo que o produto já esteja no pedido. O esquema documentado da alteração não traz o `id` do
   item, e o tipo `PedidoUpdate` traz. O item com `id` e `excluido: true` é excluído, e continua
   vindo na leitura, marcado `excluido: true`. A alteração é parcial: o item que o corpo não cita
-  fica como está. Medido pelo app `estoque_fratini`.
+  fica como está. Medido por um app que usa o SDK.
 - O Mercos soma o IPI do cadastro do produto a cada item do pedido, mesmo quando o item não
-  manda `ipi`. Medido em 2026-09-20 pelo app `estoque_fratini`:
+  manda `ipi`. Medido em 2026-09-20 por um app que usa o SDK:
 
   | Item                     | Enviado                  | Subtotal no Mercos | Conta que fecha     |
   | ------------------------ | ------------------------ | ------------------ | ------------------- |
@@ -298,6 +312,40 @@ Testado em 2026-09-19 contra `sandbox.mercos.com`, onde a documentação era amb
 - Em 2026-09-20, a lista de pedidos e a leitura por ID devolveram os mesmos 47 campos. Cada
   esquema documentado deixa alguns de fora: a lista não tem `itens`, e a leitura por ID não tem os
   campos do cliente. O tipo `Pedido` junta os dois.
+- Um 401 de token recusado vem como texto puro com `Content-Type: text/html`, e o 429 é checado
+  antes da autenticação. Só o 200 de corpo vazio em `/v1/token_auth_status` prova que o token vale.
+- Não há caminho para o status `"1"` (Orçamento) pela API, confirmado pelo suporte do Mercos como
+  limitação (2026-09-22): `status` dá 422 na v1 e na v2, `POST
+  /v1/pedidos/{id}/status` só troca o `status_custom_id`, e rotas adivinhadas respondem 404.
+  O que funciona é o caminho híbrido, medido em 2026-09-25: a tela cria o rascunho e o
+  `PUT /v2/pedidos/{id}` preenche cliente, itens e condição sem tirar o status `"1"`. A API
+  também edita um orçamento existente sem convertê-lo.
+- Para descobrir campos não documentados sem criar nada: mandar os candidatos junto com uma
+  chave-sentinela inválida. A v2 lista todos os atributos inválidos numa mensagem; a v1 dá um erro
+  por chave. O candidato que não aparece é aceito.
+- `POST /v1/campos_extras` aceita `tipo: "1"` (data), embora a página fale só em lista.
+- A leitura por ID devolve um objeto em todas as rotas que o SDK cobre, mesmo onde a documentação
+  exemplifica uma lista (`produtos`, `tabelas_preco`, `produtos_tabela_preco`).
+- O sandbox responde a cerca de 1 requisição a cada 5,5 s antes do 429; daí o `minIntervalMs`.
+
+Em 2026-12-21, depois que a documentação ganhou códigos de integração, impostos da reforma
+tributária e múltiplos estoques:
+
+- As leituras já trazem `codigo_pedido_integracao`, `codigo_cliente_integracao` e
+  `codigo_produto_integracao`, e cada item de pedido traz `is`, `cbs`, `ibs`, `icms`, `base_icms`
+  e `valor_icms`. Nesta conta, todos vêm `null`. `saldos_por_estoque` e o `estoque_id` do item
+  não vêm, porque a conta não tem múltiplos estoques: `GET /v1/estoques` responde 412, "recurso
+  não autorizado para o plano desta empresa".
+- A leitura por código não diferencia maiúsculas nem acentos: `SDK-PROBE-ACAO 1` achou o pedido
+  gravado com `sdk-probe-ação 1`. Espaço e acento passam codificados no caminho. Um código com
+  barra é gravado, mas `%2F` no caminho dá 404 em HTML. Um código que ninguém tem dá 404 em JSON,
+  `{"mensagem":"Pedido inexistente."}`. O `PUT` por código responde 200 com `id`, `numero` e
+  `itens`, como o `PUT` por ID.
+- `PUT /v1/clientes/{id}` não é parcial: sem `razao_social` e `tipo`, responde 412, como o esquema
+  marca. O de produtos também não: sem `nome`, responde 412, por ID e por código, embora a página
+  da rota por código diga para enviar só o que muda. O `PUT /v2/pedidos/{id}` com só
+  `codigo_pedido_integracao` é aceito.
+- A leitura de um produto por código devolve um objeto, embora a página mostre uma lista.
 
 ## Desenvolvimento
 
@@ -317,15 +365,17 @@ pnpm spec:fetch -- --refresh   # ignora o cache local em .cache/docs
 
 `pnpm spec:lint` confere que o arquivo montado é um
 OpenAPI estruturalmente válido, e faz parte do `pnpm verify`. `pnpm spec:check` pergunta ao site da
-documentação, com uma requisição só, se o Mercos mudou algo desde o último `pnpm spec`. Sai com 1
-quando mudou.
+documentação, com duas requisições, se o Mercos mudou algo desde o último `pnpm spec`: compara a
+data em que o Mercos salvou o arquivo OpenAPI e o hash do índice `llms.txt` com
+`spec/upstream.json`. Sai com 1 quando mudou.
 
 Correções manuais da especificação ficam em `spec/patches.json`, cada uma com o motivo. Rodar
 `pnpm spec` de novo e olhar o `git diff` mostra o que mudou na API.
 
-O script de junção também conserta dois defeitos que se repetem nas páginas. Quando a página
+O script de junção também conserta três defeitos que se repetem nas páginas. Quando a página
 declara um objeto e o próprio exemplo mostra uma lista, ou o contrário, vale o exemplo. Quando duas
-páginas documentam a mesma rota com corpos diferentes, os corpos viram um `oneOf` só.
+páginas documentam a mesma rota com corpos diferentes, os corpos viram um `oneOf` só. Quando a
+descrição de um campo diz que o Mercos devolve ou aceita `null`, o campo passa a aceitar `null`.
 
 Os testes usam um `fetch` falso e um relógio falso, sem rede. As fixtures vêm dos exemplos da
 documentação pública.

@@ -20,8 +20,13 @@
     "incluir-um-produto-grade-v2-1": "grade-v2"
   },
   "records": {
-    "paths": ["/v1/produtos/{id}", "/v1/produtos_tabela_preco/{id}", "/v1/tabelas_preco/{id}"],
-    "reason": "The pages declare an array and show an array example, but the sandbox returned a single object for these on 2026-09-19."
+    "paths": [
+      "/v1/produtos/{id}",
+      "/v1/produtos/integracao/{id}",
+      "/v1/produtos_tabela_preco/{id}",
+      "/v1/tabelas_preco/{id}"
+    ],
+    "reason": "The pages declare an array and show an array example, but the sandbox returned a single object for these: the read by integration code on 2026-12-21, the others on 2026-09-19."
   },
   "set": [
     {
@@ -29,7 +34,8 @@
         "/paths/~1v2~1pedidos/post/requestBody/content/application~1json/schema/properties/itens/items/properties/preco_tabela/type",
         "/paths/~1v2~1pedidos#grade/post/requestBody/content/application~1json/schema/properties/itens/items/properties/preco_tabela/type",
         "/paths/~1v2~1pedidos~1{id}/put/requestBody/content/application~1json/schema/properties/itens/items/properties/preco_tabela/type",
-        "/paths/~1v2~1pedidos~1{id}#grade/put/requestBody/content/application~1json/schema/properties/itens/items/properties/preco_tabela/type"
+        "/paths/~1v2~1pedidos~1{id}#grade/put/requestBody/content/application~1json/schema/properties/itens/items/properties/preco_tabela/type",
+        "/paths/~1v2~1pedidos~1integracao~1{id}/put/requestBody/content/application~1json/schema/properties/itens/items/properties/preco_tabela/type"
       ],
       "value": "number",
       "reason": "The documentation declares a string, but the official example on the same page sends a number (48.6)."
@@ -116,7 +122,8 @@
     {
       "pointers": [
         "/paths/~1v2~1pedidos~1{id}/put/requestBody/content/application~1json/schema/properties/itens/items/properties/id",
-        "/paths/~1v2~1pedidos~1{id}#grade/put/requestBody/content/application~1json/schema/properties/itens/items/properties/id"
+        "/paths/~1v2~1pedidos~1{id}#grade/put/requestBody/content/application~1json/schema/properties/itens/items/properties/id",
+        "/paths/~1v2~1pedidos~1integracao~1{id}/put/requestBody/content/application~1json/schema/properties/itens/items/properties/id"
       ],
       "value": {
         "type": "integer",

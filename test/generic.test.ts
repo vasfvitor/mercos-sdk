@@ -80,6 +80,13 @@ test("two parameters in one path take two values", async () => {
   assert.equal(calls[0]?.url.pathname, "/api/v1/usuarios_clientes/usuario/10/cliente/99");
 });
 
+test("a path parameter that the URL would resolve away is refused before any request", async () => {
+  const { mercos, calls } = fake([]);
+  const params = { id: ".." };
+  await assert.rejects(mercos.request("GET", "/v2/pedidos/integracao/{id}", { params }), rejectsWith("config"));
+  assert.equal(calls.length, 0);
+});
+
 test("a lowercase method on a loose path still reads like a GET: it retries a gateway error", async () => {
   const { mercos, calls } = fake([{ status: 502, body: "" }, { body: { id: 55 } }]);
   const path: string = "/v1/clientes/55";
@@ -132,6 +139,17 @@ export async function typeChecks() {
     return merged;
   }
 
+  // The routes by integration code get the same patches as the ones by ID: a product comes back as
+  // one record, an order item takes its `id` and a number in `preco_tabela`, and null clears a code.
+  const params = { id: "A-1" };
+  const produto = await mercos.request("GET", "/v1/produtos/integracao/{id}", { params });
+  const nome: string | undefined = produto.data.nome;
+  const itens = [{ id: 3, produto_id: 7, quantidade: 1, preco_tabela: 48.6, ibs: null }];
+  await mercos.request("PUT", "/v2/pedidos/integracao/{id}", { params, body: { itens } });
+  await mercos.pedidos.updateByIntegrationCode("A-1", { codigo_pedido_integracao: null });
+  // @ts-expect-error: Mercos returns null for a record with no code.
+  const codigo: string | undefined = produto.data.codigo_produto_integracao;
+
   // @ts-expect-error: the update type resolved to the schema, not to `unknown`.
   const notATag: UpdateOf<"/v1/tags_de_clientes"> = 5;
   // @ts-expect-error: the path has a parameter, so `params` is required.
@@ -145,5 +163,5 @@ export async function typeChecks() {
   // @ts-expect-error: `cliente_id` is required.
   await mercos.resource("/v1/titulos").create({ valor: 1 });
 
-  return [valor, tag, documento, notATag];
+  return [valor, tag, documento, nome, codigo, notATag];
 }
