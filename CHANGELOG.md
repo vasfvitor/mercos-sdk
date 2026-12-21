@@ -2,6 +2,24 @@
 
 This project follows [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- Fixed in the types: `ProdutoInput` and `ProdutoUpdate` now take `null` in `ipi`, `st`, and
+  `comissao`, which is how the documentation says to send a product with none of them.
+- **Changed in the types:** 39 fields that Mercos can return as `null` now say so. Code that reads
+  one of them as a plain value stops compiling and needs a check. Before, it compiled and could
+  fail when it ran. The documentation says it of `data_emissao`, and the sandbox returned `null` in
+  the others on 2026-12-21:
+  - Orders: `data_emissao`, `data_criacao`, `tipo_pedido_id`, `valor_frete`, `condicao_pagamento`,
+    `status_custom_id`, `status_b2b`, `cupom_de_desconto`, `cliente_nome_fantasia`, `cliente_cnpj`,
+    `cliente_inscricao_estadual`, `cliente_rua`, `cliente_numero`, `cliente_complemento`,
+    `cliente_cep`, `cliente_bairro`, `desconto_de_cupom` of an item, `valor_decimal` of an extra
+    field, and all eight fields of `endereco_entrega`.
+  - Products: `unidade`, `observacoes`, `preco_minimo`, `multiplo`, `peso_bruto`, `largura`,
+    `altura`, and `comprimento`.
+  - Customers: `cnpj`. Price tables: `acrescimo` and `desconto`. Payment conditions:
+    `valor_minimo`. Carriers: `estado`.
+
 ## 0.5.0 - 2026-12-21
 
 The Mercos documentation changed on 2026-12-17: integration codes, the tax reform taxes, multiple

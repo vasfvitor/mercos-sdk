@@ -3784,7 +3784,7 @@ export interface operations {
                         /** @description Cidade do cliente. */
                         cidade?: string;
                         /** @description `CNPJ` para pessoa jurídica, `CPF` para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação. */
-                        cnpj?: string;
+                        cnpj?: string | null;
                         /** @description Código do cliente no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
                         codigo_cliente_integracao?: string | null;
                         /** @description Informações adicionais do endereço do cliente. */
@@ -4651,7 +4651,7 @@ export interface operations {
                          * @description `CNPJ` para pessoa jurídica, `CPF` para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação.
                          * @example 46487899000110
                          */
-                        cnpj?: string;
+                        cnpj?: string | null;
                         /** @description Código do cliente no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
                         codigo_cliente_integracao?: string | null;
                         /**
@@ -5114,7 +5114,7 @@ export interface operations {
                          * @description `CNPJ` para pessoa jurídica, `CPF` para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação.
                          * @example 46487899000110
                          */
-                        cnpj?: string;
+                        cnpj?: string | null;
                         /** @description Código do cliente no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
                         codigo_cliente_integracao?: string | null;
                         /**
@@ -6275,7 +6275,7 @@ export interface operations {
                          * Format: double
                          * @description Valor mínimo do pedido (sem IPI e ICMS-ST) para que esta condição de pagamento possa ser utilizada.
                          */
-                        valor_minimo?: number;
+                        valor_minimo?: number | null;
                     }[];
                 };
             };
@@ -6452,7 +6452,7 @@ export interface operations {
                          */
                         ultima_alteracao: string;
                         /** @description Valor mínimo do pedido (sem IPI e ICMS-ST) para que esta condição de pagamento possa ser utilizada. */
-                        valor_minimo?: string;
+                        valor_minimo?: string | null;
                     };
                 };
             };
@@ -14639,7 +14639,7 @@ export interface operations {
                          * @description Data de emissão do pedido. Pode ser null.
                          * @example 2017-02-20
                          */
-                        data_emissao?: string;
+                        data_emissao?: string | null;
                         /**
                          * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
                          * @example 987
@@ -14983,7 +14983,7 @@ export interface operations {
                     /** @description Data de criação do pedido, só será preenchida se for informada. Pode ser diferente da `data_emissao` pois um pedido pode ter sido criado ontem e emitido apenas hoje. */
                     data_criacao?: string;
                     /** @description Data de emissão do pedido. Pode ser null. */
-                    data_emissao?: string;
+                    data_emissao?: string | null;
                     /**
                      * @description Identificador da divisão. Opcional: quando não informado, o Mercos usa a divisão associada à integração. Utilize este campo se a sua conta **é** uma indústria com divisões. Nas demais contas, utilize `representada_id`.
                      * @example 987
@@ -15209,7 +15209,7 @@ export interface operations {
                     /** @description Data de criação do pedido, só será preenchida se for informada. Pode ser diferente da `data_emissao` pois um pedido pode ter sido criado ontem e emitido apenas hoje. */
                     data_criacao?: string;
                     /** @description Data de emissão do pedido. Pode ser null. */
-                    data_emissao?: string;
+                    data_emissao?: string | null;
                     /**
                      * @description Identificador da divisão. Opcional: quando não informado, o Mercos usa a divisão associada à integração. Utilize este campo se a sua conta **é** uma indústria com divisões. Nas demais contas, utilize `representada_id`.
                      * @example 987
@@ -16221,7 +16221,7 @@ export interface operations {
                          * Format: double
                          * @description Altura da embalagem do produto em centímetros (com até 5 casas decimais).
                          */
-                        altura?: number;
+                        altura?: number | null;
                         /** @description Indica se o produto está ativo. Os produtos inativos podem ser atualizados, inclusive podendo voltar a ser ativos. */
                         ativo?: boolean;
                         /** @description Identificador único da categoria relacionada ao produto. */
@@ -16241,7 +16241,7 @@ export interface operations {
                          * Format: double
                          * @description Comprimento da embalagem do produto em centímetros (com até 5 casas decimais).
                          */
-                        comprimento?: number;
+                        comprimento?: number | null;
                         /**
                          * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
                          * @example 987
@@ -16262,30 +16262,30 @@ export interface operations {
                          * Format: double
                          * @description Largura da embalagem do produto em centímetros (com até 5 casas decimais).
                          */
-                        largura?: number;
+                        largura?: number | null;
                         /** @description Moeda do produto: Real ("0"), Dólar ("1") ou Euro ("2"). */
                         moeda?: string;
                         /**
                          * Format: double
                          * @description Múltiplo de venda do produto.
                          */
-                        multiplo?: number;
+                        multiplo?: number | null;
                         /** @description Nome do produto. */
                         nome?: string;
                         /** @description Utilize para guardar quaisquer informações que não tenham campos específicos. */
-                        observacoes?: string;
+                        observacoes?: string | null;
                         /**
                          * Format: double
                          * @description Peso bruto do produto em kg (com até 3 casas decimais).
                          */
-                        peso_bruto?: number;
+                        peso_bruto?: number | null;
                         /** @description Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`) */
                         peso_dimensoes_unitario?: boolean;
                         /**
                          * Format: double
                          * @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro)
                          */
-                        preco_minimo?: number;
+                        preco_minimo?: number | null;
                         /**
                          * Format: double
                          * @description Preço deste produto na tabela padrão.
@@ -16375,7 +16375,7 @@ export interface operations {
                          */
                         ultima_alteracao: string;
                         /** @description Unidade de medida do produto, por exemplo "Kg" ou "Cx". Opcional. */
-                        unidade?: string;
+                        unidade?: string | null;
                     }[];
                 };
             };
@@ -16454,7 +16454,7 @@ export interface operations {
                      * @description Comissão do produto. Ex: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos.
                      * @default 5
                      */
-                    comissao?: number;
+                    comissao?: number | null;
                     /**
                      * Format: double
                      * @description Comprimento da embalagem do produto em centímetros (com até 5 casas decimais).
@@ -16478,7 +16478,7 @@ export interface operations {
                      * @description Caso não possua IPI, informe null.
                      * @default 11
                      */
-                    ipi?: number;
+                    ipi?: number | null;
                     /**
                      * Format: double
                      * @description Largura da embalagem do produto em centímetros (com até 5 casas decimais).
@@ -16547,7 +16547,7 @@ export interface operations {
                      * @description Percentual de Substituição Tributária do produto. Caso não possua ST ou se esse imposto deve ser calculado com base na regra vinculada ao NCM, informe null.
                      * @default 0.0
                      */
-                    st?: number;
+                    st?: number | null;
                     /**
                      * @description Tipo do IPI do produto: "P" para percentual, "V" para valor fixo em Reais.
                      * @default P
@@ -16575,7 +16575,7 @@ export interface operations {
                     /** @description Código do produto no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre os produtos não excluídos. Envie null para remover a informação. */
                     codigo_produto_integracao?: string | null;
                     /** @description Comissão do produto. Exemplo: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos. */
-                    comissao?: number;
+                    comissao?: number | null;
                     /**
                      * Format: double
                      * @description Comprimento da embalagem do produto em centímetros, com até 5 casas decimais.
@@ -16589,7 +16589,7 @@ export interface operations {
                      * Format: double
                      * @description Valor do IPI do produto. Caso não possua IPI, informe null.
                      */
-                    ipi?: number;
+                    ipi?: number | null;
                     /**
                      * Format: double
                      * @description Largura da embalagem do produto em centímetros, com até 5 casas decimais.
@@ -16669,7 +16669,7 @@ export interface operations {
                      * Format: double
                      * @description Percentual de Substituição Tributária do produto. Caso não possua ST ou se esse imposto deve ser calculado com base na regra vinculada ao NCM, informe null.
                      */
-                    st?: number;
+                    st?: number | null;
                     /** @description Tipo do IPI do produto: "P" para percentual, "V" para valor fixo em Reais. */
                     tipo_ipi?: string;
                     /** @description Unidade de medida do produto, por exemplo "Kg" ou "Cx". Opcional. */
@@ -16705,11 +16705,11 @@ export interface operations {
                     /** @description Indica se o produto é exibido no e-commerce B2B. Por padrão é `true`. Para ocultar, envie `false`. */
                     exibir_no_b2b?: boolean;
                     /** @description Depreciado. Lista de cores (String: 50) disponíveis. Caso não trabalhe com variação de cores, informe `null`. */
-                    grade_cores?: string;
+                    grade_cores?: string | null;
                     /** @description Lista de tamanhos (String: 50) disponíveis. Caso não trabalhe com variação de tamanhos, informe `null`. */
-                    grade_tamanhos?: string;
+                    grade_tamanhos?: string | null;
                     /** @description Valor do IPI. Caso não possua, informe `null`. */
-                    ipi?: number;
+                    ipi?: number | null;
                     /**
                      * Format: double
                      * @description Largura da embalagem em centímetros (até 5 casas decimais).
@@ -17221,7 +17221,7 @@ export interface operations {
                          * Format: double
                          * @description Altura da embalagem do produto em centímetros (com até 5 casas decimais).
                          */
-                        altura?: number;
+                        altura?: number | null;
                         /**
                          * @description Indica se o produto está ativo. Os produtos inativos podem ser atualizados, inclusive podendo voltar a ser ativos.
                          * @default false
@@ -17239,12 +17239,12 @@ export interface operations {
                          * Format: double
                          * @description Comissão do produto. Ex: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos.
                          */
-                        comissao?: number;
+                        comissao?: number | null;
                         /**
                          * Format: double
                          * @description Comprimento da embalagem do produto em centímetros (com até 5 casas decimais).
                          */
-                        comprimento?: number;
+                        comprimento?: number | null;
                         /**
                          * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
                          * @example 987
@@ -17263,35 +17263,35 @@ export interface operations {
                          * Format: double
                          * @description Caso não possua IPI, informe null.
                          */
-                        ipi?: number;
+                        ipi?: number | null;
                         /**
                          * Format: double
                          * @description Largura da embalagem do produto em centímetros (com até 5 casas decimais).
                          */
-                        largura?: number;
+                        largura?: number | null;
                         /** @description Moeda do produto: Real ("0"), Dólar ("1") ou Euro ("2"). */
                         moeda?: string;
                         /**
                          * Format: double
                          * @description Múltiplo de venda do produto.
                          */
-                        multiplo?: number;
+                        multiplo?: number | null;
                         /** @description Nome do produto. */
                         nome?: string;
                         /** @description Utilize para guardar quaisquer informações que não tenham campos específicos. */
-                        observacoes?: string;
+                        observacoes?: string | null;
                         /**
                          * Format: double
                          * @description Peso bruto do produto em kg (com até 3 casas decimais).
                          */
-                        peso_bruto?: number;
+                        peso_bruto?: number | null;
                         /** @description Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`) */
                         peso_dimensoes_unitario?: boolean;
                         /**
                          * Format: double
                          * @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro)
                          */
-                        preco_minimo?: number;
+                        preco_minimo?: number | null;
                         /**
                          * Format: double
                          * @description Preço deste produto na tabela padrão.
@@ -17352,7 +17352,7 @@ export interface operations {
                          * Format: double
                          * @description Saldo de estoque do produto. Valor máximo suportado: 9999999.99
                          */
-                        saldo_estoque?: number;
+                        saldo_estoque?: number | null;
                         /** @description Saldo do produto em cada estoque: primeiro o estoque padrão e depois os estoques não excluídos da divisão/representada do produto, ordenados pelo `id`. Retornado apenas nas contas com o recurso Múltiplos estoques. Vem vazia quando o controle de estoque está desativado. */
                         saldos_por_estoque?: {
                             /**
@@ -17372,7 +17372,7 @@ export interface operations {
                          * Format: double
                          * @description Percentual de Substituição Tributária do produto. Caso não possua ST ou se esse imposto deve ser calculado com base na regra vinculada ao NCM, informe null.
                          */
-                        st?: number;
+                        st?: number | null;
                         /** @description Tipo do IPI do produto: "P" para percentual, "V" para valor fixo em Reais. */
                         tipo_ipi?: string;
                         /**
@@ -17381,7 +17381,7 @@ export interface operations {
                          */
                         ultima_alteracao: string;
                         /** @description Unidade de medida do produto, por exemplo "Kg" ou "Cx". Opcional. */
-                        unidade?: string;
+                        unidade?: string | null;
                     };
                 };
             };
@@ -17437,7 +17437,7 @@ export interface operations {
                      * Format: double
                      * @description Comissão do produto. Exemplo: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos.
                      */
-                    comissao?: number;
+                    comissao?: number | null;
                     /**
                      * Format: double
                      * @description Comprimento da embalagem do produto em centímetros, com até 5 casas decimais.
@@ -17456,7 +17456,7 @@ export interface operations {
                      * Format: double
                      * @description Valor do IPI do produto. Caso não possua IPI, informe null.
                      */
-                    ipi?: number;
+                    ipi?: number | null;
                     /**
                      * Format: double
                      * @description Largura da embalagem do produto em centímetros, com até 5 casas decimais.
@@ -17510,7 +17510,7 @@ export interface operations {
                      * Format: double
                      * @description Percentual de Substituição Tributária do produto. Caso não possua ST ou se esse imposto deve ser calculado com base na regra vinculada ao NCM, informe null.
                      */
-                    st?: number;
+                    st?: number | null;
                     /** @description Tipo do IPI do produto: "P" para percentual, "V" para valor fixo em Reais. */
                     tipo_ipi?: string;
                     /** @description Unidade de medida do produto, por exemplo "Kg" ou "Cx". Opcional. */
@@ -17532,7 +17532,7 @@ export interface operations {
                     /** @description Código do produto no sistema que está integrando ao Mercos, com até 60 caracteres. Opcional. Deve ser único por empresa entre os produtos não excluídos. Envie null para remover a informação. */
                     codigo_produto_integracao?: string | null;
                     /** @description Comissão do produto. Exemplo: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos. */
-                    comissao?: number;
+                    comissao?: number | null;
                     /**
                      * Format: double
                      * @description Comprimento da embalagem do produto em centímetros, com até 5 casas decimais.
@@ -17546,7 +17546,7 @@ export interface operations {
                      * Format: double
                      * @description Valor do IPI do produto. Caso não possua IPI, informe null.
                      */
-                    ipi?: number;
+                    ipi?: number | null;
                     /**
                      * Format: double
                      * @description Largura da embalagem do produto em centímetros, com até 5 casas decimais.
@@ -17620,7 +17620,7 @@ export interface operations {
                      * Format: double
                      * @description Percentual de Substituição Tributária do produto. Caso não possua ST ou se esse imposto deve ser calculado com base na regra vinculada ao NCM, informe null.
                      */
-                    st?: number;
+                    st?: number | null;
                     /** @description Tipo do IPI do produto: "P" para percentual, "V" para valor fixo em Reais. */
                     tipo_ipi?: string;
                     /** @description Unidade de medida do produto, por exemplo "Kg" ou "Cx". Opcional. */
@@ -17650,7 +17650,7 @@ export interface operations {
                     /** @description Indica se o produto é exibido no e-commerce B2B. Por padrão é `true`. Para ocultar, envie `false`. */
                     exibir_no_b2b?: boolean;
                     /** @description Valor do IPI. Caso não possua, informe `null`. */
-                    ipi?: number;
+                    ipi?: number | null;
                     /** @description Largura da embalagem em centímetros (até 5 casas decimais). */
                     largura?: number;
                     /** @description Moeda do produto: Real (`"0"`), Dólar (`"1"`) ou Euro (`"2"`). */
@@ -17751,7 +17751,7 @@ export interface operations {
                          * Format: double
                          * @description Altura da embalagem do produto em centímetros (com até 5 casas decimais).
                          */
-                        altura?: number;
+                        altura?: number | null;
                         /**
                          * @description Indica se o produto está ativo. Os produtos inativos podem ser atualizados, inclusive podendo voltar a ser ativos.
                          * @default false
@@ -17769,12 +17769,12 @@ export interface operations {
                          * Format: double
                          * @description Comissão do produto. Ex: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos.
                          */
-                        comissao?: number;
+                        comissao?: number | null;
                         /**
                          * Format: double
                          * @description Comprimento da embalagem do produto em centímetros (com até 5 casas decimais).
                          */
-                        comprimento?: number;
+                        comprimento?: number | null;
                         /**
                          * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
                          * @example 987
@@ -17793,35 +17793,35 @@ export interface operations {
                          * Format: double
                          * @description Caso não possua IPI, informe null.
                          */
-                        ipi?: number;
+                        ipi?: number | null;
                         /**
                          * Format: double
                          * @description Largura da embalagem do produto em centímetros (com até 5 casas decimais).
                          */
-                        largura?: number;
+                        largura?: number | null;
                         /** @description Moeda do produto: Real ("0"), Dólar ("1") ou Euro ("2"). */
                         moeda?: string;
                         /**
                          * Format: double
                          * @description Múltiplo de venda do produto.
                          */
-                        multiplo?: number;
+                        multiplo?: number | null;
                         /** @description Nome do produto. */
                         nome?: string;
                         /** @description Utilize para guardar quaisquer informações que não tenham campos específicos. */
-                        observacoes?: string;
+                        observacoes?: string | null;
                         /**
                          * Format: double
                          * @description Peso bruto do produto em kg (com até 3 casas decimais).
                          */
-                        peso_bruto?: number;
+                        peso_bruto?: number | null;
                         /** @description Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`) */
                         peso_dimensoes_unitario?: boolean;
                         /**
                          * Format: double
                          * @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro)
                          */
-                        preco_minimo?: number;
+                        preco_minimo?: number | null;
                         /**
                          * Format: double
                          * @description Preço deste produto na tabela padrão.
@@ -17882,7 +17882,7 @@ export interface operations {
                          * Format: double
                          * @description Saldo de estoque do produto. Valor máximo suportado: 9999999.99
                          */
-                        saldo_estoque?: number;
+                        saldo_estoque?: number | null;
                         /** @description Saldo do produto em cada estoque: primeiro o estoque padrão e depois os estoques não excluídos da divisão/representada do produto, ordenados pelo `id`. Retornado apenas nas contas com o recurso Múltiplos estoques. Vem vazia quando o controle de estoque está desativado. */
                         saldos_por_estoque?: {
                             /**
@@ -17902,7 +17902,7 @@ export interface operations {
                          * Format: double
                          * @description Percentual de Substituição Tributária do produto. Caso não possua ST ou se esse imposto deve ser calculado com base na regra vinculada ao NCM, informe null.
                          */
-                        st?: number;
+                        st?: number | null;
                         /** @description Tipo do IPI do produto: "P" para percentual, "V" para valor fixo em Reais. */
                         tipo_ipi?: string;
                         /**
@@ -17911,7 +17911,7 @@ export interface operations {
                          */
                         ultima_alteracao: string;
                         /** @description Unidade de medida do produto, por exemplo "Kg" ou "Cx". Opcional. */
-                        unidade?: string;
+                        unidade?: string | null;
                     };
                 };
             };
@@ -17967,7 +17967,7 @@ export interface operations {
                      * Format: double
                      * @description Comissão do produto. Exemplo: 5.0 para 5%. Informe null caso não queira calcular comissões pela Mercos.
                      */
-                    comissao?: number;
+                    comissao?: number | null;
                     /**
                      * Format: double
                      * @description Comprimento da embalagem do produto em centímetros, com até 5 casas decimais.
@@ -17986,7 +17986,7 @@ export interface operations {
                      * Format: double
                      * @description Valor do IPI do produto. Caso não possua IPI, informe null.
                      */
-                    ipi?: number;
+                    ipi?: number | null;
                     /**
                      * Format: double
                      * @description Largura da embalagem do produto em centímetros, com até 5 casas decimais.
@@ -18040,7 +18040,7 @@ export interface operations {
                      * Format: double
                      * @description Percentual de Substituição Tributária do produto. Caso não possua ST ou se esse imposto deve ser calculado com base na regra vinculada ao NCM, informe null.
                      */
-                    st?: number;
+                    st?: number | null;
                     /** @description Tipo do IPI do produto: "P" para percentual, "V" para valor fixo em Reais. */
                     tipo_ipi?: string;
                     /** @description Unidade de medida do produto, por exemplo "Kg" ou "Cx". Opcional. */
@@ -19413,12 +19413,12 @@ export interface operations {
                          * Format: float
                          * @description Acréscimo a ser aplicado nas tabelas do tipo ```A```.
                          */
-                        acrescimo?: number;
+                        acrescimo?: number | null;
                         /**
                          * Format: float
                          * @description Desconto a ser aplicado nas tabelas do tipo `D`.
                          */
-                        desconto?: number;
+                        desconto?: number | null;
                         /**
                          * @description Identificador da divisão dona do registro. Presente apenas nas contas de indústria com divisões; nas demais contas, o campo se chama `representada_id`.
                          * @example 987
@@ -20757,7 +20757,7 @@ export interface operations {
                         /** @description Cidade onde a transportadora está localizada. */
                         cidade?: string;
                         /** @description Sigla da unidade federativa (UF) da transportadora. */
-                        estado?: string;
+                        estado?: string | null;
                         /** @description Indica se a transportadora foi excluída do sistema. */
                         excluido?: boolean;
                         /** @description Identificador único da transportadora. */
@@ -20902,7 +20902,7 @@ export interface operations {
                         /** @description Cidade onde a transportadora está localizada. */
                         cidade?: string;
                         /** @description Sigla da unidade federativa (UF) da transportadora. */
-                        estado?: string;
+                        estado?: string | null;
                         /** @description Indica se a transportadora foi excluída do sistema. */
                         excluido?: boolean;
                         /** @description Identificador único da transportadora. */
@@ -22675,15 +22675,15 @@ export interface operations {
                 content: {
                     "application/json": {
                         /** @description Bairro. */
-                        cliente_bairro?: string;
+                        cliente_bairro?: string | null;
                         /** @description CEP. */
-                        cliente_cep?: string;
+                        cliente_cep?: string | null;
                         /** @description Cidade. */
                         cliente_cidade?: string;
                         /** @description CNPJ do cliente. */
-                        cliente_cnpj?: string;
+                        cliente_cnpj?: string | null;
                         /** @description Complemento do endereço. */
-                        cliente_complemento?: string;
+                        cliente_complemento?: string | null;
                         /** @description Lista de emails. */
                         cliente_email?: string;
                         /** @description Estado. (UF) */
@@ -22691,15 +22691,15 @@ export interface operations {
                         /** @description ID do cliente no Mercos. */
                         cliente_id?: number;
                         /** @description Inscrição estadual do cliente. */
-                        cliente_inscricao_estadual?: string;
+                        cliente_inscricao_estadual?: string | null;
                         /** @description Nome fantasia do cliente. */
-                        cliente_nome_fantasia?: string;
+                        cliente_nome_fantasia?: string | null;
                         /** @description Número do endereço. */
-                        cliente_numero?: string;
+                        cliente_numero?: string | null;
                         /** @description Razão social do cliente. */
                         cliente_razao_social?: string;
                         /** @description Rua do cliente. */
-                        cliente_rua?: string;
+                        cliente_rua?: string | null;
                         /** @description SUFRAMA. (se aplicável) */
                         cliente_suframa?: string;
                         /** @description Lista de telefones. */
@@ -22715,23 +22715,23 @@ export interface operations {
                             vendedor_id?: number;
                         }[];
                         /** @description Condição de pagamento em formato texto livre. */
-                        condicao_pagamento?: string;
+                        condicao_pagamento?: string | null;
                         /** @description ID da condição de pagamento. (se integrado) */
                         condicao_pagamento_id?: number;
                         /** @description ID do vendedor responsável. */
                         criador_id?: number;
                         /** @description Cupom de desconto aplicado no pedido. */
-                        cupom_de_desconto?: string;
+                        cupom_de_desconto?: string | null;
                         /**
                          * Format: date-time
                          * @description Data em que o pedido foi criado. Preenchida apenas se fornecida. Pode diferir de `data_emissao` (ex.: pedido criado ontem e emitido hoje)
                          */
-                        data_criacao?: string;
+                        data_criacao?: string | null;
                         /**
                          * Format: date
                          * @description Data de emissão do pedido. Pode ser `null`.
                          */
-                        data_emissao?: string;
+                        data_emissao?: string | null;
                         /** @description ID da Divisão. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões. */
                         divisao_id?: number;
                         /** @description Lista com os endereços de entrega do pedido. */
@@ -22770,13 +22770,13 @@ export interface operations {
                         /** @description Status do pedido: `0 = Cancelado`, `1 = Orçamento`, `2 = Pedido` */
                         status?: string;
                         /** @description `null = Não utiliza B2B`, `1 = Em aberto`, `2 = Concluído` */
-                        status_b2b?: number;
+                        status_b2b?: number | null;
                         /** @description ID do status customizado. */
-                        status_custom_id?: number;
+                        status_custom_id?: number | null;
                         /** @description `0 = Não faturado`, `1 = Parcial`, `2 = Faturado` */
                         status_faturamento?: number;
                         /** @description Se integrado, é retornado o ID do tipo de pedido. Caso contrário, assume o tipo “venda” (padrão), retornado como `null`. Outros tipos cadastrados retornam seus respectivos IDs, mas **não geram métricas de faturamento.** */
-                        tipo_pedido_id?: number;
+                        tipo_pedido_id?: number | null;
                         /**
                          * Format: double
                          * @description Valor total do pedido.
@@ -22790,7 +22790,7 @@ export interface operations {
                          * Format: double
                          * @description Valor do frete.
                          */
-                        valor_frete?: number;
+                        valor_frete?: number | null;
                     }[];
                 };
             };
@@ -23218,7 +23218,7 @@ export interface operations {
                          * @description Condição de pagamento em formato texto livre.
                          * @example à vista
                          */
-                        condicao_pagamento?: string;
+                        condicao_pagamento?: string | null;
                         /**
                          * @description ID da condição de pagamento. (se integrado)
                          * @default 0
@@ -23235,17 +23235,17 @@ export interface operations {
                          * @description Cupom de desconto aplicado no pedido.
                          * @example NOVOCLIENTE
                          */
-                        cupom_de_desconto?: string;
+                        cupom_de_desconto?: string | null;
                         /**
                          * @description Data em que o pedido foi criado. Preenchida apenas se fornecida. Pode diferir de `data_emissao` (ex.: pedido criado ontem e emitido hoje)
                          * @example 2017-02-20 08:19:45
                          */
-                        data_criacao?: string;
+                        data_criacao?: string | null;
                         /**
                          * @description Data de emissão do pedido. Pode ser `null`.
                          * @example 2017-02-20
                          */
-                        data_emissao?: string;
+                        data_emissao?: string | null;
                         /**
                          * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
                          * @example 987
@@ -23254,24 +23254,24 @@ export interface operations {
                         /** @description Lista com os endereços de entrega do pedido. */
                         endereco_entrega?: {
                             /** @example Bom Retiro */
-                            bairro?: string;
+                            bairro?: string | null;
                             /** @example 89223005 */
-                            cep?: string;
+                            cep?: string | null;
                             /** @example Joinville */
-                            cidade?: string;
+                            cidade?: string | null;
                             /** @example Avenida */
-                            complemento?: string;
+                            complemento?: string | null;
                             /** @example Rolf Wiest */
-                            endereco?: string;
+                            endereco?: string | null;
                             /** @example SC */
-                            estado?: string;
+                            estado?: string | null;
                             /**
                              * @default 0
                              * @example 5
                              */
-                            id: number;
+                            id: number | null;
                             /** @example 277 */
-                            numero?: string;
+                            numero?: string | null;
                         };
                         /** @description Lista com os campos extras do pedido. */
                         extras?: {
@@ -23295,7 +23295,7 @@ export interface operations {
                              * @default 0
                              * @example 15
                              */
-                            valor_decimal: number;
+                            valor_decimal: number | null;
                             /** @example  */
                             valor_hora?: string;
                             valor_lista?: Record<string, unknown>[];
@@ -23344,7 +23344,7 @@ export interface operations {
                              * @default 0
                              * @example 10
                              */
-                            desconto_de_cupom: number;
+                            desconto_de_cupom: number | null;
                             descontos_de_politicas?: {
                                 /**
                                  * @default 0
@@ -23497,9 +23497,9 @@ export interface operations {
                          * @default 0
                          * @example 2
                          */
-                        status_b2b: number;
+                        status_b2b: number | null;
                         /** @description ID do status customizado. */
-                        status_custom_id?: string;
+                        status_custom_id?: string | null;
                         /**
                          * @description `0 = Não faturado`, `1 = Parcial`, `2 = Faturado`
                          * @example 0
@@ -23510,7 +23510,7 @@ export interface operations {
                          * @default 0
                          * @example 99
                          */
-                        tipo_pedido_id: number;
+                        tipo_pedido_id: number | null;
                         /**
                          * @description Valor total do pedido.
                          * @default 0
@@ -23535,7 +23535,7 @@ export interface operations {
                          * @default 0
                          * @example 0
                          */
-                        valor_frete: number;
+                        valor_frete: number | null;
                     };
                 };
             };
@@ -23942,7 +23942,7 @@ export interface operations {
                          * @description Condição de pagamento em formato texto livre.
                          * @example à vista
                          */
-                        condicao_pagamento?: string;
+                        condicao_pagamento?: string | null;
                         /**
                          * @description ID da condição de pagamento. (se integrado)
                          * @default 0
@@ -23959,17 +23959,17 @@ export interface operations {
                          * @description Cupom de desconto aplicado no pedido.
                          * @example NOVOCLIENTE
                          */
-                        cupom_de_desconto?: string;
+                        cupom_de_desconto?: string | null;
                         /**
                          * @description Data em que o pedido foi criado. Preenchida apenas se fornecida. Pode diferir de `data_emissao` (ex.: pedido criado ontem e emitido hoje)
                          * @example 2017-02-20 08:19:45
                          */
-                        data_criacao?: string;
+                        data_criacao?: string | null;
                         /**
                          * @description Data de emissão do pedido. Pode ser `null`.
                          * @example 2017-02-20
                          */
-                        data_emissao?: string;
+                        data_emissao?: string | null;
                         /**
                          * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
                          * @example 987
@@ -23978,24 +23978,24 @@ export interface operations {
                         /** @description Lista com os endereços de entrega do pedido. */
                         endereco_entrega?: {
                             /** @example Bom Retiro */
-                            bairro?: string;
+                            bairro?: string | null;
                             /** @example 89223005 */
-                            cep?: string;
+                            cep?: string | null;
                             /** @example Joinville */
-                            cidade?: string;
+                            cidade?: string | null;
                             /** @example Avenida */
-                            complemento?: string;
+                            complemento?: string | null;
                             /** @example Rolf Wiest */
-                            endereco?: string;
+                            endereco?: string | null;
                             /** @example SC */
-                            estado?: string;
+                            estado?: string | null;
                             /**
                              * @default 0
                              * @example 5
                              */
-                            id: number;
+                            id: number | null;
                             /** @example 277 */
-                            numero?: string;
+                            numero?: string | null;
                         };
                         /** @description Lista com os campos extras do pedido. */
                         extras?: {
@@ -24019,7 +24019,7 @@ export interface operations {
                              * @default 0
                              * @example 15
                              */
-                            valor_decimal: number;
+                            valor_decimal: number | null;
                             /** @example  */
                             valor_hora?: string;
                             valor_lista?: Record<string, unknown>[];
@@ -24068,7 +24068,7 @@ export interface operations {
                              * @default 0
                              * @example 10
                              */
-                            desconto_de_cupom: number;
+                            desconto_de_cupom: number | null;
                             descontos_de_politicas?: {
                                 /**
                                  * @default 0
@@ -24221,9 +24221,9 @@ export interface operations {
                          * @default 0
                          * @example 2
                          */
-                        status_b2b: number;
+                        status_b2b: number | null;
                         /** @description ID do status customizado. */
-                        status_custom_id?: string;
+                        status_custom_id?: string | null;
                         /**
                          * @description `0 = Não faturado`, `1 = Parcial`, `2 = Faturado`
                          * @example 0
@@ -24234,7 +24234,7 @@ export interface operations {
                          * @default 0
                          * @example 99
                          */
-                        tipo_pedido_id: number;
+                        tipo_pedido_id: number | null;
                         /**
                          * @description Valor total do pedido.
                          * @default 0
@@ -24259,7 +24259,7 @@ export interface operations {
                          * @default 0
                          * @example 0
                          */
-                        valor_frete: number;
+                        valor_frete: number | null;
                     };
                 };
             };

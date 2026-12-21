@@ -14,6 +14,8 @@ interface Patches {
   variants: Record<string, string>;
   /** Read-by-ID paths whose page declares, and exemplifies, an array, while the API returns one record. */
   records: { paths: string[]; reason: string };
+  /** By resource: fields that the API returns as null, though no page says so. A dot goes into an object or a list. */
+  nulls: { fields: Record<string, string[]>; reason: string };
   /** Targeted fixes to the final document, by JSON Pointer. One fact, one entry. */
   set: { pointers: string[]; value: unknown; reason: string }[];
 }
@@ -97,14 +99,40 @@ function fixRecordSchema(path: string, operation: Json): void {
   if (required.size > 0) record.required = [...required];
 }
 
-const SAYS_NULL = /\b(?:retorna|envie) `?null\b|\bnull`?(?: ou vazio)? remove\b/i;
+const SAYS_NULL = /\b(?:retorna|envie|informe|pode ser) `?null\b|\bnull`?(?: ou vazio)? remove\b/i;
 
-/** Marks a field as nullable when its own description says that Mercos returns or takes null, and the schema doesn't. */
+/**
+ * Marks a field as nullable when its own description says that Mercos returns or takes null, and the
+ * schema doesn't. A field with no type accepts anything already, and OpenAPI allows no `nullable` there.
+ */
 function declareNulls(node: unknown): void {
   if (typeof node !== "object" || node === null) return;
   for (const field of Object.values(((node as Json).properties ?? {}) as Record<string, Json>))
-    if (SAYS_NULL.test(String(field.description))) field.nullable = true;
+    if (field.type && SAYS_NULL.test(String(field.description))) field.nullable = true;
   for (const child of Object.values(node)) declareNulls(child);
+}
+
+/** The reads of one resource: the list, the read by ID, and the read by integration code. */
+const READ_ROUTES = ["", "/{id}", "/integracao/{id}"];
+
+function responseField(operation: Json | undefined, name: string): Json | undefined {
+  const responses = operation?.responses as Record<string, { content?: Record<string, Json> }> | undefined;
+  let node = responses?.["200"]?.content?.["application/json"]?.schema as Json | undefined;
+  for (const key of name.split(".")) {
+    const record = (node?.items ?? node) as Json | undefined;
+    node = (record?.properties as Record<string, Json> | undefined)?.[key];
+  }
+  return node;
+}
+
+function applyNulls(paths: Record<string, Json>): void {
+  for (const [resource, names] of Object.entries(patches.nulls.fields)) {
+    for (const name of names) {
+      const fields = READ_ROUTES.map((route) => responseField(paths[resource + route]?.get as Json | undefined, name));
+      if (!fields.some(Boolean)) throw new Error(`patches.json lists a field that no read of ${resource} has: ${name}`);
+      for (const field of fields) if (field?.type) field.nullable = true;
+    }
+  }
 }
 
 type Media = { schema?: Json; example?: unknown; examples?: Record<string, Json> };
@@ -188,6 +216,7 @@ for (const page of readIndex()) {
 for (const patch of patches.set) for (const pointer of patch.pointers) setPointer({ paths }, pointer, patch.value);
 
 declareNulls(paths);
+applyNulls(paths);
 
 // The divisions page says that accounts with no divisions send `representada_id` wherever the others
 // send `divisao_id`. The route pages document only the second one. This runs after the patches,

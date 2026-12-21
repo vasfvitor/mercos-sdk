@@ -28,6 +28,53 @@
     ],
     "reason": "The pages declare an array and show an array example, but the sandbox returned a single object for these: the read by integration code on 2026-12-21, the others on 2026-09-19."
   },
+  "nulls": {
+    "fields": {
+      "/v1/produtos": [
+        "unidade",
+        "observacoes",
+        "preco_minimo",
+        "saldo_estoque",
+        "multiplo",
+        "peso_bruto",
+        "largura",
+        "altura",
+        "comprimento"
+      ],
+      "/v2/pedidos": [
+        "tipo_pedido_id",
+        "valor_frete",
+        "condicao_pagamento",
+        "cliente_nome_fantasia",
+        "cliente_cnpj",
+        "cliente_inscricao_estadual",
+        "cliente_rua",
+        "cliente_numero",
+        "cliente_complemento",
+        "cliente_cep",
+        "cliente_bairro",
+        "status_custom_id",
+        "status_b2b",
+        "data_criacao",
+        "cupom_de_desconto",
+        "itens.desconto_de_cupom",
+        "extras.valor_decimal",
+        "endereco_entrega.id",
+        "endereco_entrega.cep",
+        "endereco_entrega.endereco",
+        "endereco_entrega.numero",
+        "endereco_entrega.complemento",
+        "endereco_entrega.bairro",
+        "endereco_entrega.cidade",
+        "endereco_entrega.estado"
+      ],
+      "/v1/clientes": ["cnpj"],
+      "/v1/tabelas_preco": ["acrescimo", "desconto"],
+      "/v1/condicoes_pagamento": ["valor_minimo"],
+      "/v1/transportadoras": ["estado"]
+    },
+    "reason": "The sandbox returned null in each of these on 2026-12-21. The pages declare a plain type and say nothing about null."
+  },
   "set": [
     {
       "pointers": [

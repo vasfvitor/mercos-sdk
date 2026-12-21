@@ -147,6 +147,18 @@ export async function typeChecks() {
   const itens = [{ id: 3, produto_id: 7, quantidade: 1, preco_tabela: 48.6, ibs: null }];
   await mercos.request("PUT", "/v2/pedidos/integracao/{id}", { params, body: { itens } });
   await mercos.pedidos.updateByIntegrationCode("A-1", { codigo_pedido_integracao: null });
+  // The product page says to send null for a product with no IPI, no ST, or no commission.
+  await mercos.produtos.create({ nome: "Caixa", preco_tabela: 10, ipi: null, st: null, comissao: null });
+  const pedido = await mercos.pedidos.get(1);
+  // @ts-expect-error: the date of an order can be null.
+  const emissao: string | undefined = pedido.data_emissao;
+  // The sandbox returned null in the next three, and the pages don't say so.
+  // @ts-expect-error: a field that only the list schema has.
+  const cnpj: string | undefined = pedido.cliente_cnpj;
+  // @ts-expect-error: a field inside an object.
+  const cep: string | undefined = pedido.endereco_entrega?.cep;
+  // @ts-expect-error: a product with no unit.
+  const unidade: string | undefined = (await mercos.produtos.get(1)).unidade;
   // @ts-expect-error: Mercos returns null for a record with no code.
   const codigo: string | undefined = produto.data.codigo_produto_integracao;
 
@@ -163,5 +175,5 @@ export async function typeChecks() {
   // @ts-expect-error: `cliente_id` is required.
   await mercos.resource("/v1/titulos").create({ valor: 1 });
 
-  return [valor, tag, documento, nome, codigo, notATag];
+  return [valor, tag, documento, nome, codigo, emissao, cnpj, cep, unidade, notATag];
 }
