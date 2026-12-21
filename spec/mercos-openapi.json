@@ -2555,8 +2555,8 @@
                         "description": "Identificador único."
                       },
                       "categoria_pai_id": {
-                        "type": "string",
-                        "description": "Só estará presente no retorno quando tiver alguma categoria pai vinculada."
+                        "description": "Só estará presente no retorno quando tiver alguma categoria pai vinculada.",
+                        "type": "integer"
                       },
                       "nome": {
                         "type": "string",
@@ -3210,8 +3210,8 @@
                         "description": "Indica se o cliente possui bloqueio de acesso ao E-commerce B2B."
                       },
                       "bloqueado": {
-                        "type": "string",
-                        "description": "Indica se o cliente está bloqueado."
+                        "description": "Indica se o cliente está bloqueado.",
+                        "type": "boolean"
                       },
                       "motivo_bloqueio_id": {
                         "type": "integer",
@@ -3246,7 +3246,7 @@
                         "items": {
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "integer"
                             },
                             "nome": {
                               "type": "string"
@@ -3255,14 +3255,14 @@
                               "type": "string"
                             },
                             "excluido": {
-                              "type": "string"
+                              "type": "boolean"
                             },
                             "telefones": {
                               "type": "array",
                               "items": {
                                 "properties": {
                                   "id": {
-                                    "type": "string"
+                                    "type": "integer"
                                   },
                                   "numero": {
                                     "type": "string"
@@ -3279,7 +3279,7 @@
                               "items": {
                                 "properties": {
                                   "id": {
-                                    "type": "string"
+                                    "type": "integer"
                                   },
                                   "email": {
                                     "type": "string"
@@ -3317,7 +3317,7 @@
                         "items": {
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "integer"
                             },
                             "tipo": {
                               "type": "string"
@@ -3335,7 +3335,7 @@
                         "items": {
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "integer"
                             },
                             "tipo": {
                               "type": "string"
@@ -3353,7 +3353,7 @@
                         "items": {
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "integer"
                             },
                             "cep": {
                               "type": "string"
@@ -3423,7 +3423,6 @@
                               }
                             },
                             "valor": {
-                              "type": "string",
                               "description": "O tipo deste atributo depende do tipo do campo extra como descrito na tabela abaixo."
                             }
                           },
@@ -3940,7 +3939,6 @@
                           "description": "Identificador único do campo extra."
                         },
                         "valor": {
-                          "type": "string",
                           "description": "O tipo deste atributo depende do tipo do campo extra como descrito na tabela abaixo."
                         }
                       }
@@ -5264,8 +5262,8 @@
                         "type": "object",
                         "properties": {
                           "campo_extra_id": {
-                            "type": "string",
-                            "description": "Identificador único do campo extra."
+                            "description": "Identificador único do campo extra.",
+                            "type": "integer"
                           },
                           "nome": {
                             "type": "string",
@@ -5304,7 +5302,6 @@
                             "description": "Retorna uma lista de ids e valores dos itens da lista, ex: \\[\\[1, \"sp\"], \\[2, \"sc\"]]."
                           },
                           "valor": {
-                            "type": "string",
                             "description": "O tipo deste atributo depende do tipo do campo extra como descrito na tabela abaixo."
                           }
                         }
@@ -5832,7 +5829,6 @@
                           "description": "Identificador único do campo extra."
                         },
                         "valor": {
-                          "type": "string",
                           "description": "Valor do campo extra. O tipo deste atributo depende do tipo do campo extra."
                         }
                       }
@@ -6258,8 +6254,8 @@
                         "type": "object",
                         "properties": {
                           "campo_extra_id": {
-                            "type": "string",
-                            "description": "Identificador único do campo extra."
+                            "description": "Identificador único do campo extra.",
+                            "type": "integer"
                           },
                           "nome": {
                             "type": "string",
@@ -6298,7 +6294,6 @@
                             "description": "Retorna uma lista de ids e valores dos itens da lista, ex: \\[\\[1, \"sp\"], \\[2, \"sc\"]]."
                           },
                           "valor": {
-                            "type": "string",
                             "description": "O tipo deste atributo depende do tipo do campo extra como descrito na tabela abaixo."
                           }
                         }
@@ -6826,7 +6821,6 @@
                           "description": "Identificador único do campo extra."
                         },
                         "valor": {
-                          "type": "string",
                           "description": "Valor do campo extra. O tipo deste atributo depende do tipo do campo extra."
                         }
                       }
@@ -7390,7 +7384,6 @@
                             "description": "Identificador único do campo extra."
                           },
                           "valor": {
-                            "type": "string",
                             "description": "Valor do campo extra. O tipo deste atributo depende do tipo do campo extra."
                           }
                         }
@@ -9173,10 +9166,8 @@
                       "description": "Data e hora da última modificação da condição no Mercos."
                     },
                     "nome": {
-                      "type": "number",
-                      "example": "a vista",
-                      "format": "double",
-                      "description": "Nome da condição de pagamento. Ex: \"A vista\"."
+                      "description": "Nome da condição de pagamento. Ex: \"A vista\".",
+                      "type": "string"
                     },
                     "excluido": {
                       "type": "boolean",
@@ -9184,8 +9175,9 @@
                       "description": "Indica se a condição de pagamento foi excluída."
                     },
                     "valor_minimo": {
-                      "type": "string",
                       "description": "Valor mínimo do pedido (sem IPI e ICMS-ST) para que esta condição de pagamento possa ser utilizada.",
+                      "type": "number",
+                      "format": "double",
                       "nullable": true
                     },
                     "disponivel_b2b": {
@@ -9199,10 +9191,8 @@
                       "description": "Indica se o limite de crédito do cliente deve ser considerado para condições parceladas."
                     },
                     "id": {
-                      "type": "string",
-                      "example": 1,
-                      "default": 0,
-                      "description": "Identificador único."
+                      "description": "Identificador único.",
+                      "type": "integer"
                     },
                     "divisao_id": {
                       "type": "integer",
@@ -27062,7 +27052,8 @@
                             },
                             "observacao": {
                               "type": "string",
-                              "description": "Descrição exibida no corpo do boleto. Para outras formas de pagamento, será sempre `null`."
+                              "description": "Descrição exibida no corpo do boleto. Para outras formas de pagamento, será sempre `null`.",
+                              "nullable": true
                             },
                             "bandeira": {
                               "nullable": true,
@@ -27601,7 +27592,8 @@
                               "type": "integer",
                               "example": 0,
                               "default": 0,
-                              "description": "ID da tabela de preço na Mercos. Caso tenha sido utilizado o preço padrão (campo `preco_tabela` da entidade Produto), será `null`."
+                              "description": "ID da tabela de preço na Mercos. Caso tenha sido utilizado o preço padrão (campo `preco_tabela` da entidade Produto), será `null`.",
+                              "nullable": true
                             },
                             "ipi": {
                               "type": "integer",
@@ -27796,9 +27788,6 @@
                               "description": "Identificador único do campo extra."
                             },
                             "valor": {
-                              "type": "integer",
-                              "example": 15,
-                              "default": 0,
                               "description": "O tipo deste atributo depende do tipo do campo extra conforme tabela abaixo."
                             },
                             "valor_hora": {
@@ -27895,7 +27884,8 @@
                         "type": "integer",
                         "example": 2,
                         "default": 0,
-                        "description": "Status atual do pedido no B2B. `null` = Pedido não foi gerado com o B2B, `1` = Em aberto, `2` = Concluído."
+                        "description": "Status atual do pedido no B2B. `null` = Pedido não foi gerado com o B2B, `1` = Em aberto, `2` = Concluído.",
+                        "nullable": true
                       },
                       "representada_id": {
                         "type": "integer",
@@ -28220,11 +28210,7 @@
                           "description": "Identificador único do campo extra."
                         },
                         "valor": {
-                          "type": "array",
-                          "description": "O tipo deste atributo depende do tipo do campo extra conforme tabela abaixo.",
-                          "items": {
-                            "type": "number"
-                          }
+                          "description": "O tipo deste atributo depende do tipo do campo extra conforme tabela abaixo."
                         }
                       },
                       "required": [
@@ -28245,7 +28231,8 @@
                         },
                         "tabela_preco_id": {
                           "type": "number",
-                          "description": "ID da tabela de preço na Mercos. Caso tenha sido utilizado o preço padrão (campo `preco_tabela` da entidade Produto), será `null`."
+                          "description": "ID da tabela de preço na Mercos. Caso tenha sido utilizado o preço padrão (campo `preco_tabela` da entidade Produto), será `null`.",
+                          "nullable": true
                         },
                         "quantidade_grades": {
                           "type": "array",
@@ -28900,7 +28887,6 @@
                           "description": "Identificador único do campo extra."
                         },
                         "valor": {
-                          "type": "string",
                           "description": "O tipo deste atributo depende do tipo do campo extra conforme tabela abaixo."
                         }
                       },
@@ -28921,7 +28907,8 @@
                         },
                         "tabela_preco_id": {
                           "type": "number",
-                          "description": "ID da tabela de preço na Mercos. Caso tenha sido utilizado o preço padrão (campo `preco_tabela` da entidade Produto), será `null`."
+                          "description": "ID da tabela de preço na Mercos. Caso tenha sido utilizado o preço padrão (campo `preco_tabela` da entidade Produto), será `null`.",
+                          "nullable": true
                         },
                         "quantidade_grades": {
                           "type": "array",
@@ -31084,12 +31071,20 @@
                         "nullable": true
                       },
                       "peso_dimensoes_unitario": {
-                        "type": "boolean",
-                        "description": "Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`)"
+                        "description": "Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`)",
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1
+                        ]
                       },
                       "exibir_no_b2b": {
-                        "type": "boolean",
-                        "description": "Indica se o produto é exibido no e-commerce B2B. (`1 = Produto é exibido no e-commerce B2B` - `0 = Produto não é exibido no e-commerce B2B`)"
+                        "description": "Indica se o produto é exibido no e-commerce B2B. (`1 = Produto é exibido no e-commerce B2B` - `0 = Produto não é exibido no e-commerce B2B`)",
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1
+                        ]
                       },
                       "precos_especificos": {
                         "type": "boolean",
@@ -31788,9 +31783,19 @@
                         "description": "Comprimento da embalagem do produto em centímetros (com até 5 casas decimais)."
                       },
                       "peso_dimensoes_unitario": {
-                        "type": "boolean",
-                        "default": "true",
-                        "description": "Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso."
+                        "description": "Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso.",
+                        "oneOf": [
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          }
+                        ]
                       },
                       "exibir_b2b": {
                         "type": "boolean",
@@ -31932,8 +31937,19 @@
                         "description": "Comprimento da embalagem do produto em centímetros, com até 5 casas decimais."
                       },
                       "peso_dimensoes_unitario": {
-                        "type": "boolean",
-                        "description": "Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false."
+                        "description": "Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false.",
+                        "oneOf": [
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          }
+                        ]
                       },
                       "exibir_b2b": {
                         "type": "boolean",
@@ -32108,12 +32124,34 @@
                         "description": "Comprimento da embalagem em centímetros (até 5 casas decimais)."
                       },
                       "peso_dimensoes_unitario": {
-                        "type": "boolean",
-                        "description": "Indica se o peso bruto e as dimensões são unitárias. Em caixa master, envie `false`."
+                        "description": "Indica se o peso bruto e as dimensões são unitárias. Em caixa master, envie `false`.",
+                        "oneOf": [
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          }
+                        ]
                       },
                       "exibir_no_b2b": {
-                        "type": "boolean",
-                        "description": "Indica se o produto é exibido no e-commerce B2B. Por padrão é `true`. Para ocultar, envie `false`."
+                        "description": "Indica se o produto é exibido no e-commerce B2B. Por padrão é `true`. Para ocultar, envie `false`.",
+                        "oneOf": [
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          }
+                        ]
                       },
                       "precos_especificos": {
                         "type": "boolean",
@@ -33363,12 +33401,20 @@
                       "nullable": true
                     },
                     "peso_dimensoes_unitario": {
-                      "type": "boolean",
-                      "description": "Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`)"
+                      "description": "Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`)",
+                      "type": "integer",
+                      "enum": [
+                        0,
+                        1
+                      ]
                     },
                     "exibir_no_b2b": {
-                      "type": "boolean",
-                      "description": "Indica se o produto é exibido no e-commerce B2B. (`1 = Produto é exibido no e-commerce B2B` - `0 = Produto não é exibido no e-commerce B2B`)"
+                      "description": "Indica se o produto é exibido no e-commerce B2B. (`1 = Produto é exibido no e-commerce B2B` - `0 = Produto não é exibido no e-commerce B2B`)",
+                      "type": "integer",
+                      "enum": [
+                        0,
+                        1
+                      ]
                     },
                     "precos_especificos": {
                       "type": "boolean",
@@ -33986,8 +34032,19 @@
                         "description": "Comprimento da embalagem do produto em centímetros, com até 5 casas decimais."
                       },
                       "peso_dimensoes_unitario": {
-                        "type": "boolean",
-                        "description": "Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false."
+                        "description": "Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false.",
+                        "oneOf": [
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          }
+                        ]
                       },
                       "exibir_b2b": {
                         "type": "boolean",
@@ -34128,8 +34185,19 @@
                         "description": "Comprimento da embalagem do produto em centímetros, com até 5 casas decimais."
                       },
                       "peso_dimensoes_unitario": {
-                        "type": "boolean",
-                        "description": "Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false."
+                        "description": "Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false.",
+                        "oneOf": [
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          }
+                        ]
                       },
                       "exibir_b2b": {
                         "type": "boolean",
@@ -34295,12 +34363,34 @@
                         "description": "Comprimento da embalagem em centímetros (até 5 casas decimais)."
                       },
                       "peso_dimensoes_unitario": {
-                        "type": "boolean",
-                        "description": "Indica se o peso bruto e as dimensões são unitárias. Em caixa master, envie `false`."
+                        "description": "Indica se o peso bruto e as dimensões são unitárias. Em caixa master, envie `false`.",
+                        "oneOf": [
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          }
+                        ]
                       },
                       "exibir_no_b2b": {
-                        "type": "boolean",
-                        "description": "Indica se o produto é exibido no e-commerce B2B. Por padrão é `true`. Para ocultar, envie `false`."
+                        "description": "Indica se o produto é exibido no e-commerce B2B. Por padrão é `true`. Para ocultar, envie `false`.",
+                        "oneOf": [
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          }
+                        ]
                       },
                       "precos_especificos": {
                         "type": "boolean",
@@ -34569,12 +34659,20 @@
                       "nullable": true
                     },
                     "peso_dimensoes_unitario": {
-                      "type": "boolean",
-                      "description": "Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`)"
+                      "description": "Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`)",
+                      "type": "integer",
+                      "enum": [
+                        0,
+                        1
+                      ]
                     },
                     "exibir_no_b2b": {
-                      "type": "boolean",
-                      "description": "Indica se o produto é exibido no e-commerce B2B. (`1 = Produto é exibido no e-commerce B2B` - `0 = Produto não é exibido no e-commerce B2B`)"
+                      "description": "Indica se o produto é exibido no e-commerce B2B. (`1 = Produto é exibido no e-commerce B2B` - `0 = Produto não é exibido no e-commerce B2B`)",
+                      "type": "integer",
+                      "enum": [
+                        0,
+                        1
+                      ]
                     },
                     "precos_especificos": {
                       "type": "boolean",
@@ -35189,8 +35287,19 @@
                     "description": "Comprimento da embalagem do produto em centímetros, com até 5 casas decimais."
                   },
                   "peso_dimensoes_unitario": {
-                    "type": "boolean",
-                    "description": "Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false."
+                    "description": "Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false.",
+                    "oneOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1
+                        ]
+                      }
+                    ]
                   },
                   "exibir_b2b": {
                     "type": "boolean",
@@ -40549,8 +40658,22 @@
                         "description": "Identificador único da transportadora."
                       },
                       "telefones": {
-                        "type": "string",
-                        "description": "Lista de telefones da transportadora. Cada item contém:<br />•`numero` (String, 30): Telefone com DDD e formatação.<br />•`tipo` (String): Tipo do telefone. Valores possíveis: `C` (Celular), `F` (Fax), `O` (Outros), `R` (Casa), `T` (Trabalho).<br />•`id` (Integer): Identificador do telefone."
+                        "description": "Lista de telefones da transportadora. Cada item contém:<br />•`numero` (String, 30): Telefone com DDD e formatação.<br />•`tipo` (String): Tipo do telefone. Valores possíveis: `C` (Celular), `F` (Fax), `O` (Outros), `R` (Casa), `T` (Trabalho).<br />•`id` (Integer): Identificador do telefone.",
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "numero": {
+                              "type": "string"
+                            },
+                            "tipo": {
+                              "type": "string"
+                            }
+                          }
+                        }
                       }
                     },
                     "required": [
@@ -40782,8 +40905,22 @@
                     "description": "Campo livre para observações ou informações que não possuem campo específico."
                   },
                   "telefones": {
-                    "type": "string",
-                    "description": "Lista de telefones da transportadora. Cada item contém:  \n•`numero` (String, 30): Telefone com DDD e formatação.  \n•`tipo` (String): Tipo do telefone. Valores possíveis: `C` (Celular), `F` (Fax), `O` (Outros), `R` (Casa), `T` (Trabalho).  \n•`id` (Integer): Identificador do telefone."
+                    "description": "Lista de telefones da transportadora. Cada item contém:  \n•`numero` (String, 30): Telefone com DDD e formatação.  \n•`tipo` (String): Tipo do telefone. Valores possíveis: `C` (Celular), `F` (Fax), `O` (Outros), `R` (Casa), `T` (Trabalho).  \n•`id` (Integer): Identificador do telefone.",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "numero": {
+                          "type": "string"
+                        },
+                        "tipo": {
+                          "type": "string"
+                        }
+                      }
+                    }
                   },
                   "excluido": {
                     "type": "boolean",
@@ -40844,8 +40981,22 @@
                       "description": "Identificador único da transportadora."
                     },
                     "telefones": {
-                      "type": "string",
-                      "description": "Lista de telefones da transportadora. Cada item contém:<br />•`numero` (String, 30): Telefone com DDD e formatação.<br />•`tipo` (String): Tipo do telefone. Valores possíveis: `C` (Celular), `F` (Fax), `O` (Outros), `R` (Casa), `T` (Trabalho).<br />•`id` (Integer): Identificador do telefone."
+                      "description": "Lista de telefones da transportadora. Cada item contém:<br />•`numero` (String, 30): Telefone com DDD e formatação.<br />•`tipo` (String): Tipo do telefone. Valores possíveis: `C` (Celular), `F` (Fax), `O` (Outros), `R` (Casa), `T` (Trabalho).<br />•`id` (Integer): Identificador do telefone.",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "numero": {
+                            "type": "string"
+                          },
+                          "tipo": {
+                            "type": "string"
+                          }
+                        }
+                      }
                     }
                   },
                   "required": [
@@ -41074,8 +41225,22 @@
                     "description": "Campo livre para observações ou informações que não possuem campo específico."
                   },
                   "telefones": {
-                    "type": "string",
-                    "description": "Lista de telefones da transportadora. Cada item contém:  \n•`numero` (String, 30): Telefone com DDD e formatação.  \n•`tipo` (String): Tipo do telefone. Valores possíveis: `C` (Celular), `F` (Fax), `O` (Outros), `R` (Casa), `T` (Trabalho).  \n•`id` (Integer): Identificador do telefone."
+                    "description": "Lista de telefones da transportadora. Cada item contém:  \n•`numero` (String, 30): Telefone com DDD e formatação.  \n•`tipo` (String): Tipo do telefone. Valores possíveis: `C` (Celular), `F` (Fax), `O` (Outros), `R` (Casa), `T` (Trabalho).  \n•`id` (Integer): Identificador do telefone.",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "numero": {
+                          "type": "string"
+                        },
+                        "tipo": {
+                          "type": "string"
+                        }
+                      }
+                    }
                   },
                   "excluido": {
                     "type": "boolean",
@@ -44305,8 +44470,8 @@
                         "description": "Status do pedido: `0 = Cancelado`, `1 = Orçamento`, `2 = Pedido`"
                       },
                       "status_faturamento": {
-                        "type": "integer",
-                        "description": "`0 = Não faturado`, `1 = Parcial`, `2 = Faturado`"
+                        "description": "`0 = Não faturado`, `1 = Parcial`, `2 = Faturado`",
+                        "type": "string"
                       },
                       "status_custom_id": {
                         "type": "integer",
@@ -44431,12 +44596,18 @@
                         "description": "SUFRAMA. (se aplicável)"
                       },
                       "cliente_telefone": {
-                        "type": "string",
-                        "description": "Lista de telefones."
+                        "description": "Lista de telefones.",
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
                       },
                       "cliente_email": {
-                        "type": "string",
-                        "description": "Lista de emails."
+                        "description": "Lista de emails.",
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
                       },
                       "nome_contato": {
                         "type": "string",
@@ -44460,7 +44631,8 @@
                       },
                       "transportadora_id": {
                         "type": "integer",
-                        "description": "ID da transportadora. Será `null` se houver integração com a **Frenet**, só existindo o campo `transportadora_nome`e `valor_frete`."
+                        "description": "ID da transportadora. Será `null` se houver integração com a **Frenet**, só existindo o campo `transportadora_nome`e `valor_frete`.",
+                        "nullable": true
                       },
                       "transportadora_nome": {
                         "type": "string",
@@ -44519,11 +44691,41 @@
                         "description": "Lista com os campos extras do pedido."
                       },
                       "endereco_entrega": {
-                        "type": "array",
                         "description": "Lista com os endereços de entrega do pedido.",
-                        "items": {
-                          "properties": {},
-                          "type": "object"
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "endereco": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "numero": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "complemento": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "bairro": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "cidade": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "estado": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "cep": {
+                            "type": "string",
+                            "nullable": true
+                          }
                         }
                       }
                     },
@@ -45266,7 +45468,6 @@
                               "description": "Identificador único do campo extra."
                             },
                             "valor": {
-                              "type": "string",
                               "description": "Valor do campo extra. O tipo depende do tipo de campo, conforme especificado na tabela abaixo."
                             }
                           }
@@ -45285,7 +45486,8 @@
                             },
                             "tabela_preco_id": {
                               "type": "integer",
-                              "description": "ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (preco_tabela da entidade Produto), este campo será `null."
+                              "description": "ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (preco_tabela da entidade Produto), este campo será `null.",
+                              "nullable": true
                             },
                             "quantidade": {
                               "type": "number",
@@ -45512,7 +45714,6 @@
                               "description": "Identificador único do campo extra."
                             },
                             "valor": {
-                              "type": "string",
                               "description": "Valor do campo extra. O tipo depende do tipo de campo, conforme especificado na tabela abaixo."
                             }
                           }
@@ -45536,7 +45737,8 @@
                             },
                             "tabela_preco_id": {
                               "type": "integer",
-                              "description": "ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (`preco_tabela` da entidade Produto), este campo será `null`."
+                              "description": "ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (`preco_tabela` da entidade Produto), este campo será `null`.",
+                              "nullable": true
                             },
                             "quantidade": {
                               "type": "number",
@@ -46115,7 +46317,8 @@
                       "type": "integer",
                       "example": 8,
                       "default": 0,
-                      "description": "ID da transportadora. Será `null` se houver integração com a **Frenet**, só existindo o campo `transportadora_nome`e `valor_frete`."
+                      "description": "ID da transportadora. Será `null` se houver integração com a **Frenet**, só existindo o campo `transportadora_nome`e `valor_frete`.",
+                      "nullable": true
                     },
                     "tipo_pedido_id": {
                       "type": "integer",
@@ -46323,8 +46526,8 @@
                       "description": "`0 = Não faturado`, `1 = Parcial`, `2 = Faturado`"
                     },
                     "status_custom_id": {
-                      "type": "string",
                       "description": "ID do status customizado.",
+                      "type": "integer",
                       "nullable": true
                     },
                     "observacoes": {
@@ -46391,11 +46594,7 @@
                             "example": 1,
                             "default": 0
                           },
-                          "valor": {
-                            "type": "integer",
-                            "example": 15,
-                            "default": 0
-                          },
+                          "valor": {},
                           "valor_hora": {
                             "type": "string",
                             "example": ""
@@ -46507,20 +46706,9 @@
                       "nullable": true
                     },
                     "percentual_total_comissao_pedido": {
-                      "type": "array",
                       "description": "Percentual total de comissão do pedido.",
-                      "items": {
-                        "properties": {
-                          "vendedor_id": {
-                            "type": "integer"
-                          },
-                          "percentual": {
-                            "type": "number",
-                            "format": "double"
-                          }
-                        },
-                        "type": "object"
-                      }
+                      "type": "number",
+                      "format": "double"
                     },
                     "representada_id": {
                       "type": "integer",
@@ -46833,7 +47021,6 @@
                               "description": "Identificador único do campo extra."
                             },
                             "valor": {
-                              "type": "string",
                               "description": "Valor do campo extra. O tipo depende do tipo de campo, conforme especificado na tabela abaixo."
                             }
                           }
@@ -46852,7 +47039,8 @@
                             },
                             "tabela_preco_id": {
                               "type": "integer",
-                              "description": "ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (`preco_tabela` da entidade Produto), este campo será `null`."
+                              "description": "ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (`preco_tabela` da entidade Produto), este campo será `null`.",
+                              "nullable": true
                             },
                             "quantidade": {
                               "type": "number",
@@ -47064,7 +47252,6 @@
                               "description": "Identificador único do campo extra."
                             },
                             "valor": {
-                              "type": "string",
                               "description": "Valor do campo extra. O tipo depende do tipo de campo, conforme especificado na tabela abaixo."
                             }
                           }
@@ -47083,7 +47270,8 @@
                             },
                             "tabela_preco_id": {
                               "type": "integer",
-                              "description": "ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (`preco_tabela` da entidade Produto), este campo será `null`."
+                              "description": "ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (`preco_tabela` da entidade Produto), este campo será `null`.",
+                              "nullable": true
                             },
                             "quantidade": {
                               "type": "number",
@@ -47546,7 +47734,8 @@
                       "type": "integer",
                       "example": 8,
                       "default": 0,
-                      "description": "ID da transportadora. Será `null` se houver integração com a **Frenet**, só existindo o campo `transportadora_nome`e `valor_frete`."
+                      "description": "ID da transportadora. Será `null` se houver integração com a **Frenet**, só existindo o campo `transportadora_nome`e `valor_frete`.",
+                      "nullable": true
                     },
                     "tipo_pedido_id": {
                       "type": "integer",
@@ -47754,8 +47943,8 @@
                       "description": "`0 = Não faturado`, `1 = Parcial`, `2 = Faturado`"
                     },
                     "status_custom_id": {
-                      "type": "string",
                       "description": "ID do status customizado.",
+                      "type": "integer",
                       "nullable": true
                     },
                     "observacoes": {
@@ -47822,11 +48011,7 @@
                             "example": 1,
                             "default": 0
                           },
-                          "valor": {
-                            "type": "integer",
-                            "example": 15,
-                            "default": 0
-                          },
+                          "valor": {},
                           "valor_hora": {
                             "type": "string",
                             "example": ""
@@ -47938,20 +48123,9 @@
                       "nullable": true
                     },
                     "percentual_total_comissao_pedido": {
-                      "type": "array",
                       "description": "Percentual total de comissão do pedido.",
-                      "items": {
-                        "properties": {
-                          "vendedor_id": {
-                            "type": "integer"
-                          },
-                          "percentual": {
-                            "type": "number",
-                            "format": "double"
-                          }
-                        },
-                        "type": "object"
-                      }
+                      "type": "number",
+                      "format": "double"
                     },
                     "representada_id": {
                       "type": "integer",
@@ -48261,7 +48435,6 @@
                           "description": "Identificador único do campo extra."
                         },
                         "valor": {
-                          "type": "string",
                           "description": "Valor do campo extra. O tipo depende do tipo de campo, conforme especificado na tabela abaixo."
                         }
                       }
@@ -48280,7 +48453,8 @@
                         },
                         "tabela_preco_id": {
                           "type": "integer",
-                          "description": "ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (`preco_tabela` da entidade Produto), este campo será `null`."
+                          "description": "ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (`preco_tabela` da entidade Produto), este campo será `null`.",
+                          "nullable": true
                         },
                         "quantidade": {
                           "type": "number",

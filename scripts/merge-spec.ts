@@ -14,7 +14,9 @@ interface Patches {
   variants: Record<string, string>;
   /** Read-by-ID paths whose page declares, and exemplifies, an array, while the API returns one record. */
   records: { paths: string[]; reason: string };
-  /** By resource: fields that the API returns as null, though no page says so. A dot goes into an object or a list. */
+  /** Fields whose declared type is wrong, with the right schema. A dot goes into an object or a list. */
+  types: { in: ("reads" | "writes")[]; resource: string; fields: Record<string, Json>; reason: string }[];
+  /** By resource: fields that the reads return as null, though no page says so. */
   nulls: { fields: Record<string, string[]>; reason: string };
   /** Targeted fixes to the final document, by JSON Pointer. One fact, one entry. */
   set: { pointers: string[]; value: unknown; reason: string }[];
@@ -55,6 +57,13 @@ function setPointer(doc: Json, pointer: string, value: unknown): void {
   node[keys.at(-1)!] = value;
 }
 
+type Media = { schema?: Json; example?: unknown; examples?: Record<string, Json> };
+
+/** The JSON part of a request body or of a response. */
+function jsonMedia(body: unknown): Media | undefined {
+  return (body as { content?: Record<string, Media> } | undefined)?.content?.["application/json"];
+}
+
 /** Fields that every record carries. The pages declare them and almost never mark them as required. */
 const ALWAYS_PRESENT = ["id", "ultima_alteracao"];
 
@@ -74,15 +83,11 @@ function container(example: unknown): "list" | "record" | undefined {
  * a single record, while the example on the same page shows the real container. The example wins.
  */
 function fixRecordSchema(path: string, operation: Json): void {
-  const responses = operation.responses as Record<string, { content?: Record<string, Json> }> | undefined;
-  const content = responses?.["200"]?.content?.["application/json"];
-  const schema = content?.schema as Json | undefined;
+  const content = jsonMedia((operation.responses as Json | undefined)?.["200"]);
+  const schema = content?.schema;
   if (!content || !schema) return;
 
-  const examples = [
-    content.example,
-    ...Object.values((content.examples ?? {}) as Record<string, Json>).map((e) => e.value),
-  ].map(container);
+  const examples = [content.example, ...Object.values(content.examples ?? {}).map((e) => e.value)].map(container);
   const lists = examples.includes("list");
   const records = examples.includes("record");
   let record = (schema.type === "array" ? schema.items : schema) as Json | undefined;
@@ -99,7 +104,17 @@ function fixRecordSchema(path: string, operation: Json): void {
   if (required.size > 0) record.required = [...required];
 }
 
-const SAYS_NULL = /\b(?:retorna|envie|informe|pode ser) `?null\b|\bnull`?(?: ou vazio)? remove\b/i;
+const SAYS_NULL = new RegExp(
+  [
+    /\b(?:retorna|retornado como|envie|informe|pode ser) `?null\b/, // "retornado como `null`"
+    /(?:[,.]|campo) será(?: sempre)? `?null\b/, // but not "o Tamanho será `null`", which is about another field
+    /`null`? = /, // "`null = Não utiliza B2B`"
+    /\bnull`?(?: ou vazio)? remove\b/,
+  ]
+    .map((wording) => wording.source)
+    .join("|"),
+  "i",
+);
 
 /**
  * Marks a field as nullable when its own description says that Mercos returns or takes null, and the
@@ -112,30 +127,50 @@ function declareNulls(node: unknown): void {
   for (const child of Object.values(node)) declareNulls(child);
 }
 
-/** The reads of one resource: the list, the read by ID, and the read by integration code. */
-const READ_ROUTES = ["", "/{id}", "/integracao/{id}"];
+/** The routes of one resource: the collection, one record by ID, and one record by integration code. */
+const ROUTES = ["", "/{id}", "/integracao/{id}"];
 
-function responseField(operation: Json | undefined, name: string): Json | undefined {
-  const responses = operation?.responses as Record<string, { content?: Record<string, Json> }> | undefined;
-  let node = responses?.["200"]?.content?.["application/json"]?.schema as Json | undefined;
-  for (const key of name.split(".")) {
-    const record = (node?.items ?? node) as Json | undefined;
-    node = (record?.properties as Record<string, Json> | undefined)?.[key];
-  }
-  return node;
+type Properties = Record<string, Json>;
+
+function propertiesOf(schema: Json | undefined): Properties | undefined {
+  return ((schema?.items ?? schema) as Json | undefined)?.properties as Properties | undefined;
 }
 
-function applyNulls(paths: Record<string, Json>): void {
-  for (const [resource, names] of Object.entries(patches.nulls.fields)) {
-    for (const name of names) {
-      const fields = READ_ROUTES.map((route) => responseField(paths[resource + route]?.get as Json | undefined, name));
-      if (!fields.some(Boolean)) throw new Error(`patches.json lists a field that no read of ${resource} has: ${name}`);
-      for (const field of fields) if (field?.type) field.nullable = true;
+/** The schemas of a field, one per read or write body of the resource that has it. */
+function fieldsOf(kind: "reads" | "writes", resource: string, name: string): Json[] {
+  const routes = ROUTES.map((route) => resource + route);
+  const fields: Json[] = [];
+  for (const [path, item] of Object.entries(paths)) {
+    // A variant is a path with a `#` until it folds.
+    if (!routes.includes(path.split("#")[0]!)) continue;
+    const { get, post, put } = item as Record<string, { responses?: Properties; requestBody?: Json } | undefined>;
+    for (const body of kind === "reads" ? [get?.responses?.["200"]] : [post?.requestBody, put?.requestBody]) {
+      let field = jsonMedia(body)?.schema;
+      for (const key of name.split(".")) field = propertiesOf(field)?.[key];
+      if (field) fields.push(field);
     }
   }
+  if (fields.length === 0)
+    throw new Error(`patches.json lists a field that is in none of the ${kind} of ${resource}: ${name}`);
+  return fields;
 }
 
-type Media = { schema?: Json; example?: unknown; examples?: Record<string, Json> };
+/** Replaces the whole schema of a field except its description. */
+function retype(field: Json, schema: Json = {}): void {
+  for (const key of Object.keys(field)) if (key !== "description") delete field[key];
+  Object.assign(field, structuredClone(schema));
+}
+
+/**
+ * The value of an extra field is a text, a number, a list, or a file, depending on the field. The
+ * pages say so and still declare one type, a different one on each route. With none, it's `unknown`.
+ */
+function openExtraValues(node: unknown): void {
+  if (typeof node !== "object" || node === null) return;
+  const value = propertiesOf((node as { properties?: Properties }).properties?.extras)?.valor;
+  if (value) retype(value);
+  for (const child of Object.values(node)) openExtraValues(child);
+}
 
 /** Example name for the operation that owns the path, next to the variants folded into it. */
 const BASE_EXAMPLE = "default";
@@ -152,10 +187,8 @@ function namedExamples(media: Media, name: string): Record<string, Json> {
  * become a `oneOf` inside the operation that owns the path, and each one keeps its example.
  */
 function foldVariant(base: Json, variant: Json, name: string): void {
-  const media = (operation: Json) =>
-    (operation.requestBody as { content?: Record<string, Media> } | undefined)?.content?.["application/json"];
-  const into = media(base);
-  const from = media(variant);
+  const into = jsonMedia(base.requestBody);
+  const from = jsonMedia(variant.requestBody);
   if (into && from?.schema) {
     const link = (variant.externalDocs as { url: string }).url;
     const body = { title: name, description: `${String(variant.summary)}. ${link}`, ...from.schema };
@@ -215,8 +248,16 @@ for (const page of readIndex()) {
 // The pointers in patches.json name the variant keys, so the fixes go in before the variants fold.
 for (const patch of patches.set) for (const pointer of patch.pointers) setPointer({ paths }, pointer, patch.value);
 
+// A route that has the right type already keeps its example and its default.
+for (const { in: kinds, resource, fields } of patches.types)
+  for (const kind of kinds)
+    for (const [name, schema] of Object.entries(fields))
+      for (const field of fieldsOf(kind, resource, name)) if (field.type !== schema.type) retype(field, schema);
+for (const [resource, names] of Object.entries(patches.nulls.fields))
+  for (const name of names)
+    for (const field of fieldsOf("reads", resource, name)) if (field.type) field.nullable = true;
+openExtraValues(paths);
 declareNulls(paths);
-applyNulls(paths);
 
 // The divisions page says that accounts with no divisions send `representada_id` wherever the others
 // send `divisao_id`. The route pages document only the second one. This runs after the patches,

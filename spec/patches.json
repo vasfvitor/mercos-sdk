@@ -28,6 +28,216 @@
     ],
     "reason": "The pages declare an array and show an array example, but the sandbox returned a single object for these: the read by integration code on 2026-12-21, the others on 2026-09-19."
   },
+  "types": [
+    {
+      "in": ["reads"],
+      "resource": "/v1/produtos",
+      "fields": {
+        "exibir_no_b2b": {
+          "type": "integer",
+          "enum": [0, 1]
+        },
+        "peso_dimensoes_unitario": {
+          "type": "integer",
+          "enum": [0, 1]
+        }
+      },
+      "reason": "The pages declare a boolean, while the description explains 1 and 0, the examples show 1, and the sandbox returned 1 in 393 products on 2026-12-21."
+    },
+    {
+      "in": ["writes"],
+      "resource": "/v1/produtos",
+      "fields": {
+        "exibir_no_b2b": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer",
+              "enum": [0, 1]
+            }
+          ]
+        },
+        "peso_dimensoes_unitario": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer",
+              "enum": [0, 1]
+            }
+          ]
+        }
+      },
+      "reason": "What a read returns has to go back in a write. The example of a new product sends 1, and the sandbox took both 1 and true on 2026-12-21."
+    },
+    {
+      "in": ["reads"],
+      "resource": "/v2/pedidos",
+      "fields": {
+        "status_custom_id": {
+          "type": "integer"
+        },
+        "status_faturamento": {
+          "type": "string"
+        },
+        "percentual_total_comissao_pedido": {
+          "type": "number",
+          "format": "double"
+        },
+        "endereco_entrega": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "endereco": {
+              "type": "string"
+            },
+            "numero": {
+              "type": "string"
+            },
+            "complemento": {
+              "type": "string"
+            },
+            "bairro": {
+              "type": "string"
+            },
+            "cidade": {
+              "type": "string"
+            },
+            "estado": {
+              "type": "string"
+            },
+            "cep": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "reason": "The list and the read by ID declare different types. The sandbox returned these on 2026-12-21, the same in both."
+    },
+    {
+      "in": ["reads"],
+      "resource": "/v2/pedidos",
+      "fields": {
+        "cliente_telefone": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cliente_email": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "reason": "The page declares a string and describes a list, and the sandbox returned a list on 2026-12-21. It was empty, so the items follow the example of the page."
+    },
+    {
+      "in": ["reads"],
+      "resource": "/v1/clientes",
+      "fields": {
+        "bloqueado": {
+          "type": "boolean"
+        }
+      },
+      "reason": "The list declares a string, the read by ID declares a boolean, and the sandbox returned a boolean in both on 2026-12-21."
+    },
+    {
+      "in": ["reads"],
+      "resource": "/v1/clientes",
+      "fields": {
+        "telefones.id": {
+          "type": "integer"
+        },
+        "emails.id": {
+          "type": "integer"
+        },
+        "enderecos_adicionais.id": {
+          "type": "integer"
+        },
+        "contatos.id": {
+          "type": "integer"
+        },
+        "contatos.excluido": {
+          "type": "boolean"
+        },
+        "contatos.telefones.id": {
+          "type": "integer"
+        },
+        "contatos.emails.id": {
+          "type": "integer"
+        }
+      },
+      "reason": "The list declares another type. The read by ID on the same resource declares this one, and its example shows it. The customers of the sandbox have none of these."
+    },
+    {
+      "in": ["reads"],
+      "resource": "/v1/clientes",
+      "fields": {
+        "extras.campo_extra_id": {
+          "type": "integer"
+        }
+      },
+      "reason": "The read by ID declares a string and the list an integer. The orders of the sandbox returned a number for the same field on 2026-12-21."
+    },
+    {
+      "in": ["reads"],
+      "resource": "/v1/categorias",
+      "fields": {
+        "categoria_pai_id": {
+          "type": "integer"
+        }
+      },
+      "reason": "The list declares another type. The read by ID on the same resource declares this one, and its example shows it. The example of the list shows a number too, and a write takes one."
+    },
+    {
+      "in": ["reads"],
+      "resource": "/v1/condicoes_pagamento",
+      "fields": {
+        "id": {
+          "type": "integer"
+        },
+        "nome": {
+          "type": "string"
+        },
+        "valor_minimo": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "reason": "The read by ID declares other types than the list. The sandbox returned `id` and `nome` with these on 2026-12-21, and the example of the list shows 100.5 in `valor_minimo`."
+    },
+    {
+      "in": ["reads", "writes"],
+      "resource": "/v1/transportadoras",
+      "fields": {
+        "telefones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "numero": {
+                "type": "string"
+              },
+              "tipo": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "reason": "The pages declare a string and describe a list with these fields. The sandbox returned a list and took one on 2026-12-21, both empty."
+    }
+  ],
   "nulls": {
     "fields": {
       "/v1/produtos": [
@@ -42,7 +252,6 @@
         "comprimento"
       ],
       "/v2/pedidos": [
-        "tipo_pedido_id",
         "valor_frete",
         "condicao_pagamento",
         "cliente_nome_fantasia",
@@ -54,7 +263,6 @@
         "cliente_cep",
         "cliente_bairro",
         "status_custom_id",
-        "status_b2b",
         "data_criacao",
         "cupom_de_desconto",
         "itens.desconto_de_cupom",

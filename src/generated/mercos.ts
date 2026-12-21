@@ -3465,7 +3465,7 @@ export interface operations {
                 content: {
                     "application/json": {
                         /** @description Só estará presente no retorno quando tiver alguma categoria pai vinculada. */
-                        categoria_pai_id?: string;
+                        categoria_pai_id?: number;
                         /**
                          * @description Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.
                          * @example 987
@@ -3776,7 +3776,7 @@ export interface operations {
                         /** @description Bairro do cliente. */
                         bairro?: string;
                         /** @description Indica se o cliente está bloqueado. */
-                        bloqueado?: string;
+                        bloqueado?: boolean;
                         /** @description Indica se o cliente possui bloqueio de acesso ao E-commerce B2B. */
                         bloqueado_b2b?: boolean;
                         /** @description Pode ser informado com ou sem hífen. */
@@ -3794,14 +3794,14 @@ export interface operations {
                             cargo?: string;
                             emails?: {
                                 email?: string;
-                                id?: string;
+                                id?: number;
                                 tipo?: string;
                             }[];
-                            excluido?: string;
-                            id?: string;
+                            excluido?: boolean;
+                            id?: number;
                             nome?: string;
                             telefones?: {
-                                id?: string;
+                                id?: number;
                                 numero?: string;
                                 tipo?: string;
                             }[];
@@ -3818,7 +3818,7 @@ export interface operations {
                         /** @description Lista de objetos Email com os emails do cliente. - e-mail (String: 75) */
                         emails?: {
                             email?: string;
-                            id?: string;
+                            id?: number;
                             tipo?: string;
                         }[];
                         /** @description Lista de objetos EnderecoAdicional do cliente. - cep (String: 9) Pode ser informado com ou sem hífen. - endereco (String: 200) - numero (String: 100) - complemento (String: 200) - bairro (String: 200) - cidade (String: 200) - estado (String: 2) */
@@ -3828,7 +3828,7 @@ export interface operations {
                             cidade?: string;
                             endereco?: string;
                             estado?: string;
-                            id?: string;
+                            id?: number;
                             numero?: string;
                         }[];
                         /** @description Sigla do Estado. */
@@ -3846,7 +3846,7 @@ export interface operations {
                             /** @description (“0”) Texto , (“1”) Data, ("2") Numérico, ("3") Lista, ("4") Arquivo */
                             tipo?: string;
                             /** @description O tipo deste atributo depende do tipo do campo extra como descrito na tabela abaixo. */
-                            valor?: string;
+                            valor?: unknown;
                             /** @description Retorna o valor do arquivo se o campo for do tipo arquivo. */
                             valor_arquivo?: string;
                             /** @description Retorna uma data se o campo for do tipo data. */
@@ -3900,7 +3900,7 @@ export interface operations {
                         tags?: number[];
                         /** @description Lista de objetos Telefone com os telefones do cliente. - numero (String: 30) */
                         telefones?: {
-                            id?: string;
+                            id?: number;
                             numero?: string;
                             tipo?: string;
                         }[];
@@ -4085,7 +4085,7 @@ export interface operations {
                         /** @description Identificador único do campo extra. */
                         campo_id?: number;
                         /** @description O tipo deste atributo depende do tipo do campo extra como descrito na tabela abaixo. */
-                        valor?: string;
+                        valor?: unknown;
                     }[];
                     /** @description Identificação da inscrição estadual do cliente. */
                     inscricao_estadual?: string;
@@ -4761,7 +4761,7 @@ export interface operations {
                         /** @description Lista de campos extras do cliente */
                         extras?: {
                             /** @description Identificador único do campo extra. */
-                            campo_extra_id?: string;
+                            campo_extra_id?: number;
                             /** @description Nome do campo extra. */
                             nome?: string;
                             /** @description Retorna o nome do arquivo se o campo for do tipo arquivo. */
@@ -4769,7 +4769,7 @@ export interface operations {
                             /** @description (“0”) Texto , (“1”) Data, ("2") Numérico, ("3") Lista, ("4") Arquivo */
                             tipo?: string;
                             /** @description O tipo deste atributo depende do tipo do campo extra como descrito na tabela abaixo. */
-                            valor?: string;
+                            valor?: unknown;
                             /** @description Retorna o valor do arquivo se o campo for do tipo arquivo. */
                             valor_arquivo?: string;
                             /** @description Retorna uma data se o campo for do tipo data. */
@@ -4962,7 +4962,7 @@ export interface operations {
                         /** @description Identificador único do campo extra. */
                         campo_id?: number;
                         /** @description Valor do campo extra. O tipo deste atributo depende do tipo do campo extra. */
-                        valor?: string;
+                        valor?: unknown;
                     }[];
                     /** @description Identificação da inscrição estadual do cliente. */
                     inscricao_estadual?: string;
@@ -5224,7 +5224,7 @@ export interface operations {
                         /** @description Lista de campos extras do cliente */
                         extras?: {
                             /** @description Identificador único do campo extra. */
-                            campo_extra_id?: string;
+                            campo_extra_id?: number;
                             /** @description Nome do campo extra. */
                             nome?: string;
                             /** @description Retorna o nome do arquivo se o campo for do tipo arquivo. */
@@ -5232,7 +5232,7 @@ export interface operations {
                             /** @description (“0”) Texto , (“1”) Data, ("2") Numérico, ("3") Lista, ("4") Arquivo */
                             tipo?: string;
                             /** @description O tipo deste atributo depende do tipo do campo extra como descrito na tabela abaixo. */
-                            valor?: string;
+                            valor?: unknown;
                             /** @description Retorna o valor do arquivo se o campo for do tipo arquivo. */
                             valor_arquivo?: string;
                             /** @description Retorna uma data se o campo for do tipo data. */
@@ -5425,7 +5425,7 @@ export interface operations {
                         /** @description Identificador único do campo extra. */
                         campo_id?: number;
                         /** @description Valor do campo extra. O tipo deste atributo depende do tipo do campo extra. */
-                        valor?: string;
+                        valor?: unknown;
                     }[];
                     /** @description Identificação da inscrição estadual do cliente. */
                     inscricao_estadual?: string;
@@ -5640,7 +5640,7 @@ export interface operations {
                         /** @description Identificador único do campo extra. */
                         campo_id?: number;
                         /** @description Valor do campo extra. O tipo deste atributo depende do tipo do campo extra. */
-                        valor?: string;
+                        valor?: unknown;
                     }[];
                     /** @description Identificador do cliente no Mercos que será alterado ou excluído. Cada item precisa do id ou do codigo_cliente_integracao; com os dois, vale o id. */
                     id?: number;
@@ -6434,25 +6434,20 @@ export interface operations {
                          * @example 2017-02-20 15:58:35
                          */
                         excluido?: boolean;
-                        /**
-                         * @description Identificador único.
-                         * @default 0
-                         * @example 1
-                         */
-                        id: string;
-                        /**
-                         * Format: double
-                         * @description Nome da condição de pagamento. Ex: "A vista".
-                         * @example a vista
-                         */
-                        nome?: number;
+                        /** @description Identificador único. */
+                        id: number;
+                        /** @description Nome da condição de pagamento. Ex: "A vista". */
+                        nome?: string;
                         /**
                          * Format: date-time
                          * @description Data e hora da última modificação da condição no Mercos.
                          */
                         ultima_alteracao: string;
-                        /** @description Valor mínimo do pedido (sem IPI e ICMS-ST) para que esta condição de pagamento possa ser utilizada. */
-                        valor_minimo?: string | null;
+                        /**
+                         * Format: double
+                         * @description Valor mínimo do pedido (sem IPI e ICMS-ST) para que esta condição de pagamento possa ser utilizada.
+                         */
+                        valor_minimo?: number | null;
                     };
                 };
             };
@@ -14542,7 +14537,7 @@ export interface operations {
                              */
                             data_vencimento_original: string;
                             /** @description Descrição exibida no corpo do boleto. Para outras formas de pagamento, será sempre `null`. */
-                            observacao: string;
+                            observacao: string | null;
                             /** @description Status dessa transação: `pendente`, `recebido`, `confirmado`, `vencida`, `estornada`, `recebido-em-dinheiro`, `estorno-solicitado`, `chargeback-recebido`, `chargeback-disputa`, `chargeback-aguardando-repasse`, `recuperacao`, `recuperada`, `aguardando-analise` */
                             status: string;
                             /** @description Identificador único da transação. */
@@ -14705,12 +14700,8 @@ export interface operations {
                              * @example 2
                              */
                             tipo?: string;
-                            /**
-                             * @description O tipo deste atributo depende do tipo do campo extra conforme tabela abaixo.
-                             * @default 0
-                             * @example 15
-                             */
-                            valor: number;
+                            /** @description O tipo deste atributo depende do tipo do campo extra conforme tabela abaixo. */
+                            valor?: unknown;
                             /**
                              * @description Retorna uma data se o campo for do tipo data.
                              * @example 2001-01-01
@@ -14853,7 +14844,7 @@ export interface operations {
                              * @default 0
                              * @example 0
                              */
-                            tabela_preco_id: number;
+                            tabela_preco_id: number | null;
                             /**
                              * @description Indica se o IPI é percentual (`P`) ou valor fixo (`V`).
                              * @example P
@@ -14891,7 +14882,7 @@ export interface operations {
                          * @default 0
                          * @example 2
                          */
-                        status_b2b: number;
+                        status_b2b: number | null;
                         /**
                          * @description `0` = Não faturado, `1` = Parcialmente faturado, `2` = Faturado.
                          * @example 0
@@ -14995,7 +14986,7 @@ export interface operations {
                         /** @description Identificador único do campo extra. */
                         id: number;
                         /** @description O tipo deste atributo depende do tipo do campo extra conforme tabela abaixo. */
-                        valor: number[];
+                        valor: unknown;
                     }[];
                     /** @description Identificador único da forma de pagamento. Usado apenas caso você integre a entidade Formas de Pagamento. */
                     forma_pagamento_id?: number;
@@ -15036,7 +15027,7 @@ export interface operations {
                         /** @description Valor da ST (Substituição Tributária). */
                         st?: number;
                         /** @description ID da tabela de preço na Mercos. Caso tenha sido utilizado o preço padrão (campo `preco_tabela` da entidade Produto), será `null`. */
-                        tabela_preco_id: number;
+                        tabela_preco_id: number | null;
                         /** @description Indica se o IPI é percentual (`P`) ou valor fixo (`V`). */
                         tipo_ipi?: string;
                     }[];
@@ -15220,7 +15211,7 @@ export interface operations {
                         /** @description Identificador único do campo extra. */
                         id: number;
                         /** @description O tipo deste atributo depende do tipo do campo extra conforme tabela abaixo. */
-                        valor: string;
+                        valor: unknown;
                     }[];
                     /** @description Identificador único da forma de pagamento. Usado apenas caso você integre a entidade Formas de Pagamento. */
                     forma_pagamento_id?: number;
@@ -15261,7 +15252,7 @@ export interface operations {
                         /** @description Valor da ST (Substituição Tributária). */
                         st?: number;
                         /** @description ID da tabela de preço na Mercos. Caso tenha sido utilizado o preço padrão (campo `preco_tabela` da entidade Produto), será `null`. */
-                        tabela_preco_id: number;
+                        tabela_preco_id: number | null;
                         /** @description Indica se o IPI é percentual (`P`) ou valor fixo (`V`). */
                         tipo_ipi?: string;
                     }[];
@@ -16249,8 +16240,11 @@ export interface operations {
                         divisao_id?: number;
                         /** @description Indica se o produto está excluído. Os produtos excluídos não poderão mais ser atualizados.  Após excluir um produto `"excluido": true`, este processo não tem retorno, será necessário criar outro produto. */
                         excluido?: boolean;
-                        /** @description Indica se o produto é exibido no e-commerce B2B. (`1 = Produto é exibido no e-commerce B2B` - `0 = Produto não é exibido no e-commerce B2B`) */
-                        exibir_no_b2b?: boolean;
+                        /**
+                         * @description Indica se o produto é exibido no e-commerce B2B. (`1 = Produto é exibido no e-commerce B2B` - `0 = Produto não é exibido no e-commerce B2B`)
+                         * @enum {integer}
+                         */
+                        exibir_no_b2b?: 0 | 1;
                         /** @description Identificador único */
                         id: number;
                         /**
@@ -16279,8 +16273,11 @@ export interface operations {
                          * @description Peso bruto do produto em kg (com até 3 casas decimais).
                          */
                         peso_bruto?: number | null;
-                        /** @description Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`) */
-                        peso_dimensoes_unitario?: boolean;
+                        /**
+                         * @description Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`)
+                         * @enum {integer}
+                         */
+                        peso_dimensoes_unitario?: 0 | 1;
                         /**
                          * Format: double
                          * @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro)
@@ -16512,11 +16509,8 @@ export interface operations {
                      * @default 5
                      */
                     peso_bruto?: number;
-                    /**
-                     * @description Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso.
-                     * @default true
-                     */
-                    peso_dimensoes_unitario?: boolean;
+                    /** @description Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso. */
+                    peso_dimensoes_unitario?: boolean | (0 | 1);
                     /**
                      * Format: double
                      * @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro).
@@ -16615,7 +16609,7 @@ export interface operations {
                      */
                     peso_bruto?: number;
                     /** @description Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false. */
-                    peso_dimensoes_unitario?: boolean;
+                    peso_dimensoes_unitario?: boolean | (0 | 1);
                     /**
                      * Format: double
                      * @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro).
@@ -16703,7 +16697,7 @@ export interface operations {
                     /** @description Indica se o produto está excluído. Produtos excluídos não poderão mais ser atualizados. Após excluir (`"excluido": true`), o processo não tem retorno — será necessário criar outro produto. */
                     excluido?: boolean;
                     /** @description Indica se o produto é exibido no e-commerce B2B. Por padrão é `true`. Para ocultar, envie `false`. */
-                    exibir_no_b2b?: boolean;
+                    exibir_no_b2b?: boolean | (0 | 1);
                     /** @description Depreciado. Lista de cores (String: 50) disponíveis. Caso não trabalhe com variação de cores, informe `null`. */
                     grade_cores?: string | null;
                     /** @description Lista de tamanhos (String: 50) disponíveis. Caso não trabalhe com variação de tamanhos, informe `null`. */
@@ -16732,7 +16726,7 @@ export interface operations {
                      */
                     peso_bruto?: number;
                     /** @description Indica se o peso bruto e as dimensões são unitárias. Em caixa master, envie `false`. */
-                    peso_dimensoes_unitario?: boolean;
+                    peso_dimensoes_unitario?: boolean | (0 | 1);
                     /** @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro). */
                     preco_minimo?: number;
                     /** @description Preço deste produto na tabela padrão. */
@@ -17255,8 +17249,11 @@ export interface operations {
                          * @default false
                          */
                         excluido: boolean;
-                        /** @description Indica se o produto é exibido no e-commerce B2B. (`1 = Produto é exibido no e-commerce B2B` - `0 = Produto não é exibido no e-commerce B2B`) */
-                        exibir_no_b2b?: boolean;
+                        /**
+                         * @description Indica se o produto é exibido no e-commerce B2B. (`1 = Produto é exibido no e-commerce B2B` - `0 = Produto não é exibido no e-commerce B2B`)
+                         * @enum {integer}
+                         */
+                        exibir_no_b2b?: 0 | 1;
                         /** @description Identificador único */
                         id: number;
                         /**
@@ -17285,8 +17282,11 @@ export interface operations {
                          * @description Peso bruto do produto em kg (com até 3 casas decimais).
                          */
                         peso_bruto?: number | null;
-                        /** @description Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`) */
-                        peso_dimensoes_unitario?: boolean;
+                        /**
+                         * @description Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`)
+                         * @enum {integer}
+                         */
+                        peso_dimensoes_unitario?: 0 | 1;
                         /**
                          * Format: double
                          * @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro)
@@ -17482,7 +17482,7 @@ export interface operations {
                      */
                     peso_bruto?: number;
                     /** @description Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false. */
-                    peso_dimensoes_unitario?: boolean;
+                    peso_dimensoes_unitario?: boolean | (0 | 1);
                     /**
                      * Format: double
                      * @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro).
@@ -17572,7 +17572,7 @@ export interface operations {
                      */
                     peso_bruto?: number;
                     /** @description Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false. */
-                    peso_dimensoes_unitario?: boolean;
+                    peso_dimensoes_unitario?: boolean | (0 | 1);
                     /** @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro). */
                     preco_minimo?: string;
                     /**
@@ -17648,7 +17648,7 @@ export interface operations {
                     /** @description Indica se o produto está excluído. Produtos excluídos não poderão mais ser atualizados. Após excluir (`"excluido": true`), o processo não tem retorno — será necessário criar outro produto. */
                     excluido?: boolean;
                     /** @description Indica se o produto é exibido no e-commerce B2B. Por padrão é `true`. Para ocultar, envie `false`. */
-                    exibir_no_b2b?: boolean;
+                    exibir_no_b2b?: boolean | (0 | 1);
                     /** @description Valor do IPI. Caso não possua, informe `null`. */
                     ipi?: number | null;
                     /** @description Largura da embalagem em centímetros (até 5 casas decimais). */
@@ -17664,7 +17664,7 @@ export interface operations {
                     /** @description Peso bruto do produto em kg (até 3 casas decimais). */
                     peso_bruto?: number;
                     /** @description Indica se o peso bruto e as dimensões são unitárias. Em caixa master, envie `false`. */
-                    peso_dimensoes_unitario?: boolean;
+                    peso_dimensoes_unitario?: boolean | (0 | 1);
                     /** @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro). */
                     preco_minimo?: number;
                     /** @description Preço deste produto na tabela padrão. */
@@ -17785,8 +17785,11 @@ export interface operations {
                          * @default false
                          */
                         excluido: boolean;
-                        /** @description Indica se o produto é exibido no e-commerce B2B. (`1 = Produto é exibido no e-commerce B2B` - `0 = Produto não é exibido no e-commerce B2B`) */
-                        exibir_no_b2b?: boolean;
+                        /**
+                         * @description Indica se o produto é exibido no e-commerce B2B. (`1 = Produto é exibido no e-commerce B2B` - `0 = Produto não é exibido no e-commerce B2B`)
+                         * @enum {integer}
+                         */
+                        exibir_no_b2b?: 0 | 1;
                         /** @description Identificador único */
                         id: number;
                         /**
@@ -17815,8 +17818,11 @@ export interface operations {
                          * @description Peso bruto do produto em kg (com até 3 casas decimais).
                          */
                         peso_bruto?: number | null;
-                        /** @description Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`) */
-                        peso_dimensoes_unitario?: boolean;
+                        /**
+                         * @description Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso = 0. (`1 = Peso e dimensões unitárias` - `0 = Peso e dimensões não são unitárias`)
+                         * @enum {integer}
+                         */
+                        peso_dimensoes_unitario?: 0 | 1;
                         /**
                          * Format: double
                          * @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro)
@@ -18012,7 +18018,7 @@ export interface operations {
                      */
                     peso_bruto?: number;
                     /** @description Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false. */
-                    peso_dimensoes_unitario?: boolean;
+                    peso_dimensoes_unitario?: boolean | (0 | 1);
                     /**
                      * Format: double
                      * @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro).
@@ -20767,7 +20773,11 @@ export interface operations {
                         /** @description Nome da transportadora. */
                         nome?: string;
                         /** @description Lista de telefones da transportadora. Cada item contém:<br />•`numero` (String, 30): Telefone com DDD e formatação.<br />•`tipo` (String): Tipo do telefone. Valores possíveis: `C` (Celular), `F` (Fax), `O` (Outros), `R` (Casa), `T` (Trabalho).<br />•`id` (Integer): Identificador do telefone. */
-                        telefones?: string;
+                        telefones?: {
+                            id?: number;
+                            numero?: string;
+                            tipo?: string;
+                        }[];
                         /**
                          * Format: date-time
                          * @description Data e hora da última modificação do registro.
@@ -20831,7 +20841,11 @@ export interface operations {
                      *     •`tipo` (String): Tipo do telefone. Valores possíveis: `C` (Celular), `F` (Fax), `O` (Outros), `R` (Casa), `T` (Trabalho).
                      *     •`id` (Integer): Identificador do telefone.
                      */
-                    telefones?: string;
+                    telefones?: {
+                        id?: number;
+                        numero?: string;
+                        tipo?: string;
+                    }[];
                 };
             };
         };
@@ -20912,7 +20926,11 @@ export interface operations {
                         /** @description Nome da transportadora. */
                         nome?: string;
                         /** @description Lista de telefones da transportadora. Cada item contém:<br />•`numero` (String, 30): Telefone com DDD e formatação.<br />•`tipo` (String): Tipo do telefone. Valores possíveis: `C` (Celular), `F` (Fax), `O` (Outros), `R` (Casa), `T` (Trabalho).<br />•`id` (Integer): Identificador do telefone. */
-                        telefones?: string;
+                        telefones?: {
+                            id?: number;
+                            numero?: string;
+                            tipo?: string;
+                        }[];
                         /**
                          * Format: date-time
                          * @description Data e hora da última modificação do registro.
@@ -20979,7 +20997,11 @@ export interface operations {
                      *     •`tipo` (String): Tipo do telefone. Valores possíveis: `C` (Celular), `F` (Fax), `O` (Outros), `R` (Casa), `T` (Trabalho).
                      *     •`id` (Integer): Identificador do telefone.
                      */
-                    telefones?: string;
+                    telefones?: {
+                        id?: number;
+                        numero?: string;
+                        tipo?: string;
+                    }[];
                 };
             };
         };
@@ -22685,7 +22707,7 @@ export interface operations {
                         /** @description Complemento do endereço. */
                         cliente_complemento?: string | null;
                         /** @description Lista de emails. */
-                        cliente_email?: string;
+                        cliente_email?: string[];
                         /** @description Estado. (UF) */
                         cliente_estado?: string;
                         /** @description ID do cliente no Mercos. */
@@ -22703,7 +22725,7 @@ export interface operations {
                         /** @description SUFRAMA. (se aplicável) */
                         cliente_suframa?: string;
                         /** @description Lista de telefones. */
-                        cliente_telefone?: string;
+                        cliente_telefone?: string[];
                         /** @description Código atual do cliente do pedido no sistema que está integrando ao Mercos (`codigo_cliente_integracao` do cliente). Retorna null quando o cliente não tem código. */
                         codigo_cliente_integracao?: string | null;
                         /** @description Código do pedido no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
@@ -22735,7 +22757,16 @@ export interface operations {
                         /** @description ID da Divisão. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões. */
                         divisao_id?: number;
                         /** @description Lista com os endereços de entrega do pedido. */
-                        endereco_entrega?: Record<string, unknown>[];
+                        endereco_entrega?: {
+                            bairro?: string | null;
+                            cep?: string | null;
+                            cidade?: string | null;
+                            complemento?: string | null;
+                            endereco?: string | null;
+                            estado?: string | null;
+                            id?: number | null;
+                            numero?: string | null;
+                        };
                         /** @description Lista com os campos extras do pedido. */
                         extras?: Record<string, unknown>[];
                         /** @description ID da forma de pagamento. (se integrado) */
@@ -22774,7 +22805,7 @@ export interface operations {
                         /** @description ID do status customizado. */
                         status_custom_id?: number | null;
                         /** @description `0 = Não faturado`, `1 = Parcial`, `2 = Faturado` */
-                        status_faturamento?: number;
+                        status_faturamento?: string;
                         /** @description Se integrado, é retornado o ID do tipo de pedido. Caso contrário, assume o tipo “venda” (padrão), retornado como `null`. Outros tipos cadastrados retornam seus respectivos IDs, mas **não geram métricas de faturamento.** */
                         tipo_pedido_id?: number | null;
                         /**
@@ -22783,7 +22814,7 @@ export interface operations {
                          */
                         total?: number;
                         /** @description ID da transportadora. Será `null` se houver integração com a **Frenet**, só existindo o campo `transportadora_nome`e `valor_frete`. */
-                        transportadora_id?: number;
+                        transportadora_id?: number | null;
                         /** @description Nome da transportadora. */
                         transportadora_nome?: string;
                         /**
@@ -22873,7 +22904,7 @@ export interface operations {
                         /** @description Identificador único do campo extra. */
                         id?: number;
                         /** @description Valor do campo extra. O tipo depende do tipo de campo, conforme especificado na tabela abaixo. */
-                        valor?: string;
+                        valor?: unknown;
                     }[];
                     /** @description ID da forma de pagamento. Deve ser informado somente se houver integração com a entidade Formas de Pagamento. */
                     forma_pagamento_id?: number;
@@ -22962,7 +22993,7 @@ export interface operations {
                          */
                         st?: number;
                         /** @description ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (preco_tabela da entidade Produto), este campo será `null. */
-                        tabela_preco_id?: number;
+                        tabela_preco_id?: number | null;
                         /** @description Indica o tipo de IPI aplicado. Utilize: 'P' para percentual e 'V' para valor fixo. Deve ser preenchido somente se o campo `ipi` for informado. */
                         tipo_ipi?: string;
                         /**
@@ -23019,7 +23050,7 @@ export interface operations {
                         /** @description Identificador único do campo extra. */
                         id?: number;
                         /** @description Valor do campo extra. O tipo depende do tipo de campo, conforme especificado na tabela abaixo. */
-                        valor?: string;
+                        valor?: unknown;
                     }[];
                     /** @description ID da forma de pagamento. Deve ser informado somente se houver integração com a entidade `Formas de Pagamento`. */
                     forma_pagamento_id?: number;
@@ -23112,7 +23143,7 @@ export interface operations {
                          */
                         st?: number;
                         /** @description ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (`preco_tabela` da entidade Produto), este campo será `null`. */
-                        tabela_preco_id?: number;
+                        tabela_preco_id?: number | null;
                         /** @description Indica o tipo de IPI aplicado. Utilize: `'P'` para percentual e `'V'` para valor fixo. Deve ser preenchido somente se o campo `ipi` for informado. */
                         tipo_ipi?: string;
                         /**
@@ -23284,11 +23315,7 @@ export interface operations {
                             nome?: string;
                             /** @example 2 */
                             tipo?: string;
-                            /**
-                             * @default 0
-                             * @example 15
-                             */
-                            valor: number;
+                            valor?: unknown;
                             /** @example 2001-01-01 */
                             valor_data?: string;
                             /**
@@ -23471,12 +23498,11 @@ export interface operations {
                          * @example Envio após 1 dia útil.
                          */
                         observacoes?: string;
-                        /** @description Percentual total de comissão do pedido. */
-                        percentual_total_comissao_pedido?: {
-                            /** Format: double */
-                            percentual?: number;
-                            vendedor_id?: number;
-                        }[];
+                        /**
+                         * Format: double
+                         * @description Percentual total de comissão do pedido.
+                         */
+                        percentual_total_comissao_pedido?: number;
                         /**
                          * @description Código ou link para rastreamento.
                          * @example BB000000000000BR
@@ -23499,7 +23525,7 @@ export interface operations {
                          */
                         status_b2b: number | null;
                         /** @description ID do status customizado. */
-                        status_custom_id?: string | null;
+                        status_custom_id?: number | null;
                         /**
                          * @description `0 = Não faturado`, `1 = Parcial`, `2 = Faturado`
                          * @example 0
@@ -23522,7 +23548,7 @@ export interface operations {
                          * @default 0
                          * @example 8
                          */
-                        transportadora_id: number;
+                        transportadora_id: number | null;
                         /**
                          * @description Nome da transportadora.
                          * @example FOB
@@ -23601,7 +23627,7 @@ export interface operations {
                         /** @description Identificador único do campo extra. */
                         id?: number;
                         /** @description Valor do campo extra. O tipo depende do tipo de campo, conforme especificado na tabela abaixo. */
-                        valor?: string;
+                        valor?: unknown;
                     }[];
                     /** @description ID da forma de pagamento. Deve ser informado **somente se houver integração com a entidade `Formas de Pagamento`.** */
                     forma_pagamento_id?: number;
@@ -23686,7 +23712,7 @@ export interface operations {
                          */
                         st?: number;
                         /** @description ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (`preco_tabela` da entidade Produto), este campo será `null`. */
-                        tabela_preco_id?: number;
+                        tabela_preco_id?: number | null;
                         /** @description Indica o tipo de IPI aplicado. Utilize: `'P'` para percentual e `'V'` para valor fixo **Deve ser preenchido somente se o campo `ipi` for informado.** */
                         tipo_ipi?: string;
                         /**
@@ -23738,7 +23764,7 @@ export interface operations {
                         /** @description Identificador único do campo extra. */
                         id?: number;
                         /** @description Valor do campo extra. O tipo depende do tipo de campo, conforme especificado na tabela abaixo. */
-                        valor?: string;
+                        valor?: unknown;
                     }[];
                     /** @description ID da forma de pagamento. Deve ser informado **somente se houver integração com a entidade `Formas de Pagamento`.** */
                     forma_pagamento_id?: number;
@@ -23820,7 +23846,7 @@ export interface operations {
                          */
                         st?: number;
                         /** @description ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (`preco_tabela` da entidade Produto), este campo será `null`. */
-                        tabela_preco_id?: number;
+                        tabela_preco_id?: number | null;
                         /** @description Indica o tipo de IPI aplicado. Utilize: `'P'` para percentual e `'V'` para valor fixo **Deve ser preenchido somente se o campo `ipi` for informado.** */
                         tipo_ipi?: string;
                         /**
@@ -24008,11 +24034,7 @@ export interface operations {
                             nome?: string;
                             /** @example 2 */
                             tipo?: string;
-                            /**
-                             * @default 0
-                             * @example 15
-                             */
-                            valor: number;
+                            valor?: unknown;
                             /** @example 2001-01-01 */
                             valor_data?: string;
                             /**
@@ -24195,12 +24217,11 @@ export interface operations {
                          * @example Envio após 1 dia útil.
                          */
                         observacoes?: string;
-                        /** @description Percentual total de comissão do pedido. */
-                        percentual_total_comissao_pedido?: {
-                            /** Format: double */
-                            percentual?: number;
-                            vendedor_id?: number;
-                        }[];
+                        /**
+                         * Format: double
+                         * @description Percentual total de comissão do pedido.
+                         */
+                        percentual_total_comissao_pedido?: number;
                         /**
                          * @description Código ou link para rastreamento.
                          * @example BB000000000000BR
@@ -24223,7 +24244,7 @@ export interface operations {
                          */
                         status_b2b: number | null;
                         /** @description ID do status customizado. */
-                        status_custom_id?: string | null;
+                        status_custom_id?: number | null;
                         /**
                          * @description `0 = Não faturado`, `1 = Parcial`, `2 = Faturado`
                          * @example 0
@@ -24246,7 +24267,7 @@ export interface operations {
                          * @default 0
                          * @example 8
                          */
-                        transportadora_id: number;
+                        transportadora_id: number | null;
                         /**
                          * @description Nome da transportadora.
                          * @example FOB
@@ -24325,7 +24346,7 @@ export interface operations {
                         /** @description Identificador único do campo extra. */
                         id?: number;
                         /** @description Valor do campo extra. O tipo depende do tipo de campo, conforme especificado na tabela abaixo. */
-                        valor?: string;
+                        valor?: unknown;
                     }[];
                     /** @description ID da forma de pagamento. Deve ser informado **somente se houver integração com a entidade `Formas de Pagamento`.** */
                     forma_pagamento_id?: number;
@@ -24410,7 +24431,7 @@ export interface operations {
                          */
                         st?: number;
                         /** @description ID da tabela de preço utilizada no item. Caso o preço aplicado seja o padrão do produto (`preco_tabela` da entidade Produto), este campo será `null`. */
-                        tabela_preco_id?: number;
+                        tabela_preco_id?: number | null;
                         /** @description Indica o tipo de IPI aplicado. Utilize: `'P'` para percentual e `'V'` para valor fixo **Deve ser preenchido somente se o campo `ipi` for informado.** */
                         tipo_ipi?: string;
                         /**

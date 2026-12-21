@@ -117,6 +117,9 @@ test("a path typed as a plain string skips the schema", async () => {
   assert.equal(calls[0]?.url.pathname, "/api/v9/not_documented/1");
 });
 
+/** A compile-time check that the value is a `T`. */
+function is<T>(_value: T): void {}
+
 // Compile-time checks: `pnpm check` fails when one of these stops holding. Nothing here runs.
 export async function typeChecks() {
   const { mercos } = fake([]);
@@ -151,14 +154,35 @@ export async function typeChecks() {
   await mercos.produtos.create({ nome: "Caixa", preco_tabela: 10, ipi: null, st: null, comissao: null });
   const pedido = await mercos.pedidos.get(1);
   // @ts-expect-error: the date of an order can be null.
-  const emissao: string | undefined = pedido.data_emissao;
+  is<string | undefined>(pedido.data_emissao);
   // The sandbox returned null in the next three, and the pages don't say so.
   // @ts-expect-error: a field that only the list schema has.
-  const cnpj: string | undefined = pedido.cliente_cnpj;
+  is<string | undefined>(pedido.cliente_cnpj);
   // @ts-expect-error: a field inside an object.
-  const cep: string | undefined = pedido.endereco_entrega?.cep;
+  is<string | undefined>(pedido.endereco_entrega?.cep);
+  const { unidade, exibir_no_b2b, peso_dimensoes_unitario } = await mercos.produtos.get(1);
   // @ts-expect-error: a product with no unit.
-  const unidade: string | undefined = (await mercos.produtos.get(1)).unidade;
+  is<string | undefined>(unidade);
+  // The sandbox returned these with another type than the pages declare.
+  is<0 | 1 | undefined>(exibir_no_b2b);
+  is<0 | 1 | undefined>(peso_dimensoes_unitario);
+  is<number | null | undefined>(pedido.status_custom_id);
+  is<number | undefined>(pedido.percentual_total_comissao_pedido);
+  is<string[] | undefined>(pedido.cliente_telefone);
+  is<string[] | undefined>(pedido.cliente_email);
+  const cliente = await mercos.clientes.get(1);
+  is<boolean | undefined>(cliente.bloqueado);
+  is<number | undefined>(cliente.telefones?.[0]?.id);
+  is<number | undefined>((await mercos.categorias.get(1)).categoria_pai_id);
+  const { telefones } = await mercos.transportadoras.get(1);
+  is<string | undefined>(telefones?.[0]?.numero);
+  // What was read goes back in a write.
+  await mercos.produtos.update(1, { nome: "Caixa", preco_tabela: 10, exibir_no_b2b, peso_dimensoes_unitario });
+  await mercos.request("PUT", "/v1/transportadoras/{id}", { params: { id: 1 }, body: { nome: "Rápida", telefones } });
+  // The value of an extra field depends on the field, so a write takes any and a read has to check.
+  await mercos.pedidos.update(1, { extras: [{ id: 1, valor: 15 }] });
+  // @ts-expect-error: it isn't always a number.
+  is<number | undefined>(pedido.extras?.[0]?.valor);
   // @ts-expect-error: Mercos returns null for a record with no code.
   const codigo: string | undefined = produto.data.codigo_produto_integracao;
 
@@ -175,5 +199,5 @@ export async function typeChecks() {
   // @ts-expect-error: `cliente_id` is required.
   await mercos.resource("/v1/titulos").create({ valor: 1 });
 
-  return [valor, tag, documento, nome, codigo, emissao, cnpj, cep, unidade, notATag];
+  return [valor, tag, documento, nome, codigo, notATag];
 }

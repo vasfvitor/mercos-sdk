@@ -6,19 +6,37 @@ This project follows [semantic versioning](https://semver.org/).
 
 - Fixed in the types: `ProdutoInput` and `ProdutoUpdate` now take `null` in `ipi`, `st`, and
   `comissao`, which is how the documentation says to send a product with none of them.
-- **Changed in the types:** 39 fields that Mercos can return as `null` now say so. Code that reads
+- Fixed in the types: `tabela_preco_id` of an order item takes `null` in a write, which the page says
+  is the value for the standard price.
+- **Changed in the types:** 40 fields that Mercos can return as `null` now say so. Code that reads
   one of them as a plain value stops compiling and needs a check. Before, it compiled and could
-  fail when it ran. The documentation says it of `data_emissao`, and the sandbox returned `null` in
-  the others on 2026-12-21:
-  - Orders: `data_emissao`, `data_criacao`, `tipo_pedido_id`, `valor_frete`, `condicao_pagamento`,
-    `status_custom_id`, `status_b2b`, `cupom_de_desconto`, `cliente_nome_fantasia`, `cliente_cnpj`,
-    `cliente_inscricao_estadual`, `cliente_rua`, `cliente_numero`, `cliente_complemento`,
-    `cliente_cep`, `cliente_bairro`, `desconto_de_cupom` of an item, `valor_decimal` of an extra
-    field, and all eight fields of `endereco_entrega`.
+  fail when it ran. The documentation says it of `data_emissao`, `tipo_pedido_id`, `status_b2b`, and
+  `transportadora_id`, and the sandbox returned `null` in the others on 2026-12-21:
+  - Orders: `data_emissao`, `data_criacao`, `tipo_pedido_id`, `transportadora_id`, `valor_frete`,
+    `condicao_pagamento`, `status_custom_id`, `status_b2b`, `cupom_de_desconto`,
+    `cliente_nome_fantasia`, `cliente_cnpj`, `cliente_inscricao_estadual`, `cliente_rua`,
+    `cliente_numero`, `cliente_complemento`, `cliente_cep`, `cliente_bairro`, `desconto_de_cupom` of
+    an item, `valor_decimal` of an extra field, and all eight fields of `endereco_entrega`.
   - Products: `unidade`, `observacoes`, `preco_minimo`, `multiplo`, `peso_bruto`, `largura`,
     `altura`, and `comprimento`.
   - Customers: `cnpj`. Price tables: `acrescimo` and `desconto`. Payment conditions:
     `valor_minimo`. Carriers: `estado`.
+- **Changed in the types:** these fields had the wrong type. They now have the one that the sandbox
+  returned on 2026-12-21, or the one in the examples of the pages where the sandbox had no data:
+  - Products: `exibir_no_b2b` and `peso_dimensoes_unitario` are `0 | 1` when read, not a boolean. A
+    comparison with `true` was never true. A write takes a boolean, 0, or 1.
+  - Orders: `status_custom_id` and `percentual_total_comissao_pedido` are numbers, and
+    `cliente_telefone` and `cliente_email` are lists of strings.
+  - Customers: `bloqueado` is a boolean, and so is `excluido` of a contact. The `id` of a phone, an
+    email, an extra address, and a contact is a number, not a string.
+  - Categories: `categoria_pai_id` is a number. Carriers: `telefones` is a list of objects, in reads
+    and in writes.
+  - The `valor` of an extra field is `unknown`, in orders and in customers, because its type depends
+    on the field. A write takes a number or a list now, and a read needs a check.
+- Fixed in the types of the generic methods, where two reads of one resource declared different
+  types: `status_faturamento` and `endereco_entrega` in the list of `/v2/pedidos`; `id`, `nome`, and
+  `valor_minimo` in `/v1/condicoes_pagamento/{id}`; and `campo_extra_id` in `/v1/clientes/{id}`. In
+  `/v1/pedidos` and `/v1/pagamentos`, three fields that the pages describe as `null` now say so.
 
 ## 0.5.0 - 2026-12-21
 
