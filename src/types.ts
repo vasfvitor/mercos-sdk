@@ -2,10 +2,7 @@
 // path-based helpers of generic.ts. This file only picks which route each type comes from.
 import type { BodyOf, DataOf, InputOf, ItemOf, OperationOf, UpdateOf } from "./generic.ts";
 
-// Neither order schema is whole: the read by ID leaves out the customer fields, and the list leaves
-// out `itens`. The sandbox sent the same 47 fields from both routes on 2026-09-20.
-type PedidoById = DataOf<OperationOf<"/v2/pedidos/{id}", "get">>;
-export type Pedido = PedidoById & Omit<ItemOf<"/v2/pedidos">, keyof PedidoById>;
+export type Pedido = DataOf<OperationOf<"/v2/pedidos/{id}", "get">>;
 export type PedidoItem = NonNullable<Pedido["itens"]>[number];
 export type PedidoInput = InputOf<"/v2/pedidos">;
 export type PedidoItemInput = NonNullable<PedidoInput["itens"]>[number];

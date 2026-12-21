@@ -2825,7 +2825,7 @@ export interface operations {
                         /** @description Indica se o campo extra foi excluído. */
                         excluido?: boolean;
                         /** @description Define se o campo será visível para o cliente na visualização do pedido. */
-                        "exibir_para_cliente\t"?: boolean;
+                        exibir_para_cliente?: boolean;
                         /** @description Formatação do valor numérico: ``"0"`` Sem formatação, ``"1"`` R$ (monetário), ``"2"`` %. */
                         formato?: string;
                         /** @description Identificador único do campo extra. */
@@ -2922,6 +2922,7 @@ export interface operations {
                     lista_multipla?: boolean;
                     /** @description Nome do campo extra. */
                     nome: string;
+                    obrigatorio?: boolean;
                     /** @description Indica se o campo é de preenchimento obrigatório. */
                     "obrigat\u00F3rio"?: boolean;
                     /** @description Tipo do campo: `"0"` Texto livre, `"1"` Data, `"2"` Numérico, `"3"` Hora, `"4"` Lista. */
@@ -3208,7 +3209,7 @@ export interface operations {
                     /** @description Quantidade de casas decimais, valores suportados de 0 a 5. Esta informação será ignorada se o tipo do campo não for numérico. */
                     casas_decimais?: number;
                     /** @description Indica se o campo está excluído. */
-                    excluido: string;
+                    excluido: boolean;
                     /** @description Indica se o valor preenchido para o campo será exibido no ecommerce. */
                     exibir_no_b2b?: boolean;
                     /** @description ("0") sem formatação, ("1") monetário 'R$', ("2") porcentagem '%'. Esta informação será ignorada se o tipo do campo não for numérico. */
@@ -3310,6 +3311,8 @@ export interface operations {
                          * @example 0
                          */
                         casas_decimais: number;
+                        /** @description Indica se o campo extra foi excluído. */
+                        excluido?: boolean;
                         /**
                          * @default true
                          * @example true
@@ -3317,6 +3320,8 @@ export interface operations {
                         exibir_para_cliente: boolean;
                         /** @example 0 */
                         formato?: string;
+                        /** @description Identificador único do campo extra. */
+                        id: number;
                         itens?: Record<string, unknown>[];
                         /**
                          * @default true
@@ -3332,6 +3337,11 @@ export interface operations {
                         obrigatorio: boolean;
                         /** @example 1 */
                         tipo: string;
+                        /**
+                         * Format: date-time
+                         * @description Data e hora da última modificação do campo.
+                         */
+                        ultima_alteracao: string;
                     };
                 };
             };
@@ -3874,9 +3884,9 @@ export interface operations {
                         /** @description Exceção fiscal que identifica o(s) cliente(s) sujeito(s) a esta configuração de ICMS-ST. Ex: “SIMPLES”. */
                         nome_excecao_fiscal?: string;
                         /** @description Nome fantasia (pessoa jurídica) / Apelido (pessoa física). */
-                        nome_fantasia?: string;
+                        nome_fantasia?: string | null;
                         /** @description Número do endereço do cliente. */
-                        numero?: string;
+                        numero?: string | null;
                         /** @description Utilize para guardar quaisquer informações que não tenham campos específicos. */
                         observacao?: string;
                         /** @description Razão social para pessoa jurídica. Nome do cliente para pessoa física. */
@@ -3891,7 +3901,7 @@ export interface operations {
                          */
                         representadas_ids?: number[];
                         /** @description Rua do endereço do cliente. */
-                        rua?: string;
+                        rua?: string | null;
                         /** @description Identificador do segmento do cliente para diferenciação em relatórios e políticas comerciais. Ex: 123. */
                         segmento_id?: number;
                         /** @description Código Suframa para clientes da Zona Franca de Manaus. Caso seja informado, todos os pedidos deste cliente terão IPI zerado (isento). */
@@ -4307,7 +4317,7 @@ export interface operations {
                     /** @description Identificador único do Cliente do Mercos. */
                     cliente_id: number;
                     /** @description Lista com os identificadores das condições de pagamento que estarão disponíveis para o cliente. */
-                    condicoes_pagamento_liberadas: number;
+                    condicoes_pagamento_liberadas: number[];
                     /**
                      * @description Identificador da divisão. Opcional: quando não informado, o Mercos usa a divisão associada à integração. Utilize este campo se a sua conta **é** uma indústria com divisões. Nas demais contas, utilize `representada_id`.
                      * @example 987
@@ -4803,12 +4813,12 @@ export interface operations {
                          * @description Nome fantasia (pessoa jurídica) / Apelido (pessoa física).
                          * @example Zé Store
                          */
-                        nome_fantasia?: string;
+                        nome_fantasia?: string | null;
                         /**
                          * @description Número do endereço do cliente.
                          * @example 121
                          */
-                        numero?: string;
+                        numero?: string | null;
                         /**
                          * @description Utilize para guardar quaisquer informações que não tenham campos específicos.
                          * @example Cliente com ótimo histórico de pagamentos.
@@ -4830,7 +4840,7 @@ export interface operations {
                          * @description Rua do endereço do cliente.
                          * @example Rua Abdon Batista
                          */
-                        rua?: string;
+                        rua?: string | null;
                         /**
                          * @description Código Suframa para clientes da Zona Franca de Manaus. Caso seja informado, todos os pedidos deste cliente terão IPI zerado (isento).
                          * @example
@@ -5266,12 +5276,12 @@ export interface operations {
                          * @description Nome fantasia (pessoa jurídica) / Apelido (pessoa física).
                          * @example Zé Store
                          */
-                        nome_fantasia?: string;
+                        nome_fantasia?: string | null;
                         /**
                          * @description Número do endereço do cliente.
                          * @example 121
                          */
-                        numero?: string;
+                        numero?: string | null;
                         /**
                          * @description Utilize para guardar quaisquer informações que não tenham campos específicos.
                          * @example Cliente com ótimo histórico de pagamentos.
@@ -5293,7 +5303,7 @@ export interface operations {
                          * @description Rua do endereço do cliente.
                          * @example Rua Abdon Batista
                          */
-                        rua?: string;
+                        rua?: string | null;
                         /**
                          * @description Código Suframa para clientes da Zona Franca de Manaus. Caso seja informado, todos os pedidos deste cliente terão IPI zerado (isento).
                          * @example
@@ -6266,6 +6276,8 @@ export interface operations {
                          * @example a vista
                          */
                         nome?: string;
+                        /** @description ID da representada. */
+                        representada_id?: number;
                         /**
                          * Format: date-time
                          * @description Data e hora da última modificação da condição no Mercos.
@@ -6438,6 +6450,8 @@ export interface operations {
                         id: number;
                         /** @description Nome da condição de pagamento. Ex: "A vista". */
                         nome?: string;
+                        /** @description ID da representada. */
+                        representada_id?: number;
                         /**
                          * Format: date-time
                          * @description Data e hora da última modificação da condição no Mercos.
@@ -8913,14 +8927,14 @@ export interface operations {
                          */
                         id: number;
                         /** @description Exceção fiscal que identifica os clientes aos quais a configuração se aplica. Ex: `"SIMPLES"`. */
-                        nome_excecao_fiscal?: string;
+                        nome_excecao_fiscal?: string | null;
                         /** @description Utilizado quando tipo_st for `"MVA"`. Define o preço base do cálculo: `"PRECO_LIQUIDO"` (padrão) ou `"TABELA_DE_PRECO"`. */
                         preco_considerado_no_calculo?: string;
                         /**
                          * Format: double
                          * @description Percentual de redução da base de cálculo, aplicável apenas quando tipo_st for `"MVA"`. Valor padrão: 0 se não informado.
                          */
-                        reducao_de_base?: number;
+                        reducao_de_base?: number | null;
                         /**
                          * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
                          * @example 987
@@ -8948,7 +8962,7 @@ export interface operations {
                          * @default 0
                          * @example 80.5
                          */
-                        valor_pmc: number;
+                        valor_pmc: number | null;
                     }[];
                 };
             };
@@ -9147,14 +9161,14 @@ export interface operations {
                          */
                         id: number;
                         /** @description Exceção fiscal que identifica os clientes aos quais a configuração se aplica. Ex: `"SIMPLES"`. */
-                        nome_excecao_fiscal?: string;
+                        nome_excecao_fiscal?: string | null;
                         /** @description Utilizado quando tipo_st for `"MVA"`. Define o preço base do cálculo: `"PRECO_LIQUIDO"` (padrão) ou `"TABELA_DE_PRECO"`. */
                         preco_considerado_no_calculo?: string;
                         /**
                          * Format: double
                          * @description Percentual de redução da base de cálculo, aplicável apenas quando tipo_st for `"MVA"`. Valor padrão: 0 se não informado.
                          */
-                        reducao_de_base?: number;
+                        reducao_de_base?: number | null;
                         /**
                          * @description Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.
                          * @example 987
@@ -9182,7 +9196,7 @@ export interface operations {
                          * @default 0
                          * @example 80.5
                          */
-                        valor_pmc: number;
+                        valor_pmc: number | null;
                     };
                 };
             };
@@ -12312,6 +12326,7 @@ export interface operations {
                 "application/json": {
                     /** @description Data em que o faturamento foi realizado. */
                     data_faturamento: string;
+                    excluido?: boolean;
                     /** @description Campo livre para observações ou informações complementares sobre o faturamento. */
                     informacoes_adicionais?: string;
                     /** @description Lista de produtos e quantidades faturadas neste faturamento. Opcional; disponível apenas para os planos Performance e Enterprise. Quando informado, o status de faturamento do pedido passa a ser calculado pelas quantidades faturadas por produto. */
@@ -12946,7 +12961,7 @@ export interface operations {
                     /** @description Se informado, atualiza o registro existente. */
                     id?: number;
                     /** @description Nome do motivo de perda. */
-                    nome: string;
+                    nome?: string;
                 }[];
             };
         };
@@ -13152,13 +13167,13 @@ export interface operations {
                  */
                 "application/json": {
                     /** @description Identificador do cliente associado. */
-                    cliente_id: number;
+                    cliente_id?: number;
                     /** @description Código da oportunidade no sistema que está integrando ao Mercos (até 60 caracteres). Quando informado, deve ser único por empresa entre as oportunidades não excluídas. */
                     codigo_oportunidade_integracao?: string;
                     /** @description Identificador do colaborador associado. */
-                    colaborador_id: number;
+                    colaborador_id?: number;
                     /** @description Identificador da etapa do funil. */
-                    fase_id: number;
+                    fase_id?: number;
                     /** @description Obrigatório na atualização */
                     id?: number;
                     /** @description Identificador do motivo de perda. */
@@ -14157,7 +14172,7 @@ export interface operations {
                          * @example 50.02
                          */
                         valor: number;
-                    };
+                    }[];
                 };
             };
             /** @description Unauthorized */
@@ -14612,7 +14627,7 @@ export interface operations {
                          * @description Condição de pagamento em formato texto livre. Usado apenas caso você não integre a entidade Condições de Pagamento.
                          * @example à vista
                          */
-                        condicao_pagamento?: string;
+                        condicao_pagamento?: string | null;
                         /**
                          * @description Identificador único da condição de pagamento. Usado apenas caso você integre a entidade Condições de Pagamento.
                          * @default 0
@@ -14629,7 +14644,7 @@ export interface operations {
                          * @description Data de criação do pedido, só será preenchida se for informada. Pode ser diferente da `data_emissao` pois um pedido pode ter sido criado ontem e emitido apenas hoje.
                          * @example 2017-02-20 08:19:45
                          */
-                        data_criacao?: string;
+                        data_criacao?: string | null;
                         /**
                          * @description Data de emissão do pedido. Pode ser null.
                          * @example 2017-02-20
@@ -14645,43 +14660,43 @@ export interface operations {
                              * @description Bairro do endereço.
                              * @example Bom Retiro
                              */
-                            bairro?: string;
+                            bairro?: string | null;
                             /**
                              * @description CEP da localização do endereço.
                              * @example 89223005
                              */
-                            cep?: string;
+                            cep?: string | null;
                             /**
                              * @description Cidade do endereço.
                              * @example Joinville
                              */
-                            cidade?: string;
+                            cidade?: string | null;
                             /**
                              * @description Complementos do endereço.
                              * @example Avenida
                              */
-                            complemento?: string;
+                            complemento?: string | null;
                             /**
                              * @description Endereço ou rua.
                              * @example Rolf Wiest
                              */
-                            endereco?: string;
+                            endereco?: string | null;
                             /**
                              * @description Estado da cidade.
                              * @example SC
                              */
-                            estado?: string;
+                            estado?: string | null;
                             /**
                              * @description Identificador único do endereço. Este identificador é o mesmo de endereço adicional de cliente.
                              * @default 0
                              * @example 5
                              */
-                            id: number;
+                            id: number | null;
                             /**
                              * @description Número do local.
                              * @example 277
                              */
-                            numero?: string;
+                            numero?: string | null;
                         };
                         extras?: {
                             /**
@@ -14712,7 +14727,7 @@ export interface operations {
                              * @default 0
                              * @example 15
                              */
-                            valor_decimal: number;
+                            valor_decimal: number | null;
                             /**
                              * @description Retorna uma hora se o campo for do tipo hora.
                              * @example
@@ -14893,7 +14908,7 @@ export interface operations {
                          * @default 0
                          * @example 99
                          */
-                        tipo_pedido_id: number;
+                        tipo_pedido_id: number | null;
                         /**
                          * @description Valor total do pedido.
                          * @default 0
@@ -16306,8 +16321,7 @@ export interface operations {
                             itens_variacoes_ids?: Record<string, unknown>[];
                             /** @description Lista de dicionários, onde é apresentado o nome das variações e dos itens de variação que devem ser vinculadas ao produto grade. */
                             itens_variacoes_nomes?: {
-                                cor?: string;
-                                tamanho?: string;
+                                [key: string]: string | undefined;
                             }[];
                             /**
                              * Format: double
@@ -16640,11 +16654,7 @@ export interface operations {
                         itens_variacoes_ids: number[];
                         /** @description Lista de dicionários em que são apresentados os nomes das variações e dos itens de variação que devem ser vinculados ao produto grade. Não deve ser enviada junto com itens_variacoes_ids no mesmo produto grade. */
                         itens_variacoes_nomes: {
-                            /**
-                             * @description Nome do item de variação associado à variação cor.
-                             * @default Preto
-                             */
-                            cor: string;
+                            [key: string]: string | undefined;
                         }[];
                         /**
                          * Format: double
@@ -16970,7 +16980,7 @@ export interface operations {
                      * @description ID do Vínculo do Produto com Tabela de Preço que será editado. Este deve ser o ID cadastrado no Mercos, e não o ID do seu Sistema.
                      * @default 168
                      */
-                    id: number;
+                    id?: number;
                     /**
                      * @description Preço do produto nesta tabela.
                      * @default 21
@@ -17315,8 +17325,7 @@ export interface operations {
                             itens_variacoes_ids?: Record<string, unknown>[];
                             /** @description Lista de dicionários, onde é apresentado o nome das variações e dos itens de variação que devem ser vinculadas ao produto grade. */
                             itens_variacoes_nomes?: {
-                                cor?: string;
-                                tamanho?: string;
+                                [key: string]: string | undefined;
                             }[];
                             /**
                              * Format: double
@@ -17573,8 +17582,11 @@ export interface operations {
                     peso_bruto?: number;
                     /** @description Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false. */
                     peso_dimensoes_unitario?: boolean | (0 | 1);
-                    /** @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro). */
-                    preco_minimo?: string;
+                    /**
+                     * Format: double
+                     * @description Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro).
+                     */
+                    preco_minimo?: number;
                     /**
                      * Format: double
                      * @description Preço deste produto na tabela padrão.
@@ -17597,11 +17609,7 @@ export interface operations {
                         itens_variacoes_ids: number[];
                         /** @description Lista de dicionários em que são apresentados os nomes das variações e dos itens de variação que devem ser vinculados ao produto grade. Não deve ser enviada junto com itens_variacoes_ids no mesmo produto grade. */
                         itens_variacoes_nomes: {
-                            /**
-                             * @description Nome do item de variação associado à variação cor.
-                             * @default Preto
-                             */
-                            cor?: string;
+                            [key: string]: string | undefined;
                         }[];
                         /**
                          * Format: double
@@ -17851,8 +17859,7 @@ export interface operations {
                             itens_variacoes_ids?: Record<string, unknown>[];
                             /** @description Lista de dicionários, onde é apresentado o nome das variações e dos itens de variação que devem ser vinculadas ao produto grade. */
                             itens_variacoes_nomes?: {
-                                cor?: string;
-                                tamanho?: string;
+                                [key: string]: string | undefined;
                             }[];
                             /**
                              * Format: double
@@ -19447,6 +19454,8 @@ export interface operations {
                          * @example Preço de Tabela #020
                          */
                         nome?: string;
+                        /** @description ID da representada. */
+                        representada_id?: number;
                         /**
                          * @description Tipo da tabela. Valores possíveis: ```P``` (preço livre) - ```A``` (acrescimo) - ```D``` (desconto).
                          * @example P
@@ -19618,6 +19627,8 @@ export interface operations {
                         id: number;
                         /** @example Preço de Tabela #020 */
                         nome?: string;
+                        /** @description ID da representada. */
+                        representada_id?: number;
                         /** @example P */
                         tipo?: string;
                         /** @example 2018-07-12 14:48:49 */
@@ -21936,12 +21947,16 @@ export interface operations {
                         cor?: string;
                         /** @description Indica se o Item de Variação será excluído. */
                         excluido?: boolean;
+                        /** @description Identificador único do item de variação. */
+                        id?: number;
                         /** @description Imagem do Item de Variação em base64. */
                         imagem_base64?: string;
                         /** @description URL pública da imagem do Item de Variação. */
                         imagem_url?: string;
+                        /** @description Nome do item de variação. */
+                        nome?: string;
                         /** @description Ordem do Item de Variação. */
-                        "ordem "?: string;
+                        ordem?: number;
                     }[];
                     /** @description Nome da Variação. */
                     nome?: string;
@@ -22740,6 +22755,8 @@ export interface operations {
                         condicao_pagamento?: string | null;
                         /** @description ID da condição de pagamento. (se integrado) */
                         condicao_pagamento_id?: number;
+                        /** @description Nome do contato do cliente. */
+                        contato_nome?: string;
                         /** @description ID do vendedor responsável. */
                         criador_id?: number;
                         /** @description Cupom de desconto aplicado no pedido. */
@@ -22768,11 +22785,183 @@ export interface operations {
                             numero?: string | null;
                         };
                         /** @description Lista com os campos extras do pedido. */
-                        extras?: Record<string, unknown>[];
+                        extras?: {
+                            /**
+                             * @default 0
+                             * @example 1
+                             */
+                            campo_extra_id: number;
+                            /** @example Valor de frete */
+                            nome?: string;
+                            /** @example 2 */
+                            tipo?: string;
+                            valor?: unknown;
+                            /** @example 2001-01-01 */
+                            valor_data?: string;
+                            /**
+                             * @default 0
+                             * @example 15
+                             */
+                            valor_decimal: number | null;
+                            /** @example  */
+                            valor_hora?: string;
+                            valor_lista?: Record<string, unknown>[];
+                            /** @example  */
+                            valor_texto?: string;
+                        }[];
                         /** @description ID da forma de pagamento. (se integrado) */
                         forma_pagamento_id?: number;
                         /** @description Identificador único do pedido. */
                         id: number;
+                        itens?: {
+                            /**
+                             * Format: double
+                             * @description Base de cálculo do ICMS do item, em reais, para a quantidade total: (preço líquido + frete rateado + IPI, quando o cliente não é contribuinte do ICMS) × quantidade; quando o ICMS veio de uma regra do Mercos, já traz a redução de base da regra (o ICMS enviado pela API não tem redução de base); null quando o item não tem ICMS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 20.8
+                             */
+                            base_icms?: number | null;
+                            /**
+                             * Format: double
+                             * @description Percentual efetivo de CBS aplicado ao item, já com a redução de alíquota da regra; null quando o item não tem CBS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 8
+                             */
+                            cbs?: number | null;
+                            /** @description Código atual do produto do item no sistema que está integrando ao Mercos (`codigo_produto_integracao` do produto). Em produtos grade, é o código da variação. Retorna null quando o produto não tem código. */
+                            codigo_produto_integracao?: string | null;
+                            /**
+                             * @default 0
+                             * @example 1
+                             */
+                            cotacao_moeda: number;
+                            /**
+                             * Format: date
+                             * @description Previsão de chegada da mercadoria do estoque do item, no formato `AAAA-MM-DD`. Preenchida apenas em estoque futuro; `null` no estoque padrão e em estoque físico. Retornado apenas nas contas com o recurso Múltiplos estoques.
+                             * @example 2026-11-20
+                             */
+                            data_previsao_chegada?: string | null;
+                            /**
+                             * @default 0
+                             * @example 10
+                             */
+                            desconto_de_cupom: number | null;
+                            descontos_de_politicas?: {
+                                /**
+                                 * @default 0
+                                 * @example 1
+                                 */
+                                desconto: number;
+                                /**
+                                 * @default 0
+                                 * @example 3
+                                 */
+                                regra_id: number;
+                            }[];
+                            descontos_de_promocoes?: {
+                                /**
+                                 * @default 0
+                                 * @example 2
+                                 */
+                                desconto: number;
+                                /**
+                                 * @default 0
+                                 * @example 2
+                                 */
+                                regra_id: number;
+                            }[];
+                            descontos_do_vendedor?: number[];
+                            /**
+                             * @description ID do estoque de onde o item é atendido; `null` para o estoque padrão. Retornado apenas nas contas com o recurso Múltiplos estoques.
+                             * @example 12
+                             */
+                            estoque_id?: number | null;
+                            /**
+                             * @default true
+                             * @example false
+                             */
+                            excluido: boolean;
+                            /** @description Identificador (UUID) do conjunto de produtos relacionados por grade. */
+                            grupo_grades?: string | null;
+                            /**
+                             * Format: double
+                             * @description Percentual efetivo de IBS aplicado ao item (alíquota estadual + municipal, já com a redução da regra); null quando o item não tem IBS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 0.1
+                             */
+                            ibs?: number | null;
+                            /**
+                             * Format: double
+                             * @description Percentual de ICMS próprio do item; null quando o item não tem ICMS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 18
+                             */
+                            icms?: number | null;
+                            /**
+                             * @default 0
+                             * @example 242
+                             */
+                            id: number;
+                            /**
+                             * @default 0
+                             * @example 0
+                             */
+                            ipi: number;
+                            /**
+                             * Format: double
+                             * @description Percentual efetivo de IS (Imposto Seletivo) aplicado ao item; null quando o item não tem IS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 20
+                             */
+                            is?: number | null;
+                            /** @example Favor enviar em fardos fechados, o cliente tem esse requisito. */
+                            observacoes?: string;
+                            /**
+                             * @default 0
+                             * @example 2.08
+                             */
+                            preco_liquido: number;
+                            /**
+                             * @default 0
+                             * @example 2.21
+                             */
+                            preco_tabela: number;
+                            /** @description ID do produto agregador, quando o item é do tipo grade. */
+                            produto_agregador_id?: number | null;
+                            /** @description Código do produto. */
+                            produto_codigo?: string;
+                            /**
+                             * @default 0
+                             * @example 130
+                             */
+                            produto_id: number;
+                            /** @description Nome do produto. */
+                            produto_nome?: string;
+                            /**
+                             * @default 0
+                             * @example 10
+                             */
+                            quantidade: number;
+                            quantidade_grades?: Record<string, unknown>[];
+                            /**
+                             * @default 0
+                             * @example 0
+                             */
+                            st: number;
+                            /**
+                             * @default 0
+                             * @example 20.8
+                             */
+                            subtotal: number;
+                            /**
+                             * @default 0
+                             * @example 0
+                             */
+                            tabela_preco_id: number;
+                            /** @example P */
+                            tipo_ipi?: string;
+                            /**
+                             * Format: double
+                             * @description Valor do ICMS do item, em reais, para a quantidade total (base_icms × icms / 100). Está embutido no preço e não soma no subtotal; quando o item tem IBS ou CBS, é descontado da base desses impostos e reduz o subtotal. null quando o item não tem ICMS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
+                             * @example 3.74
+                             */
+                            valor_icms?: number | null;
+                        }[];
                         /** @description Modalidade de entrega. (ex: Sedex) */
                         modalidade_entrega_nome?: string;
                         /** @description Nome do contato principal. */
@@ -22781,6 +22970,8 @@ export interface operations {
                         numero?: number;
                         /** @description Observações do pedido. */
                         observacoes?: string;
+                        /** @description Identificador da origem do pedido. */
+                        pedido_origem_id?: number | null;
                         /**
                          * Format: double
                          * @description Percentual total de comissão do pedido.
@@ -22817,6 +23008,8 @@ export interface operations {
                         transportadora_id?: number | null;
                         /** @description Nome da transportadora. */
                         transportadora_nome?: string;
+                        /** @example 2017-02-20 09:19:20 */
+                        ultima_alteracao: string;
                         /**
                          * Format: double
                          * @description Valor do frete.
@@ -22971,6 +23164,8 @@ export interface operations {
                         moeda?: string;
                         /** @description Informações adicionais registradas sobre o item. */
                         observacoes?: string;
+                        /** @description Preço de venda final do produto. Não pode ser informado junto com `descontos_do_vendedor`, `descontos_de_promocoes` ou `descontos_de_politicas`. */
+                        preco_liquido?: number;
                         /**
                          * @description Preço padrão do produto no momento da venda. Corresponde ao campo preco_tabela da entidade Produto ou, se houver uma tabela de preço aplicada (tabela_preco_id diferente de null), representa o valor definido por essa tabela.
                          * @default
@@ -23121,6 +23316,8 @@ export interface operations {
                         moeda?: string;
                         /** @description Informações adicionais registradas sobre o item. */
                         observacoes?: string;
+                        /** @description Preço de venda final do produto. Não pode ser informado junto com `descontos_do_vendedor`, `descontos_de_promocoes` ou `descontos_de_politicas`. */
+                        preco_liquido?: number;
                         /**
                          * @description Preço padrão do produto no momento da venda. Corresponde ao campo `preco_tabela` da entidade `Produto` ou, se houver uma tabela de preço aplicada (`tabela_preco_id` diferente de `null`), representa o valor definido por essa tabela.
                          * @default
@@ -23235,16 +23432,50 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        /** @description Bairro. */
+                        cliente_bairro?: string | null;
+                        /** @description CEP. */
+                        cliente_cep?: string | null;
+                        /** @description Cidade. */
+                        cliente_cidade?: string;
+                        /** @description CNPJ do cliente. */
+                        cliente_cnpj?: string | null;
+                        /** @description Complemento do endereço. */
+                        cliente_complemento?: string | null;
+                        /** @description Lista de emails. */
+                        cliente_email?: string[];
+                        /** @description Estado. (UF) */
+                        cliente_estado?: string;
                         /**
                          * @description ID do cliente no Mercos.
                          * @default 0
                          * @example 14
                          */
                         cliente_id: number;
+                        /** @description Inscrição estadual do cliente. */
+                        cliente_inscricao_estadual?: string | null;
+                        /** @description Nome fantasia do cliente. */
+                        cliente_nome_fantasia?: string | null;
+                        /** @description Número do endereço. */
+                        cliente_numero?: string | null;
+                        /** @description Razão social do cliente. */
+                        cliente_razao_social?: string;
+                        /** @description Rua do cliente. */
+                        cliente_rua?: string | null;
+                        /** @description SUFRAMA. (se aplicável) */
+                        cliente_suframa?: string;
+                        /** @description Lista de telefones. */
+                        cliente_telefone?: string[];
                         /** @description Código atual do cliente do pedido no sistema que está integrando ao Mercos (`codigo_cliente_integracao` do cliente). Retorna null quando o cliente não tem código. */
                         codigo_cliente_integracao?: string | null;
                         /** @description Código do pedido no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
                         codigo_pedido_integracao?: string | null;
+                        /** @description Lista de comissões por vendedor. */
+                        comissoes_vendedores?: {
+                            /** Format: double */
+                            percentual?: number;
+                            vendedor_id?: number;
+                        }[];
                         /**
                          * @description Condição de pagamento em formato texto livre.
                          * @example à vista
@@ -23256,6 +23487,8 @@ export interface operations {
                          * @example 0
                          */
                         condicao_pagamento_id: number;
+                        /** @description Nome do contato do cliente. */
+                        contato_nome?: string;
                         /**
                          * @description ID do vendedor responsável.
                          * @default 0
@@ -23407,6 +23640,8 @@ export interface operations {
                              * @example false
                              */
                             excluido: boolean;
+                            /** @description Identificador (UUID) do conjunto de produtos relacionados por grade. */
+                            grupo_grades?: string | null;
                             /**
                              * Format: double
                              * @description Percentual efetivo de IBS aplicado ao item (alíquota estadual + municipal, já com a redução da regra); null quando o item não tem IBS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
@@ -23447,11 +23682,17 @@ export interface operations {
                              * @example 2.21
                              */
                             preco_tabela: number;
+                            /** @description ID do produto agregador, quando o item é do tipo grade. */
+                            produto_agregador_id?: number | null;
+                            /** @description Código do produto. */
+                            produto_codigo?: string;
                             /**
                              * @default 0
                              * @example 130
                              */
                             produto_id: number;
+                            /** @description Nome do produto. */
+                            produto_nome?: string;
                             /**
                              * @default 0
                              * @example 10
@@ -23482,6 +23723,8 @@ export interface operations {
                              */
                             valor_icms?: number | null;
                         }[];
+                        /** @description Modalidade de entrega. (ex: Sedex) */
+                        modalidade_entrega_nome?: string;
                         /**
                          * @description Nome do contato principal.
                          * @example João da Silva [exemplo]
@@ -23498,11 +23741,17 @@ export interface operations {
                          * @example Envio após 1 dia útil.
                          */
                         observacoes?: string;
+                        /** @description Identificador da origem do pedido. */
+                        pedido_origem_id?: number | null;
                         /**
                          * Format: double
                          * @description Percentual total de comissão do pedido.
                          */
                         percentual_total_comissao_pedido?: number;
+                        /** @description Indica se há link de pagamento. */
+                        possui_informacao_pagamento?: boolean;
+                        /** @description Previsão de entrega. */
+                        prazo_entrega?: string;
                         /**
                          * @description Código ou link para rastreamento.
                          * @example BB000000000000BR
@@ -23513,6 +23762,10 @@ export interface operations {
                          * @example 987
                          */
                         representada_id?: number;
+                        /** @description Nome fantasia da Representada. */
+                        representada_nome_fantasia?: string;
+                        /** @description Razão Social da Representada. */
+                        representada_razao_social?: string;
                         /**
                          * @description Status do pedido: `0 = Cancelado`, `1 = Orçamento`, `2 = Pedido`
                          * @example 2
@@ -23690,6 +23943,8 @@ export interface operations {
                         moeda?: string;
                         /** @description Informações adicionais registradas sobre o item. */
                         observacoes?: string;
+                        /** @description Preço de venda final do produto. Não pode ser informado junto com `descontos_do_vendedor`, `descontos_de_promocoes` ou `descontos_de_politicas`. */
+                        preco_liquido?: number;
                         /**
                          * @description Preço padrão do produto no momento da venda. Corresponde ao campo `preco_tabela` da entidade `Produto` ou, se houver uma tabela de preço aplicada (`tabela_preco_id` diferente de `null`), representa o valor definido por essa tabela.
                          * @default
@@ -23824,6 +24079,8 @@ export interface operations {
                         moeda?: string;
                         /** @description Observações do item. */
                         observacoes?: string;
+                        /** @description Preço de venda final do produto. Não pode ser informado junto com `descontos_do_vendedor`, `descontos_de_promocoes` ou `descontos_de_politicas`. */
+                        preco_liquido?: number;
                         /**
                          * @description Preço padrão do produto no momento da venda. Corresponde ao campo `preco_tabela` da entidade `Produto` ou, se houver uma tabela de preço aplicada (`tabela_preco_id` diferente de `null`), representa o valor definido por essa tabela.
                          * @default
@@ -23954,16 +24211,50 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        /** @description Bairro. */
+                        cliente_bairro?: string | null;
+                        /** @description CEP. */
+                        cliente_cep?: string | null;
+                        /** @description Cidade. */
+                        cliente_cidade?: string;
+                        /** @description CNPJ do cliente. */
+                        cliente_cnpj?: string | null;
+                        /** @description Complemento do endereço. */
+                        cliente_complemento?: string | null;
+                        /** @description Lista de emails. */
+                        cliente_email?: string[];
+                        /** @description Estado. (UF) */
+                        cliente_estado?: string;
                         /**
                          * @description ID do cliente no Mercos.
                          * @default 0
                          * @example 14
                          */
                         cliente_id: number;
+                        /** @description Inscrição estadual do cliente. */
+                        cliente_inscricao_estadual?: string | null;
+                        /** @description Nome fantasia do cliente. */
+                        cliente_nome_fantasia?: string | null;
+                        /** @description Número do endereço. */
+                        cliente_numero?: string | null;
+                        /** @description Razão social do cliente. */
+                        cliente_razao_social?: string;
+                        /** @description Rua do cliente. */
+                        cliente_rua?: string | null;
+                        /** @description SUFRAMA. (se aplicável) */
+                        cliente_suframa?: string;
+                        /** @description Lista de telefones. */
+                        cliente_telefone?: string[];
                         /** @description Código atual do cliente do pedido no sistema que está integrando ao Mercos (`codigo_cliente_integracao` do cliente). Retorna null quando o cliente não tem código. */
                         codigo_cliente_integracao?: string | null;
                         /** @description Código do pedido no sistema que está integrando ao Mercos. Único por empresa. Retorna null quando não informado. */
                         codigo_pedido_integracao?: string | null;
+                        /** @description Lista de comissões por vendedor. */
+                        comissoes_vendedores?: {
+                            /** Format: double */
+                            percentual?: number;
+                            vendedor_id?: number;
+                        }[];
                         /**
                          * @description Condição de pagamento em formato texto livre.
                          * @example à vista
@@ -23975,6 +24266,8 @@ export interface operations {
                          * @example 0
                          */
                         condicao_pagamento_id: number;
+                        /** @description Nome do contato do cliente. */
+                        contato_nome?: string;
                         /**
                          * @description ID do vendedor responsável.
                          * @default 0
@@ -24126,6 +24419,8 @@ export interface operations {
                              * @example false
                              */
                             excluido: boolean;
+                            /** @description Identificador (UUID) do conjunto de produtos relacionados por grade. */
+                            grupo_grades?: string | null;
                             /**
                              * Format: double
                              * @description Percentual efetivo de IBS aplicado ao item (alíquota estadual + municipal, já com a redução da regra); null quando o item não tem IBS. Retornado apenas em contas com o recurso Reforma Tributária habilitado.
@@ -24166,11 +24461,17 @@ export interface operations {
                              * @example 2.21
                              */
                             preco_tabela: number;
+                            /** @description ID do produto agregador, quando o item é do tipo grade. */
+                            produto_agregador_id?: number | null;
+                            /** @description Código do produto. */
+                            produto_codigo?: string;
                             /**
                              * @default 0
                              * @example 130
                              */
                             produto_id: number;
+                            /** @description Nome do produto. */
+                            produto_nome?: string;
                             /**
                              * @default 0
                              * @example 10
@@ -24201,6 +24502,8 @@ export interface operations {
                              */
                             valor_icms?: number | null;
                         }[];
+                        /** @description Modalidade de entrega. (ex: Sedex) */
+                        modalidade_entrega_nome?: string;
                         /**
                          * @description Nome do contato principal.
                          * @example João da Silva [exemplo]
@@ -24217,11 +24520,17 @@ export interface operations {
                          * @example Envio após 1 dia útil.
                          */
                         observacoes?: string;
+                        /** @description Identificador da origem do pedido. */
+                        pedido_origem_id?: number | null;
                         /**
                          * Format: double
                          * @description Percentual total de comissão do pedido.
                          */
                         percentual_total_comissao_pedido?: number;
+                        /** @description Indica se há link de pagamento. */
+                        possui_informacao_pagamento?: boolean;
+                        /** @description Previsão de entrega. */
+                        prazo_entrega?: string;
                         /**
                          * @description Código ou link para rastreamento.
                          * @example BB000000000000BR
@@ -24232,6 +24541,10 @@ export interface operations {
                          * @example 987
                          */
                         representada_id?: number;
+                        /** @description Nome fantasia da Representada. */
+                        representada_nome_fantasia?: string;
+                        /** @description Razão Social da Representada. */
+                        representada_razao_social?: string;
                         /**
                          * @description Status do pedido: `0 = Cancelado`, `1 = Orçamento`, `2 = Pedido`
                          * @example 2
@@ -24409,6 +24722,8 @@ export interface operations {
                         moeda?: string;
                         /** @description Informações adicionais registradas sobre o item. */
                         observacoes?: string;
+                        /** @description Preço de venda final do produto. Não pode ser informado junto com `descontos_do_vendedor`, `descontos_de_promocoes` ou `descontos_de_politicas`. */
+                        preco_liquido?: number;
                         /**
                          * @description Preço padrão do produto no momento da venda. Corresponde ao campo `preco_tabela` da entidade `Produto` ou, se houver uma tabela de preço aplicada (`tabela_preco_id` diferente de `null`), representa o valor definido por essa tabela.
                          * @default

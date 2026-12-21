@@ -2,6 +2,42 @@
 
 This project follows [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+All 44 list routes with no path parameter were read from the sandbox on 2026-12-21. In the 16 that
+returned records, and in `/v1/nota_fiscal`, these are the types that didn't match:
+
+- **Changed in the types:** 18 more fields can be `null`. Code that reads one of them as a plain value
+  stops compiling and needs a check.
+  - Customers: `nome_fantasia`, `rua`, and `numero`.
+  - `/v1/configuracoes_icms_st`: `nome_excecao_fiscal`, `valor_pmc`, and `reducao_de_base`.
+  - `/v1/pedidos`: `tipo_pedido_id`, `condicao_pagamento`, `data_criacao`, `valor_decimal` of an extra
+    field, and all eight fields of `endereco_entrega`.
+- Fixed in the types: `itens_variacoes_nomes` of a grid product has the variation names of the account.
+  Before, a read had only `cor` and `tamanho`.
+- Fixed in the types: `/v1/nota_fiscal` returns a list, so `mercos.list("/v1/nota_fiscal")` has a type.
+- Fixed in the types: a list of orders and a read by ID return the same fields, and `mercos.list` and
+  `mercos.request` now have all of them on `/v2/pedidos`. Before, only the `Pedido` type did.
+- Added to the types, because Mercos returns them and some page leaves them out:
+  - Orders: `pedido_origem_id` and `contato_nome`, and `produto_codigo`, `produto_nome`,
+    `grupo_grades`, and `produto_agregador_id` of an item.
+  - Payment conditions and price tables: `representada_id`.
+  - `/v1/campos_extras`: `id`, `excluido`, and `ultima_alteracao` in the read by ID.
+- Fixed in the types: two pages have a space or a tab at the end of a field name, and the types copied
+  it. The names are now `ordem`, of an item in an update of `/v1/variacoes`, and `exibir_para_cliente`,
+  in the list of `/v1/campos_extras`.
+- Fixed in the types of what goes out, which refused the examples of the pages:
+  - An order item takes `preco_liquido`, in a create and in an update.
+  - `/v1/variacoes`: an item in an update takes `id` and `nome`, and its `ordem` is a number.
+  - `/v1/funil/{funil_id}/motivos_de_perda` and `/oportunidades`: an update needs only the `id` and what
+    changes. `/v1/produtos_tabela_preco_em_lote`: a new link needs no `id`.
+  - `condicoes_pagamento_liberadas` is a list of IDs, `excluido` of a customer's extra field is a boolean,
+    and `preco_minimo` is a number in every product body.
+  - `obrigatorio` in a new extra field, and `excluido` in an update of `/v1/faturamento`.
+- The READMEs say that a list with no `changedAfter` leaves out the deleted records on some routes,
+  and how to get them. The first order example has the payment condition that Mercos requires, and the
+  receivables example compiles. An absent value can also come as `null`, which the READMEs denied.
+
 ## 0.7.0 - 2026-12-21
 
 - A `FormData` body goes out as `multipart/form-data`, in the generic methods. Invoices

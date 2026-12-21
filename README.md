@@ -44,6 +44,7 @@ try {
   const { id, numero, itens } = await mercos.pedidos.create({
     cliente_id: 7172892,
     data_emissao: "2024-10-31",
+    condicao_pagamento: "30 dias",
     itens: [{ produto_id: 19176097, quantidade: 20, preco_tabela: 48.6 }],
   });
 } catch (error) {
@@ -139,6 +140,12 @@ As listagens do Mercos são incrementais. O cursor é `alterado_apos`, e o heade
 Para sincronizar de forma incremental, guarde a maior `ultima_alteracao` que você recebeu e
 passe-a em `changedAfter` na próxima execução.
 
+Sem `changedAfter`, o SDK pede tudo desde `2000-01-01 00:00:00`, a data que o Mercos documenta para
+a primeira carga. Com essa data exata, algumas rotas deixam de fora os registros excluídos. Em
+2026-12-21, `/v1/funil` e `/v2/nota_fiscal` deixavam, e produtos, clientes e categorias não. Para
+receber os excluídos também nessas rotas, passe `changedAfter: "2000-01-01 00:00:01"`. Nas outras,
+um registro excluído vem com `excluido: true`, então confira esse campo.
+
 `listPages` faz o mesmo percurso de `list` e entrega um array por requisição, já sem os
 repetidos. Serve para salvar o progresso a cada página.
 
@@ -157,7 +164,7 @@ Todo erro lançado pelo SDK é um `MercosError`. O campo `kind` diz o que aconte
 | `timeout`             | Sem resposta dentro de `timeoutMs`.                           |
 | `unexpected_response` | Resposta fora do contrato, como um 201 sem `MeusPedidosID`.   |
 | `pagination`          | O cursor não avançou.                                         |
-| `config`              | Opções inválidas em `createMercos`.                           |
+| `config`              | Uso inválido do SDK, recusado antes de qualquer requisição.   |
 
 A API devolve `erros` em quatro formatos diferentes conforme a rota. O SDK normaliza todos
 para `fieldErrors: { campo?: string; mensagem: string }[]`.
@@ -230,14 +237,14 @@ Os tipos `paths` e `operations` cobrem as 211 operações documentadas.
 
 ## Outras rotas
 
-Três métodos genéricos alcançam as rotas que não têm recurso com nome. Eles passam pela mesma
+Quatro métodos genéricos alcançam as rotas que não têm recurso com nome. Eles passam pela mesma
 fila, pelas mesmas repetições, pela mesma paginação e pelos mesmos erros dos recursos com nome.
 
 ```ts
 const titulos = mercos.resource("/v1/titulos");
 const titulo = { cliente_id: 7, data_vencimento: "2026-01-31", numero_documento: "A-1", valor: 10.5 };
 const { id } = await titulos.create(titulo);
-await titulos.update(id, { ...titulo, valor: 12 });
+if (id !== undefined) await titulos.update(id, { ...titulo, valor: 12 });
 
 for await (const etapa of mercos.list("/v1/funil/{funil_id}/etapas", { params: { funil_id: 3 } })) {
   console.log(etapa.titulo);
@@ -252,7 +259,8 @@ const { data, headers } = await mercos.request("POST", "/v1/clientes_tabela_prec
   `create` devolve `{ id, data }`, e o `id` é `undefined` nas rotas que não criam um registro
   único, como as de lote.
 - `list(path)` percorre qualquer caminho cujo GET devolve uma lista. Aceita `changedAfter`,
-  `filters` e `params`, para os trechos `{nome}` do caminho.
+  `filters` e `params`, para os trechos `{nome}` do caminho. `listPages(path)` faz o mesmo
+  percurso e entrega um array por requisição.
 - `request(method, path)` faz uma requisição e devolve `status`, `headers` e `data`.
 
 Um caminho documentado aparece no autocompletar, e o esquema dele tipa os parâmetros, o corpo e
@@ -308,9 +316,11 @@ Testado em 2026-09-19 contra `sandbox.mercos.com`, onde a documentação era amb
   preço, quantidade e desconto mostra menos que o total real, então leia o pedido de volta.
 - O `st` do cadastro do produto não entrou no pedido: os itens voltaram com `st: 0`. O motivo é
   desconhecido.
-- Na leitura, um valor ausente vem como `0` ou `""`, não como `null`: `tabela_preco_id: 0`,
-  `transportadora_id: 0`, `observacoes: ""`. O SDK nunca reescreve os dados da resposta, então
-  trate um `0` num campo de ID como ausência.
+- Na leitura, um valor ausente vem como `null`, `0` ou `""`, conforme o campo, e às vezes de mais de
+  um jeito no mesmo campo: `status_custom_id: null`, `transportadora_id: 0`, e `cliente_cnpj` ora
+  `null`, ora `""`. O SDK nunca reescreve os dados da resposta, então trate `null` e `""` como
+  ausência. Um `0` só significa ausência num campo de ID: em estoque, preço ou frete, é zero mesmo.
+  Medido de novo em 2026-12-21.
 - A documentação escreve `alterado_apos` como `2024-04-10T15:45:00`. A maioria das rotas aceita, e
   a `/v1/divisoes` responde 422: ela exige o espaço, `2024-04-10 15:45:00`. Todas as rotas que o
   sandbox tem aceitaram o espaço, então o SDK sempre manda assim, e troca o `T` do seu texto por
@@ -323,7 +333,7 @@ Testado em 2026-09-19 contra `sandbox.mercos.com`, onde a documentação era amb
 - Quantidade fracionada, como 1,5, e item sem `tabela_preco_id` são aceitos.
 - Em 2026-09-20, a lista de pedidos e a leitura por ID devolveram os mesmos 47 campos. Cada
   esquema documentado deixa alguns de fora: a lista não tem `itens`, e a leitura por ID não tem os
-  campos do cliente. O tipo `Pedido` junta os dois.
+  campos do cliente. Os tipos do SDK têm todos, nas duas leituras.
 - Um 401 de token recusado vem como texto puro com `Content-Type: text/html`, e o 429 é checado
   antes da autenticação. Só o 200 de corpo vazio em `/v1/token_auth_status` prova que o token vale.
 - Não há caminho para o status `"1"` (Orçamento) pela API, confirmado pelo suporte do Mercos como

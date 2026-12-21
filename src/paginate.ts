@@ -2,7 +2,10 @@ import { MercosError } from "./errors.ts";
 import type { CallOptions, Http, Query } from "./http.ts";
 import { mercosTimestamp } from "./time.ts";
 
-/** Starting point when the caller wants everything. */
+/**
+ * Starting point when the caller wants everything: the date that Mercos documents for a first load.
+ * Some routes take this exact instant as "no date" and leave out the deleted records.
+ */
 const EPOCH = "2000-01-01 00:00:00";
 const LIMITED_HEADER = "MEUSPEDIDOS_LIMITOU_REGISTROS";
 
@@ -10,6 +13,7 @@ export interface ListOptions extends CallOptions {
   /**
    * Only records changed after this instant. A string is in the time zone that Mercos returns in
    * `ultima_alteracao`, and a `Date` is converted to it. Both go out as "2024-04-10 15:45:00".
+   * Without it, the list has every record, though some routes then leave out the deleted ones.
    */
   changedAfter?: string | Date;
 }

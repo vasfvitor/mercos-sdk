@@ -14,11 +14,17 @@ interface Patches {
   variants: Record<string, string>;
   /** Read-by-ID paths whose page declares, and exemplifies, an array, while the API returns one record. */
   records: { paths: string[]; reason: string };
+  /** Paths whose page declares an object, with no useful example, while the API returns a list. */
+  lists: { paths: string[]; reason: string };
   /** Fields whose declared type is wrong, with the right schema. A dot goes into an object or a list. */
   types: { in: ("reads" | "writes")[]; resource: string; fields: Record<string, Json>; reason: string }[];
+  /** Fields that every read of the resource returns, and that at least one of its pages doesn't declare. */
+  missing: { resource: string; fields: Record<string, Json>; reason: string }[];
+  /** Resources whose reads all return the same record, while each page declares a part of it. */
+  sameRecord: { resources: string[]; reason: string };
   /** By resource: fields that come back as null, though no page says so. */
   nulls: { fields: Record<string, string[]>; reason: string };
-  /** Targeted fixes to the final document, by JSON Pointer. One fact, one entry. */
+  /** Targeted fixes to the final document, by JSON Pointer. One fact, one entry. A null removes the key. */
   set: { pointers: string[]; value: unknown; reason: string }[];
 }
 
@@ -54,10 +60,22 @@ function setPointer(doc: Json, pointer: string, value: unknown): void {
       throw new Error(`Invalid pointer in patches.json: ${pointer}`);
     node = node[key] as Record<string, unknown>;
   }
-  node[keys.at(-1)!] = value;
+  if (value === null) delete node[keys.at(-1)!];
+  else node[keys.at(-1)!] = value;
 }
 
 type Media = { schema?: Json; example?: unknown; examples?: Record<string, Json> };
+
+/** Two pages publish a field name with a space or a tab at the end, which the API doesn't use. */
+function trimNames(node: unknown): void {
+  if (typeof node !== "object" || node === null) return;
+  const schema = node as { properties?: Record<string, Json> };
+  if (schema.properties)
+    schema.properties = Object.fromEntries(
+      Object.entries(schema.properties).map(([name, field]) => [name.trim(), field]),
+    );
+  for (const child of Object.values(node)) trimNames(child);
+}
 
 /** The JSON part of a request body or of a response. */
 function jsonMedia(body: unknown): Media | undefined {
@@ -90,18 +108,23 @@ function fixRecordSchema(path: string, operation: Json): void {
   const examples = [content.example, ...Object.values(content.examples ?? {}).map((e) => e.value)].map(container);
   const lists = examples.includes("list");
   const records = examples.includes("record");
-  let record = (schema.type === "array" ? schema.items : schema) as Json | undefined;
-  if (schema.type === "object" && lists && !records) content.schema = { type: "array", items: schema };
+  const record = (schema.type === "array" ? schema.items : schema) as Json | undefined;
+  if (schema.type === "object" && ((lists && !records) || patches.lists.paths.includes(path)))
+    content.schema = { type: "array", items: schema };
   else if (schema.type === "array" && record && ((records && !lists) || patches.records.paths.includes(path)))
     content.schema = record;
+}
 
-  record = ((content.schema as Json).items ?? content.schema) as Json;
-  const declared = Object.keys((record.properties ?? {}) as Json);
+/** Marks the fields that every record carries as required in what a GET returns. */
+function requireAlwaysPresent(get: Json | undefined): void {
+  const schema = jsonMedia((get?.responses as Json | undefined)?.["200"])?.schema;
+  const record = (schema?.items ?? schema) as Json | undefined;
+  const declared = propertiesOf(record) ?? {};
   const required = new Set([
-    ...((record.required as string[] | undefined) ?? []),
-    ...ALWAYS_PRESENT.filter((key) => declared.includes(key)),
+    ...((record?.required as string[] | undefined) ?? []),
+    ...ALWAYS_PRESENT.filter((key) => key in declared),
   ]);
-  if (required.size > 0) record.required = [...required];
+  if (record && required.size > 0) record.required = [...required];
 }
 
 const SAYS_NULL = new RegExp(
@@ -136,6 +159,11 @@ function propertiesOf(schema: Json | undefined): Properties | undefined {
   return ((schema?.items ?? schema) as Json | undefined)?.properties as Properties | undefined;
 }
 
+/** The schema that a chain of names leads to, through objects and lists. With no name, the schema itself. */
+function schemaAt(schema: Json | undefined, names: string[]): Json | undefined {
+  return names.reduce((parent: Json | undefined, name) => propertiesOf(parent)?.[name], schema);
+}
+
 /**
  * The schemas of a field, one per route of the resource that has it. "reads" is the record as Mercos
  * returns it, after a create or an update too, and "writes" is the body that goes out.
@@ -149,14 +177,45 @@ function fieldsOf(kind: "reads" | "writes", resource: string, name: string): Jso
     const { get, post, put } = item as Record<string, { responses?: Properties; requestBody?: Json } | undefined>;
     const returned = [get?.responses?.["200"], post?.responses?.["201"], put?.responses?.["200"]];
     for (const body of kind === "reads" ? returned : [post?.requestBody, put?.requestBody]) {
-      let field = jsonMedia(body)?.schema;
-      for (const key of name.split(".")) field = propertiesOf(field)?.[key];
+      const field = schemaAt(jsonMedia(body)?.schema, name.split("."));
       if (field) fields.push(field);
     }
   }
   if (fields.length === 0)
     throw new Error(`patches.json lists a field that is in none of the ${kind} of ${resource}: ${name}`);
   return fields;
+}
+
+/** What the GETs of a resource return, one schema per route. A create or an update may return less. */
+function getsOf(resource: string): Json[] {
+  return ROUTES.flatMap((route) => {
+    const get = paths[resource + route]?.get as { responses?: Properties } | undefined;
+    const schema = jsonMedia(get?.responses?.["200"])?.schema;
+    return schema ? [schema] : [];
+  });
+}
+
+/** Declares a field in the GETs of the resource that leave it out. */
+function addMissing(resource: string, name: string, schema: Json): void {
+  const parents = name.split(".");
+  const key = parents.pop()!;
+  let added = false;
+  for (const get of getsOf(resource)) {
+    const properties = propertiesOf(schemaAt(get, parents));
+    if (!properties || properties[key]) continue;
+    properties[key] = structuredClone(schema);
+    added = true;
+  }
+  if (!added) throw new Error(`patches.json adds a field that no GET of ${resource} leaves out: ${name}`);
+}
+
+/** Copies into a record the fields that only the other one declares, at any depth. */
+function fillFrom(record: Json, other: Json): void {
+  const properties = propertiesOf(record);
+  if (!properties) return;
+  for (const [name, field] of Object.entries(propertiesOf(other) ?? {}))
+    if (properties[name]) fillFrom(properties[name], field);
+    else properties[name] = structuredClone(field);
 }
 
 /** Replaces the whole schema of a field except its description. */
@@ -214,6 +273,7 @@ for (const page of readIndex()) {
   if (!existsSync(page.file)) throw new Error(`Page missing from the cache: ${page.file}. Run "pnpm spec:fetch".`);
   const fragment = extractOpenApi(readFileSync(page.file, "utf8"));
   if (!fragment) continue;
+  trimNames(fragment);
 
   for (const [rawPath, item] of Object.entries(fragment.paths as Record<string, Json>)) {
     for (const [method, rawOperation] of Object.entries(item)) {
@@ -252,14 +312,22 @@ for (const page of readIndex()) {
 // The pointers in patches.json name the variant keys, so the fixes go in before the variants fold.
 for (const patch of patches.set) for (const pointer of patch.pointers) setPointer({ paths }, pointer, patch.value);
 
-// A route that has the right type already keeps its example and its default.
+// A route that has the right type already keeps its example and its default. Two lists can still
+// differ in their items, so a list is always replaced.
 for (const { in: kinds, resource, fields } of patches.types)
   for (const kind of kinds)
     for (const [name, schema] of Object.entries(fields))
-      for (const field of fieldsOf(kind, resource, name)) if (field.type !== schema.type) retype(field, schema);
+      for (const field of fieldsOf(kind, resource, name))
+        if (field.type !== schema.type || schema.items) retype(field, schema);
+for (const { resource, fields } of patches.missing)
+  for (const [name, schema] of Object.entries(fields)) addMissing(resource, name, schema);
+for (const resource of patches.sameRecord.resources)
+  for (const record of getsOf(resource)) for (const other of getsOf(resource)) fillFrom(record, other);
 for (const [resource, names] of Object.entries(patches.nulls.fields))
   for (const name of names)
     for (const field of fieldsOf("reads", resource, name)) if (field.type) field.nullable = true;
+// After the patches, because they add some of these fields.
+for (const item of Object.values(paths)) requireAlwaysPresent(item.get as Json | undefined);
 openExtraValues(paths);
 declareNulls(paths);
 

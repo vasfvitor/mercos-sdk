@@ -28,6 +28,10 @@
     ],
     "reason": "The pages declare an array and show an array example, but the sandbox returned a single object for these: the read by integration code on 2026-12-21, the others on 2026-09-19."
   },
+  "lists": {
+    "paths": ["/v1/nota_fiscal"],
+    "reason": "The page declares an object and its example is empty, but the sandbox returned a list on 2026-12-21."
+  },
   "types": [
     {
       "in": ["reads"],
@@ -236,8 +240,124 @@
         }
       },
       "reason": "The pages declare a string and describe a list with these fields. The sandbox took a list with a phone and returned it on 2026-12-21."
+    },
+    {
+      "in": ["reads", "writes"],
+      "resource": "/v1/produtos",
+      "fields": {
+        "produtos_grade.itens_variacoes_nomes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "reason": "The keys are the names that the account gave its variations: the sandbox returned `Cor` and `material` on 2026-12-21, and the examples have `COR` and `tamanho`. The pages declare only `cor` and `tamanho`, and a write requires `cor`."
+    },
+    {
+      "in": ["writes"],
+      "resource": "/v1/campos_extras_cliente",
+      "fields": {
+        "excluido": {
+          "type": "boolean"
+        }
+      },
+      "reason": "The page declares a string, and its example sends a boolean."
+    },
+    {
+      "in": ["writes"],
+      "resource": "/v1/clientes_condicoes_pagamento",
+      "fields": {
+        "condicoes_pagamento_liberadas": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "reason": "The page declares an integer, describes a list of IDs, and shows one in the example."
+    },
+    {
+      "in": ["writes"],
+      "resource": "/v1/variacoes",
+      "fields": {
+        "itens_variacao.ordem": {
+          "type": "integer"
+        }
+      },
+      "reason": "The schema says a string, and the prose of the page says an integer."
+    },
+    {
+      "in": ["writes"],
+      "resource": "/v1/produtos",
+      "fields": {
+        "preco_minimo": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "reason": "The update of a grid product declares a string. The other bodies and the prose say a number."
     }
   ],
+  "missing": [
+    {
+      "resource": "/v2/pedidos",
+      "fields": {
+        "pedido_origem_id": {
+          "type": "integer",
+          "description": "Identificador da origem do pedido."
+        },
+        "contato_nome": {
+          "type": "string",
+          "description": "Nome do contato do cliente."
+        },
+        "itens.produto_codigo": {
+          "type": "string",
+          "description": "Código do produto."
+        },
+        "itens.produto_nome": {
+          "type": "string",
+          "description": "Nome do produto."
+        },
+        "itens.grupo_grades": {
+          "type": "string",
+          "description": "Identificador (UUID) do conjunto de produtos relacionados por grade."
+        },
+        "itens.produto_agregador_id": {
+          "type": "integer",
+          "description": "ID do produto agregador, quando o item é do tipo grade."
+        }
+      },
+      "reason": "The sandbox returned these in every record on 2026-12-21, in the list and in the read by ID, and the prose of the pages describes them. No schema has them."
+    },
+    {
+      "resource": "/v1/condicoes_pagamento",
+      "fields": {
+        "representada_id": {
+          "type": "integer",
+          "description": "ID da representada."
+        }
+      },
+      "reason": "The sandbox returned it in every record on 2026-12-21, and in the read by ID. The pages leave it out."
+    },
+    {
+      "resource": "/v1/tabelas_preco",
+      "fields": {
+        "representada_id": {
+          "type": "integer",
+          "description": "ID da representada."
+        }
+      },
+      "reason": "The sandbox returned it in every record on 2026-12-21, and in the read by ID. The pages leave it out."
+    }
+  ],
+  "sameRecord": {
+    "resources": ["/v2/pedidos", "/v1/campos_extras"],
+    "reason": "The sandbox returned the same fields from the list and from the read by ID: orders on 2026-09-20, extra fields on 2026-12-21. Each page declares only some of them."
+  },
   "nulls": {
     "fields": {
       "/v1/produtos": [
@@ -274,13 +394,31 @@
         "endereco_entrega.complemento",
         "endereco_entrega.bairro",
         "endereco_entrega.cidade",
-        "endereco_entrega.estado"
+        "endereco_entrega.estado",
+        "pedido_origem_id",
+        "itens.grupo_grades",
+        "itens.produto_agregador_id"
       ],
-      "/v1/clientes": ["cnpj"],
+      "/v1/clientes": ["cnpj", "nome_fantasia", "rua", "numero"],
       "/v1/tabelas_preco": ["acrescimo", "desconto"],
       "/v1/condicoes_pagamento": ["valor_minimo"],
       "/v1/transportadoras": ["estado"],
-      "/v2/nota_fiscal": ["pedido_id", "link_pdf"]
+      "/v2/nota_fiscal": ["pedido_id", "link_pdf"],
+      "/v1/configuracoes_icms_st": ["nome_excecao_fiscal", "valor_pmc", "reducao_de_base"],
+      "/v1/pedidos": [
+        "tipo_pedido_id",
+        "condicao_pagamento",
+        "data_criacao",
+        "extras.valor_decimal",
+        "endereco_entrega.id",
+        "endereco_entrega.cep",
+        "endereco_entrega.endereco",
+        "endereco_entrega.numero",
+        "endereco_entrega.complemento",
+        "endereco_entrega.bairro",
+        "endereco_entrega.cidade",
+        "endereco_entrega.estado"
+      ]
     },
     "reason": "The sandbox returned null in each of these on 2026-12-21. The pages declare a plain type and say nothing about null."
   },
@@ -386,6 +524,73 @@
         "description": "ID do item do pedido. Com ele o item existente é alterado. Sem ele um item novo é incluído."
       },
       "reason": "The field table of the orders page says that the item `id` goes only in a PUT, to update an existing item. The schema of the PUT leaves it out. The sandbox showed on 2026-09-21 that an item with no `id` is added, even when the product is already in the order."
+    },
+    {
+      "pointers": [
+        "/paths/~1v2~1pedidos/post/requestBody/content/application~1json/schema/properties/itens/items/properties/preco_liquido",
+        "/paths/~1v2~1pedidos#grade/post/requestBody/content/application~1json/schema/properties/itens/items/properties/preco_liquido",
+        "/paths/~1v2~1pedidos~1{id}/put/requestBody/content/application~1json/schema/properties/itens/items/properties/preco_liquido",
+        "/paths/~1v2~1pedidos~1{id}#grade/put/requestBody/content/application~1json/schema/properties/itens/items/properties/preco_liquido",
+        "/paths/~1v2~1pedidos~1integracao~1{id}/put/requestBody/content/application~1json/schema/properties/itens/items/properties/preco_liquido"
+      ],
+      "value": {
+        "type": "number",
+        "description": "Preço de venda final do produto. Não pode ser informado junto com `descontos_do_vendedor`, `descontos_de_promocoes` ou `descontos_de_politicas`."
+      },
+      "reason": "The prose of the page documents it for a create and an update, and the example of the create sends it. The schemas leave it out."
+    },
+    {
+      "pointers": [
+        "/paths/~1v1~1campos_extras/post/requestBody/content/application~1json/schema/properties/obrigatorio"
+      ],
+      "value": {
+        "type": "boolean"
+      },
+      "reason": "The example sends it, and the schema leaves it out."
+    },
+    {
+      "pointers": [
+        "/paths/~1v1~1faturamento~1{id}/put/requestBody/content/application~1json/schema/properties/excluido"
+      ],
+      "value": {
+        "type": "boolean"
+      },
+      "reason": "The example sends it, and the schema leaves it out."
+    },
+    {
+      "pointers": [
+        "/paths/~1v1~1variacoes~1{id}/put/requestBody/content/application~1json/schema/properties/itens_variacao/items/properties/id"
+      ],
+      "value": {
+        "type": "integer",
+        "description": "Identificador único do item de variação."
+      },
+      "reason": "The example changes an item by its ID, and the schema leaves the ID out."
+    },
+    {
+      "pointers": [
+        "/paths/~1v1~1variacoes~1{id}/put/requestBody/content/application~1json/schema/properties/itens_variacao/items/properties/nome"
+      ],
+      "value": {
+        "type": "string",
+        "description": "Nome do item de variação."
+      },
+      "reason": "The example adds an item by its name, and the schema leaves the name out."
+    },
+    {
+      "pointers": [
+        "/paths/~1v1~1funil~1{funil_id}~1motivos_de_perda/post/requestBody/content/application~1json/schema/items/required",
+        "/paths/~1v1~1funil~1{funil_id}~1oportunidades/post/requestBody/content/application~1json/schema/items/required"
+      ],
+      "value": null,
+      "reason": "The same body creates and updates records. The example updates one with only its ID and the fields that change."
+    },
+    {
+      "pointers": [
+        "/paths/~1v1~1produtos_tabela_preco_em_lote/post/requestBody/content/application~1json/schema/items/required"
+      ],
+      "value": ["tabela_id", "preco", "produto_id"],
+      "reason": "The example creates a link with no ID. The schema requires the ID, which a new link doesn't have."
     }
   ]
 }

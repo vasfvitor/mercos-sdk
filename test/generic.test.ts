@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { collect, type ItemOf, type UpdateOf } from "../src/index.ts";
+import { collect, type InputOf, type ItemOf, type PedidoItemInput, type UpdateOf } from "../src/index.ts";
 import { fake, LIMITED, rejectsWith, THROTTLED, trackConcurrency } from "./helpers.ts";
 
 const TITULO = { cliente_id: 7, data_vencimento: "2026-01-31", numero_documento: "A-1", valor: 10.5 };
@@ -159,7 +159,7 @@ export async function typeChecks() {
   mercos.list("/v1/produtos", { filters: { excluido: false, representada_id: 1 } });
   mercos.produtos.list({ filters: { excluido: false, representada_id: 1 } });
   for await (const pedido of mercos.pedidos.list({ filters: { representada_id: 1 } })) {
-    // The list schema has the customer fields, and the read-by-ID schema has the items.
+    // The list page has the customer fields, and the read-by-ID page has the items.
     const merged: [string | undefined, number] = [pedido.cliente_razao_social, pedido.itens?.length ?? 0];
     return merged;
   }
@@ -182,7 +182,7 @@ export async function typeChecks() {
   is<string | undefined>(pedido.cliente_cnpj);
   // @ts-expect-error: a field inside an object.
   is<string | undefined>(pedido.endereco_entrega?.cep);
-  const { unidade, exibir_no_b2b, peso_dimensoes_unitario } = await mercos.produtos.get(1);
+  const { unidade, exibir_no_b2b, peso_dimensoes_unitario, produtos_grade } = await mercos.produtos.get(1);
   // @ts-expect-error: a product with no unit.
   is<string | undefined>(unidade);
   // The sandbox returned these with another type than the pages declare.
@@ -198,6 +198,29 @@ export async function typeChecks() {
   is<number | undefined>((await mercos.categorias.get(1)).categoria_pai_id);
   const { telefones } = await mercos.transportadoras.get(1);
   is<string | undefined>(telefones?.[0]?.numero);
+  // The pages leave these out, or declare an object where a list comes back.
+  is<string | undefined>(pedido.itens?.[0]?.produto_nome);
+  is<number | undefined>((await mercos.condicoesPagamento.get(1)).representada_id);
+  is<number | undefined>((await collect(mercos.list("/v1/nota_fiscal")))[0]?.empresa_id);
+  // The account names its variations, so any name goes, and none is certain to be there.
+  for (const variacao of produtos_grade?.[0]?.itens_variacoes_nomes ?? []) {
+    is<string | undefined>(variacao.Material);
+    // @ts-expect-error: a variation that this account may not have.
+    is<string>(variacao.cor);
+  }
+  // Only the page of the read by ID declares these two, and the list returns them in every order.
+  const [listado] = await collect(mercos.list("/v2/pedidos"));
+  if (listado) is<[string, number | undefined]>([listado.ultima_alteracao, listado.itens?.length]);
+  // The examples of the pages, which their own schemas refused.
+  const itens_variacao = [
+    { nome: "Verde", ordem: 1 },
+    { id: 357, excluido: true },
+  ];
+  is<UpdateOf<"/v1/variacoes">>({ nome: "Cor", itens_variacao });
+  is<PedidoItemInput>({ produto_id: 7, quantidade: 1, preco_tabela: 10, preco_liquido: 9 });
+  const motivos = [{ nome: "Novo Motivo" }, { id: 101, excluido: true }];
+  await mercos.request("POST", "/v1/funil/{funil_id}/motivos_de_perda", { params: { funil_id: 3 }, body: motivos });
+  is<InputOf<"/v1/produtos_tabela_preco_em_lote">>([{ tabela_id: 64, preco: 21, produto_id: 1332 }]);
   // What was read goes back in a write.
   await mercos.produtos.update(1, { nome: "Caixa", preco_tabela: 10, exibir_no_b2b, peso_dimensoes_unitario });
   await mercos.request("PUT", "/v1/transportadoras/{id}", { params: { id: 1 }, body: { nome: "Rápida", telefones } });

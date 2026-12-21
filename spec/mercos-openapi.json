@@ -1149,7 +1149,7 @@
                         "type": "string",
                         "description": "Formatação do valor numérico: ``\"0\"`` Sem formatação, ``\"1\"`` R$ (monetário), ``\"2\"`` %."
                       },
-                      "exibir_para_cliente\t": {
+                      "exibir_para_cliente": {
                         "type": "boolean",
                         "description": "Define se o campo será visível para o cliente na visualização do pedido."
                       },
@@ -1468,6 +1468,9 @@
                       "type": "object"
                     },
                     "description": "Lista de itens disponíveis."
+                  },
+                  "obrigatorio": {
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -2071,8 +2074,8 @@
                     "description": "Indica se o valor preenchido para o campo será exibido no ecommerce."
                   },
                   "excluido": {
-                    "type": "string",
-                    "description": "Indica se o campo está excluído."
+                    "description": "Indica se o campo está excluído.",
+                    "type": "boolean"
                   },
                   "lista_multipla": {
                     "type": "boolean",
@@ -2184,11 +2187,26 @@
                         "type": "object",
                         "properties": {}
                       }
+                    },
+                    "id": {
+                      "type": "integer",
+                      "description": "Identificador único do campo extra."
+                    },
+                    "ultima_alteracao": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Data e hora da última modificação do campo."
+                    },
+                    "excluido": {
+                      "type": "boolean",
+                      "description": "Indica se o campo extra foi excluído."
                     }
                   },
                   "required": [
                     "nome",
-                    "tipo"
+                    "tipo",
+                    "id",
+                    "ultima_alteracao"
                   ]
                 }
               }
@@ -3145,7 +3163,8 @@
                       },
                       "nome_fantasia": {
                         "type": "string",
-                        "description": "Nome fantasia (pessoa jurídica) / Apelido (pessoa física)."
+                        "description": "Nome fantasia (pessoa jurídica) / Apelido (pessoa física).",
+                        "nullable": true
                       },
                       "tipo": {
                         "type": "string",
@@ -3171,11 +3190,13 @@
                       },
                       "rua": {
                         "type": "string",
-                        "description": "Rua do endereço do cliente."
+                        "description": "Rua do endereço do cliente.",
+                        "nullable": true
                       },
                       "numero": {
                         "type": "string",
-                        "description": "Número do endereço do cliente."
+                        "description": "Número do endereço do cliente.",
+                        "nullable": true
                       },
                       "complemento": {
                         "type": "string",
@@ -4311,8 +4332,11 @@
                     "description": "Identificador único do Cliente do Mercos."
                   },
                   "condicoes_pagamento_liberadas": {
-                    "type": "integer",
-                    "description": "Lista com os identificadores das condições de pagamento que estarão disponíveis para o cliente."
+                    "description": "Lista com os identificadores das condições de pagamento que estarão disponíveis para o cliente.",
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
                   },
                   "representada_id": {
                     "type": "integer",
@@ -5052,7 +5076,8 @@
                     "nome_fantasia": {
                       "type": "string",
                       "example": "Zé Store",
-                      "description": "Nome fantasia (pessoa jurídica) / Apelido (pessoa física)."
+                      "description": "Nome fantasia (pessoa jurídica) / Apelido (pessoa física).",
+                      "nullable": true
                     },
                     "tipo": {
                       "type": "string",
@@ -5083,12 +5108,14 @@
                     "rua": {
                       "type": "string",
                       "example": "Rua Abdon Batista",
-                      "description": "Rua do endereço do cliente."
+                      "description": "Rua do endereço do cliente.",
+                      "nullable": true
                     },
                     "numero": {
                       "type": "string",
                       "example": "121",
-                      "description": "Número do endereço do cliente."
+                      "description": "Número do endereço do cliente.",
+                      "nullable": true
                     },
                     "complemento": {
                       "type": "string",
@@ -6044,7 +6071,8 @@
                     "nome_fantasia": {
                       "type": "string",
                       "example": "Zé Store",
-                      "description": "Nome fantasia (pessoa jurídica) / Apelido (pessoa física)."
+                      "description": "Nome fantasia (pessoa jurídica) / Apelido (pessoa física).",
+                      "nullable": true
                     },
                     "tipo": {
                       "type": "string",
@@ -6075,12 +6103,14 @@
                     "rua": {
                       "type": "string",
                       "example": "Rua Abdon Batista",
-                      "description": "Rua do endereço do cliente."
+                      "description": "Rua do endereço do cliente.",
+                      "nullable": true
                     },
                     "numero": {
                       "type": "string",
                       "example": "121",
-                      "description": "Número do endereço do cliente."
+                      "description": "Número do endereço do cliente.",
+                      "nullable": true
                     },
                     "complemento": {
                       "type": "string",
@@ -8842,6 +8872,10 @@
                         "type": "integer",
                         "description": "Identificador da divisão dona do registro. Presente apenas nas contas de indústria com divisões; nas demais contas, o campo se chama `representada_id`.",
                         "example": 987
+                      },
+                      "representada_id": {
+                        "type": "integer",
+                        "description": "ID da representada."
                       }
                     },
                     "required": [
@@ -9198,6 +9232,10 @@
                       "type": "integer",
                       "description": "Identificador da divisão dona do registro. Presente apenas nas contas de indústria com divisões; nas demais contas, o campo se chama `representada_id`.",
                       "example": 987
+                    },
+                    "representada_id": {
+                      "type": "integer",
+                      "description": "ID da representada."
                     }
                   },
                   "required": [
@@ -14853,7 +14891,8 @@
                       },
                       "nome_excecao_fiscal": {
                         "type": "string",
-                        "description": "Exceção fiscal que identifica os clientes aos quais a configuração se aplica. Ex: `\"SIMPLES\"`."
+                        "description": "Exceção fiscal que identifica os clientes aos quais a configuração se aplica. Ex: `\"SIMPLES\"`.",
+                        "nullable": true
                       },
                       "estado_destino": {
                         "type": "string",
@@ -14875,7 +14914,8 @@
                         "example": 80.5,
                         "default": 0,
                         "format": "double",
-                        "description": "Base de cálculo do ICMS-ST para o tipo `\"PMC\"`. Deve considerar reduções ou outros fatores já aplicados."
+                        "description": "Base de cálculo do ICMS-ST para o tipo `\"PMC\"`. Deve considerar reduções ou outros fatores já aplicados.",
+                        "nullable": true
                       },
                       "icms_credito": {
                         "type": "number",
@@ -14898,7 +14938,8 @@
                       "reducao_de_base": {
                         "type": "number",
                         "format": "double",
-                        "description": "Percentual de redução da base de cálculo, aplicável apenas quando tipo_st for `\"MVA\"`. Valor padrão: 0 se não informado."
+                        "description": "Percentual de redução da base de cálculo, aplicável apenas quando tipo_st for `\"MVA\"`. Valor padrão: 0 se não informado.",
+                        "nullable": true
                       },
                       "excluido": {
                         "type": "boolean",
@@ -15315,7 +15356,8 @@
                     },
                     "nome_excecao_fiscal": {
                       "type": "string",
-                      "description": "Exceção fiscal que identifica os clientes aos quais a configuração se aplica. Ex: `\"SIMPLES\"`."
+                      "description": "Exceção fiscal que identifica os clientes aos quais a configuração se aplica. Ex: `\"SIMPLES\"`.",
+                      "nullable": true
                     },
                     "estado_destino": {
                       "type": "string",
@@ -15337,7 +15379,8 @@
                       "example": 80.5,
                       "default": 0,
                       "format": "double",
-                      "description": "Base de cálculo do ICMS-ST para o tipo `\"PMC\"`. Deve considerar reduções ou outros fatores já aplicados."
+                      "description": "Base de cálculo do ICMS-ST para o tipo `\"PMC\"`. Deve considerar reduções ou outros fatores já aplicados.",
+                      "nullable": true
                     },
                     "icms_credito": {
                       "type": "number",
@@ -15360,7 +15403,8 @@
                     "reducao_de_base": {
                       "type": "number",
                       "format": "double",
-                      "description": "Percentual de redução da base de cálculo, aplicável apenas quando tipo_st for `\"MVA\"`. Valor padrão: 0 se não informado."
+                      "description": "Percentual de redução da base de cálculo, aplicável apenas quando tipo_st for `\"MVA\"`. Valor padrão: 0 se não informado.",
+                      "nullable": true
                     },
                     "excluido": {
                       "type": "boolean",
@@ -22683,6 +22727,9 @@
                         "quantidade"
                       ]
                     }
+                  },
+                  "excluido": {
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -23971,10 +24018,7 @@
                       "type": "boolean",
                       "description": "Indica se o motivo de perda deve ser excluído."
                     }
-                  },
-                  "required": [
-                    "nome"
-                  ]
+                  }
                 }
               }
             }
@@ -24477,12 +24521,7 @@
                       "type": "string",
                       "description": "Código da oportunidade no sistema que está integrando ao Mercos (até 60 caracteres). Quando informado, deve ser único por empresa entre as oportunidades não excluídas."
                     }
-                  },
-                  "required": [
-                    "fase_id",
-                    "cliente_id",
-                    "colaborador_id"
-                  ]
+                  }
                 }
               }
             }
@@ -26261,92 +26300,95 @@
                   }
                 },
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "integer",
-                      "example": 3,
-                      "default": 0,
-                      "description": "Identificador único."
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "example": 3,
+                        "default": 0,
+                        "description": "Identificador único."
+                      },
+                      "empresa_id": {
+                        "type": "integer",
+                        "example": 1,
+                        "default": 0,
+                        "description": "Identificador único da empresa."
+                      },
+                      "valor": {
+                        "type": "number",
+                        "example": 50.02,
+                        "default": 0,
+                        "description": "Valor da nota fiscal. Ex: `9999999.99`"
+                      },
+                      "numero": {
+                        "type": "string",
+                        "example": "987654321",
+                        "description": "Número da nota fiscal. Ex: `\"123456789\"` (9 posições)"
+                      },
+                      "link_pdf": {
+                        "type": "string",
+                        "example": "https://armazenamento.com/arquivo2.pdf/",
+                        "description": "Link do arquivo PDF."
+                      },
+                      "ultima_alteracao": {
+                        "type": "string",
+                        "example": "2016-03-25",
+                        "format": "date",
+                        "description": "Data da última alteração da nota fiscal. Ex: `2023-07-12`."
+                      },
+                      "pedido_id": {
+                        "type": "integer",
+                        "example": 12,
+                        "default": 0,
+                        "description": "ID do pedido associado à nota fiscal."
+                      },
+                      "cliente_id": {
+                        "type": "integer",
+                        "example": 11,
+                        "default": 0,
+                        "description": "ID do cliente associado à nota fiscal."
+                      },
+                      "excluido": {
+                        "type": "boolean",
+                        "example": false,
+                        "default": true,
+                        "description": "Indica que a nota fiscal está excluída."
+                      },
+                      "serie": {
+                        "type": "string",
+                        "example": "031",
+                        "description": "Série da nota fiscal. Ex: `\"001\"` (3 posições)"
+                      },
+                      "link_xml": {
+                        "type": "string",
+                        "example": "https://armazenamento.com/arquivo2.xml/",
+                        "description": "Link do arquivo XML em base 64."
+                      },
+                      "data_criacao": {
+                        "type": "string",
+                        "example": "2023-02-16",
+                        "format": "date",
+                        "description": "Data da criação da nota fiscal no Mercos. Ex: `2023-07-12`"
+                      },
+                      "data_emissao": {
+                        "type": "string",
+                        "example": "2023-02-16",
+                        "format": "date",
+                        "description": "Data de emissão da nota fiscal. Ex: `2023-07-12`"
+                      },
+                      "chave_acesso": {
+                        "type": "string",
+                        "example": "22222111111111111111111111111111111111111111",
+                        "description": "Chave de acesso da nota fiscal. Ex: `11111111111111111111111111111111111111111111` (44 posições)"
+                      }
                     },
-                    "empresa_id": {
-                      "type": "integer",
-                      "example": 1,
-                      "default": 0,
-                      "description": "Identificador único da empresa."
-                    },
-                    "valor": {
-                      "type": "number",
-                      "example": 50.02,
-                      "default": 0,
-                      "description": "Valor da nota fiscal. Ex: `9999999.99`"
-                    },
-                    "numero": {
-                      "type": "string",
-                      "example": "987654321",
-                      "description": "Número da nota fiscal. Ex: `\"123456789\"` (9 posições)"
-                    },
-                    "link_pdf": {
-                      "type": "string",
-                      "example": "https://armazenamento.com/arquivo2.pdf/",
-                      "description": "Link do arquivo PDF."
-                    },
-                    "ultima_alteracao": {
-                      "type": "string",
-                      "example": "2016-03-25",
-                      "format": "date",
-                      "description": "Data da última alteração da nota fiscal. Ex: `2023-07-12`."
-                    },
-                    "pedido_id": {
-                      "type": "integer",
-                      "example": 12,
-                      "default": 0,
-                      "description": "ID do pedido associado à nota fiscal."
-                    },
-                    "cliente_id": {
-                      "type": "integer",
-                      "example": 11,
-                      "default": 0,
-                      "description": "ID do cliente associado à nota fiscal."
-                    },
-                    "excluido": {
-                      "type": "boolean",
-                      "example": false,
-                      "default": true,
-                      "description": "Indica que a nota fiscal está excluída."
-                    },
-                    "serie": {
-                      "type": "string",
-                      "example": "031",
-                      "description": "Série da nota fiscal. Ex: `\"001\"` (3 posições)"
-                    },
-                    "link_xml": {
-                      "type": "string",
-                      "example": "https://armazenamento.com/arquivo2.xml/",
-                      "description": "Link do arquivo XML em base 64."
-                    },
-                    "data_criacao": {
-                      "type": "string",
-                      "example": "2023-02-16",
-                      "format": "date",
-                      "description": "Data da criação da nota fiscal no Mercos. Ex: `2023-07-12`"
-                    },
-                    "data_emissao": {
-                      "type": "string",
-                      "example": "2023-02-16",
-                      "format": "date",
-                      "description": "Data de emissão da nota fiscal. Ex: `2023-07-12`"
-                    },
-                    "chave_acesso": {
-                      "type": "string",
-                      "example": "22222111111111111111111111111111111111111111",
-                      "description": "Chave de acesso da nota fiscal. Ex: `11111111111111111111111111111111111111111111` (44 posições)"
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "ultima_alteracao"
-                  ]
+                    "required": [
+                      "id",
+                      "ultima_alteracao"
+                    ]
+                  }
                 }
               }
             }
@@ -27541,7 +27583,8 @@
                       "condicao_pagamento": {
                         "type": "string",
                         "example": "à vista",
-                        "description": "Condição de pagamento em formato texto livre. Usado apenas caso você não integre a entidade Condições de Pagamento."
+                        "description": "Condição de pagamento em formato texto livre. Usado apenas caso você não integre a entidade Condições de Pagamento.",
+                        "nullable": true
                       },
                       "forma_pagamento_id": {
                         "type": "integer",
@@ -27559,7 +27602,8 @@
                         "type": "integer",
                         "example": 99,
                         "default": 0,
-                        "description": "Identificador único do tipo de pedido. Usado apenas caso você integre a entidade Tipo de Pedido."
+                        "description": "Identificador único do tipo de pedido. Usado apenas caso você integre a entidade Tipo de Pedido.",
+                        "nullable": true
                       },
                       "nome_contato": {
                         "type": "string",
@@ -27742,7 +27786,8 @@
                       "data_criacao": {
                         "type": "string",
                         "example": "2017-02-20 08:19:45",
-                        "description": "Data de criação do pedido, só será preenchida se for informada. Pode ser diferente da `data_emissao` pois um pedido pode ter sido criado ontem e emitido apenas hoje."
+                        "description": "Data de criação do pedido, só será preenchida se for informada. Pode ser diferente da `data_emissao` pois um pedido pode ter sido criado ontem e emitido apenas hoje.",
+                        "nullable": true
                       },
                       "ultima_alteracao": {
                         "type": "string",
@@ -27799,7 +27844,8 @@
                               "type": "integer",
                               "example": 15,
                               "default": 0,
-                              "description": "Retorna um Double se o campo for do tipo numérico."
+                              "description": "Retorna um Double se o campo for do tipo numérico.",
+                              "nullable": true
                             }
                           }
                         }
@@ -27811,42 +27857,50 @@
                             "type": "integer",
                             "example": 5,
                             "default": 0,
-                            "description": "Identificador único do endereço. Este identificador é o mesmo de endereço adicional de cliente."
+                            "description": "Identificador único do endereço. Este identificador é o mesmo de endereço adicional de cliente.",
+                            "nullable": true
                           },
                           "endereco": {
                             "type": "string",
                             "example": "Rolf Wiest",
-                            "description": "Endereço ou rua."
+                            "description": "Endereço ou rua.",
+                            "nullable": true
                           },
                           "numero": {
                             "type": "string",
                             "example": "277",
-                            "description": "Número do local."
+                            "description": "Número do local.",
+                            "nullable": true
                           },
                           "complemento": {
                             "type": "string",
                             "example": "Avenida",
-                            "description": "Complementos do endereço."
+                            "description": "Complementos do endereço.",
+                            "nullable": true
                           },
                           "bairro": {
                             "type": "string",
                             "example": "Bom Retiro",
-                            "description": "Bairro do endereço."
+                            "description": "Bairro do endereço.",
+                            "nullable": true
                           },
                           "cidade": {
                             "type": "string",
                             "example": "Joinville",
-                            "description": "Cidade do endereço."
+                            "description": "Cidade do endereço.",
+                            "nullable": true
                           },
                           "estado": {
                             "type": "string",
                             "example": "SC",
-                            "description": "Estado da cidade."
+                            "description": "Estado da cidade.",
+                            "nullable": true
                           },
                           "cep": {
                             "type": "string",
                             "example": "89223005",
-                            "description": "CEP da localização do endereço."
+                            "description": "CEP da localização do endereço.",
+                            "nullable": true
                           }
                         }
                       },
@@ -31113,17 +31167,12 @@
                               }
                             },
                             "itens_variacoes_nomes": {
-                              "type": "array",
                               "description": "Lista de dicionários, onde é apresentado o nome das variações e dos itens de variação que devem ser vinculadas ao produto grade.",
+                              "type": "array",
                               "items": {
                                 "type": "object",
-                                "properties": {
-                                  "cor": {
-                                    "type": "string"
-                                  },
-                                  "tamanho": {
-                                    "type": "string"
-                                  }
+                                "additionalProperties": {
+                                  "type": "string"
                                 }
                               }
                             },
@@ -31978,20 +32027,13 @@
                               }
                             },
                             "itens_variacoes_nomes": {
-                              "type": "array",
                               "description": "Lista de dicionários em que são apresentados os nomes das variações e dos itens de variação que devem ser vinculados ao produto grade. Não deve ser enviada junto com itens_variacoes_ids no mesmo produto grade.",
+                              "type": "array",
                               "items": {
                                 "type": "object",
-                                "properties": {
-                                  "cor": {
-                                    "type": "string",
-                                    "description": "Nome do item de variação associado à variação cor.",
-                                    "default": "Preto"
-                                  }
-                                },
-                                "required": [
-                                  "cor"
-                                ]
+                                "additionalProperties": {
+                                  "type": "string"
+                                }
                               }
                             },
                             "exibir_no_b2b": {
@@ -32938,7 +32980,6 @@
                     }
                   },
                   "required": [
-                    "id",
                     "tabela_id",
                     "preco",
                     "produto_id"
@@ -33442,18 +33483,13 @@
                             }
                           },
                           "itens_variacoes_nomes": {
-                            "type": "array",
                             "description": "Lista de dicionários, onde é apresentado o nome das variações e dos itens de variação que devem ser vinculadas ao produto grade.",
+                            "type": "array",
                             "items": {
-                              "properties": {
-                                "cor": {
-                                  "type": "string"
-                                },
-                                "tamanho": {
-                                  "type": "string"
-                                }
-                              },
-                              "type": "object"
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "string"
+                              }
                             }
                           },
                           "ativo": {
@@ -34119,8 +34155,9 @@
                         "default": "250"
                       },
                       "preco_minimo": {
-                        "type": "string",
-                        "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro)."
+                        "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro).",
+                        "type": "number",
+                        "format": "double"
                       },
                       "moeda": {
                         "type": "string",
@@ -34225,16 +34262,12 @@
                               }
                             },
                             "itens_variacoes_nomes": {
-                              "type": "array",
                               "description": "Lista de dicionários em que são apresentados os nomes das variações e dos itens de variação que devem ser vinculados ao produto grade. Não deve ser enviada junto com itens_variacoes_ids no mesmo produto grade.",
+                              "type": "array",
                               "items": {
                                 "type": "object",
-                                "properties": {
-                                  "cor": {
-                                    "type": "string",
-                                    "description": "Nome do item de variação associado à variação cor.",
-                                    "default": "Preto"
-                                  }
+                                "additionalProperties": {
+                                  "type": "string"
                                 }
                               }
                             },
@@ -34700,18 +34733,13 @@
                             }
                           },
                           "itens_variacoes_nomes": {
-                            "type": "array",
                             "description": "Lista de dicionários, onde é apresentado o nome das variações e dos itens de variação que devem ser vinculadas ao produto grade.",
+                            "type": "array",
                             "items": {
-                              "properties": {
-                                "cor": {
-                                  "type": "string"
-                                },
-                                "tamanho": {
-                                  "type": "string"
-                                }
-                              },
-                              "type": "object"
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "string"
+                              }
                             }
                           },
                           "ativo": {
@@ -38245,6 +38273,10 @@
                         "type": "integer",
                         "description": "Identificador da divisão dona do registro. Presente apenas nas contas de indústria com divisões; nas demais contas, o campo se chama `representada_id`.",
                         "example": 987
+                      },
+                      "representada_id": {
+                        "type": "integer",
+                        "description": "ID da representada."
                       }
                     },
                     "required": [
@@ -38576,6 +38608,10 @@
                       "type": "integer",
                       "description": "Identificador da divisão dona do registro. Presente apenas nas contas de indústria com divisões; nas demais contas, o campo se chama `representada_id`.",
                       "example": 987
+                    },
+                    "representada_id": {
+                      "type": "integer",
+                      "description": "ID da representada."
                     }
                   },
                   "required": [
@@ -43162,9 +43198,9 @@
                     "items": {
                       "type": "object",
                       "properties": {
-                        "ordem ": {
-                          "type": "string",
-                          "description": "Ordem do Item de Variação."
+                        "ordem": {
+                          "description": "Ordem do Item de Variação.",
+                          "type": "integer"
                         },
                         "excluido": {
                           "type": "boolean",
@@ -43181,6 +43217,14 @@
                         "imagem_base64": {
                           "type": "string",
                           "description": "Imagem do Item de Variação em base64."
+                        },
+                        "id": {
+                          "type": "integer",
+                          "description": "Identificador único do item de variação."
+                        },
+                        "nome": {
+                          "type": "string",
+                          "description": "Nome do item de variação."
                         }
                       }
                     },
@@ -44690,7 +44734,47 @@
                       "extras": {
                         "type": "array",
                         "items": {
-                          "properties": {},
+                          "properties": {
+                            "valor_data": {
+                              "type": "string",
+                              "example": "2001-01-01"
+                            },
+                            "valor_lista": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {}
+                              }
+                            },
+                            "tipo": {
+                              "type": "string",
+                              "example": "2"
+                            },
+                            "nome": {
+                              "type": "string",
+                              "example": "Valor de frete"
+                            },
+                            "valor_texto": {
+                              "type": "string",
+                              "example": ""
+                            },
+                            "campo_extra_id": {
+                              "type": "integer",
+                              "example": 1,
+                              "default": 0
+                            },
+                            "valor": {},
+                            "valor_hora": {
+                              "type": "string",
+                              "example": ""
+                            },
+                            "valor_decimal": {
+                              "type": "integer",
+                              "example": 15,
+                              "default": 0,
+                              "nullable": true
+                            }
+                          },
                           "type": "object"
                         },
                         "description": "Lista com os campos extras do pedido."
@@ -44732,10 +44816,230 @@
                             "nullable": true
                           }
                         }
+                      },
+                      "pedido_origem_id": {
+                        "type": "integer",
+                        "description": "Identificador da origem do pedido.",
+                        "nullable": true
+                      },
+                      "contato_nome": {
+                        "type": "string",
+                        "description": "Nome do contato do cliente."
+                      },
+                      "itens": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "tipo_ipi": {
+                              "type": "string",
+                              "example": "P"
+                            },
+                            "quantidade": {
+                              "type": "integer",
+                              "example": 10,
+                              "default": 0
+                            },
+                            "preco_tabela": {
+                              "type": "number",
+                              "example": 2.21,
+                              "default": 0
+                            },
+                            "tabela_preco_id": {
+                              "type": "integer",
+                              "example": 0,
+                              "default": 0
+                            },
+                            "ipi": {
+                              "type": "integer",
+                              "example": 0,
+                              "default": 0
+                            },
+                            "observacoes": {
+                              "type": "string",
+                              "example": "Favor enviar em fardos fechados, o cliente tem esse requisito."
+                            },
+                            "st": {
+                              "type": "integer",
+                              "example": 0,
+                              "default": 0
+                            },
+                            "is": {
+                              "type": "number",
+                              "format": "double",
+                              "nullable": true,
+                              "example": 20,
+                              "description": "Percentual efetivo de IS (Imposto Seletivo) aplicado ao item; null quando o item não tem IS. Retornado apenas em contas com o recurso Reforma Tributária habilitado."
+                            },
+                            "cbs": {
+                              "type": "number",
+                              "format": "double",
+                              "nullable": true,
+                              "example": 8,
+                              "description": "Percentual efetivo de CBS aplicado ao item, já com a redução de alíquota da regra; null quando o item não tem CBS. Retornado apenas em contas com o recurso Reforma Tributária habilitado."
+                            },
+                            "ibs": {
+                              "type": "number",
+                              "format": "double",
+                              "nullable": true,
+                              "example": 0.1,
+                              "description": "Percentual efetivo de IBS aplicado ao item (alíquota estadual + municipal, já com a redução da regra); null quando o item não tem IBS. Retornado apenas em contas com o recurso Reforma Tributária habilitado."
+                            },
+                            "icms": {
+                              "type": "number",
+                              "format": "double",
+                              "nullable": true,
+                              "example": 18,
+                              "description": "Percentual de ICMS próprio do item; null quando o item não tem ICMS. Retornado apenas em contas com o recurso Reforma Tributária habilitado."
+                            },
+                            "base_icms": {
+                              "type": "number",
+                              "format": "double",
+                              "nullable": true,
+                              "example": 20.8,
+                              "description": "Base de cálculo do ICMS do item, em reais, para a quantidade total: (preço líquido + frete rateado + IPI, quando o cliente não é contribuinte do ICMS) × quantidade; quando o ICMS veio de uma regra do Mercos, já traz a redução de base da regra (o ICMS enviado pela API não tem redução de base); null quando o item não tem ICMS. Retornado apenas em contas com o recurso Reforma Tributária habilitado."
+                            },
+                            "valor_icms": {
+                              "type": "number",
+                              "format": "double",
+                              "nullable": true,
+                              "example": 3.74,
+                              "description": "Valor do ICMS do item, em reais, para a quantidade total (base_icms × icms / 100). Está embutido no preço e não soma no subtotal; quando o item tem IBS ou CBS, é descontado da base desses impostos e reduz o subtotal. null quando o item não tem ICMS. Retornado apenas em contas com o recurso Reforma Tributária habilitado."
+                            },
+                            "produto_id": {
+                              "type": "integer",
+                              "example": 130,
+                              "default": 0
+                            },
+                            "codigo_produto_integracao": {
+                              "type": "string",
+                              "description": "Código atual do produto do item no sistema que está integrando ao Mercos (`codigo_produto_integracao` do produto). Em produtos grade, é o código da variação. Retorna null quando o produto não tem código.",
+                              "nullable": true
+                            },
+                            "quantidade_grades": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {}
+                              }
+                            },
+                            "cotacao_moeda": {
+                              "type": "integer",
+                              "example": 1,
+                              "default": 0
+                            },
+                            "excluido": {
+                              "type": "boolean",
+                              "example": false,
+                              "default": true
+                            },
+                            "subtotal": {
+                              "type": "number",
+                              "example": 20.8,
+                              "default": 0
+                            },
+                            "id": {
+                              "type": "integer",
+                              "example": 242,
+                              "default": 0
+                            },
+                            "preco_liquido": {
+                              "type": "number",
+                              "example": 2.08,
+                              "default": 0
+                            },
+                            "descontos_do_vendedor": {
+                              "type": "array",
+                              "items": {
+                                "type": "integer",
+                                "example": 3,
+                                "default": 0
+                              }
+                            },
+                            "descontos_de_promocoes": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "regra_id": {
+                                    "type": "integer",
+                                    "example": 2,
+                                    "default": 0
+                                  },
+                                  "desconto": {
+                                    "type": "integer",
+                                    "example": 2,
+                                    "default": 0
+                                  }
+                                }
+                              }
+                            },
+                            "descontos_de_politicas": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "regra_id": {
+                                    "type": "integer",
+                                    "example": 3,
+                                    "default": 0
+                                  },
+                                  "desconto": {
+                                    "type": "integer",
+                                    "example": 1,
+                                    "default": 0
+                                  }
+                                }
+                              }
+                            },
+                            "desconto_de_cupom": {
+                              "type": "integer",
+                              "example": 10,
+                              "default": 0,
+                              "nullable": true
+                            },
+                            "estoque_id": {
+                              "type": "integer",
+                              "nullable": true,
+                              "example": 12,
+                              "description": "ID do estoque de onde o item é atendido; `null` para o estoque padrão. Retornado apenas nas contas com o recurso Múltiplos estoques."
+                            },
+                            "data_previsao_chegada": {
+                              "type": "string",
+                              "format": "date",
+                              "nullable": true,
+                              "example": "2026-11-20",
+                              "description": "Previsão de chegada da mercadoria do estoque do item, no formato `AAAA-MM-DD`. Preenchida apenas em estoque futuro; `null` no estoque padrão e em estoque físico. Retornado apenas nas contas com o recurso Múltiplos estoques."
+                            },
+                            "produto_codigo": {
+                              "type": "string",
+                              "description": "Código do produto."
+                            },
+                            "produto_nome": {
+                              "type": "string",
+                              "description": "Nome do produto."
+                            },
+                            "grupo_grades": {
+                              "type": "string",
+                              "description": "Identificador (UUID) do conjunto de produtos relacionados por grade.",
+                              "nullable": true
+                            },
+                            "produto_agregador_id": {
+                              "type": "integer",
+                              "description": "ID do produto agregador, quando o item é do tipo grade.",
+                              "nullable": true
+                            }
+                          }
+                        }
+                      },
+                      "ultima_alteracao": {
+                        "type": "string",
+                        "example": "2017-02-20 09:19:20"
                       }
                     },
                     "required": [
-                      "id"
+                      "id",
+                      "ultima_alteracao"
                     ]
                   }
                 },
@@ -45610,6 +45914,10 @@
                               "nullable": true,
                               "example": 12,
                               "description": "ID do estoque de onde o item será atendido; `null` ou ausente no POST usa o estoque padrão. No PUT, ausente mantém o estoque do item e `null` volta para o estoque padrão. Aceito apenas nas contas com o recurso Múltiplos estoques. Quando o item sai do estoque (item novo, troca de estoque ou aumento de quantidade), o estoque precisa ser da mesma divisão/representada do pedido, ativo, não excluído e, se for estoque futuro, com a previsão de chegada não vencida."
+                            },
+                            "preco_liquido": {
+                              "type": "number",
+                              "description": "Preço de venda final do produto. Não pode ser informado junto com `descontos_do_vendedor`, `descontos_de_promocoes` ou `descontos_de_politicas`."
                             }
                           },
                           "required": [
@@ -45855,6 +46163,10 @@
                               "type": "number",
                               "description": "Preço padrão do produto no momento da venda. Corresponde ao campo `preco_tabela` da entidade `Produto` ou, se houver uma tabela de preço aplicada (`tabela_preco_id` diferente de `null`), representa o valor definido por essa tabela.",
                               "default": ""
+                            },
+                            "preco_liquido": {
+                              "type": "number",
+                              "description": "Preço de venda final do produto. Não pode ser informado junto com `descontos_do_vendedor`, `descontos_de_promocoes` ou `descontos_de_politicas`."
                             }
                           },
                           "required": [
@@ -46521,6 +46833,24 @@
                             "nullable": true,
                             "example": "2026-11-20",
                             "description": "Previsão de chegada da mercadoria do estoque do item, no formato `AAAA-MM-DD`. Preenchida apenas em estoque futuro; `null` no estoque padrão e em estoque físico. Retornado apenas nas contas com o recurso Múltiplos estoques."
+                          },
+                          "produto_codigo": {
+                            "type": "string",
+                            "description": "Código do produto."
+                          },
+                          "produto_nome": {
+                            "type": "string",
+                            "description": "Nome do produto."
+                          },
+                          "grupo_grades": {
+                            "type": "string",
+                            "description": "Identificador (UUID) do conjunto de produtos relacionados por grade.",
+                            "nullable": true
+                          },
+                          "produto_agregador_id": {
+                            "type": "integer",
+                            "description": "ID do produto agregador, quando o item é do tipo grade.",
+                            "nullable": true
                           }
                         }
                       }
@@ -46724,6 +47054,121 @@
                       "type": "integer",
                       "description": "Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.",
                       "example": 987
+                    },
+                    "pedido_origem_id": {
+                      "type": "integer",
+                      "description": "Identificador da origem do pedido.",
+                      "nullable": true
+                    },
+                    "contato_nome": {
+                      "type": "string",
+                      "description": "Nome do contato do cliente."
+                    },
+                    "prazo_entrega": {
+                      "type": "string",
+                      "description": "Previsão de entrega."
+                    },
+                    "modalidade_entrega_nome": {
+                      "type": "string",
+                      "description": "Modalidade de entrega. (ex: Sedex)"
+                    },
+                    "possui_informacao_pagamento": {
+                      "type": "boolean",
+                      "description": "Indica se há link de pagamento."
+                    },
+                    "cliente_razao_social": {
+                      "type": "string",
+                      "description": "Razão social do cliente."
+                    },
+                    "cliente_nome_fantasia": {
+                      "type": "string",
+                      "description": "Nome fantasia do cliente.",
+                      "nullable": true
+                    },
+                    "cliente_cnpj": {
+                      "type": "string",
+                      "description": "CNPJ do cliente.",
+                      "nullable": true
+                    },
+                    "cliente_inscricao_estadual": {
+                      "type": "string",
+                      "description": "Inscrição estadual do cliente.",
+                      "nullable": true
+                    },
+                    "cliente_rua": {
+                      "type": "string",
+                      "description": "Rua do cliente.",
+                      "nullable": true
+                    },
+                    "cliente_numero": {
+                      "type": "string",
+                      "description": "Número do endereço.",
+                      "nullable": true
+                    },
+                    "cliente_complemento": {
+                      "type": "string",
+                      "description": "Complemento do endereço.",
+                      "nullable": true
+                    },
+                    "cliente_cep": {
+                      "type": "string",
+                      "description": "CEP.",
+                      "nullable": true
+                    },
+                    "cliente_bairro": {
+                      "type": "string",
+                      "description": "Bairro.",
+                      "nullable": true
+                    },
+                    "cliente_cidade": {
+                      "type": "string",
+                      "description": "Cidade."
+                    },
+                    "cliente_estado": {
+                      "type": "string",
+                      "description": "Estado. (UF)"
+                    },
+                    "cliente_suframa": {
+                      "type": "string",
+                      "description": "SUFRAMA. (se aplicável)"
+                    },
+                    "cliente_telefone": {
+                      "description": "Lista de telefones.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "cliente_email": {
+                      "description": "Lista de emails.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "representada_nome_fantasia": {
+                      "type": "string",
+                      "description": "Nome fantasia da Representada."
+                    },
+                    "representada_razao_social": {
+                      "type": "string",
+                      "description": "Razão Social da Representada."
+                    },
+                    "comissoes_vendedores": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "vendedor_id": {
+                            "type": "integer"
+                          },
+                          "percentual": {
+                            "type": "number",
+                            "format": "double"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "description": "Lista de comissões por vendedor."
                     }
                   },
                   "required": [
@@ -47167,6 +47612,10 @@
                             "id": {
                               "type": "integer",
                               "description": "ID do item do pedido. Com ele o item existente é alterado. Sem ele um item novo é incluído."
+                            },
+                            "preco_liquido": {
+                              "type": "number",
+                              "description": "Preço de venda final do produto. Não pode ser informado junto com `descontos_do_vendedor`, `descontos_de_promocoes` ou `descontos_de_politicas`."
                             }
                           },
                           "required": [
@@ -47396,6 +47845,10 @@
                             "id": {
                               "type": "integer",
                               "description": "ID do item do pedido. Com ele o item existente é alterado. Sem ele um item novo é incluído."
+                            },
+                            "preco_liquido": {
+                              "type": "number",
+                              "description": "Preço de venda final do produto. Não pode ser informado junto com `descontos_do_vendedor`, `descontos_de_promocoes` ou `descontos_de_politicas`."
                             }
                           },
                           "required": [
@@ -47938,6 +48391,24 @@
                             "nullable": true,
                             "example": "2026-11-20",
                             "description": "Previsão de chegada da mercadoria do estoque do item, no formato `AAAA-MM-DD`. Preenchida apenas em estoque futuro; `null` no estoque padrão e em estoque físico. Retornado apenas nas contas com o recurso Múltiplos estoques."
+                          },
+                          "produto_codigo": {
+                            "type": "string",
+                            "description": "Código do produto."
+                          },
+                          "produto_nome": {
+                            "type": "string",
+                            "description": "Nome do produto."
+                          },
+                          "grupo_grades": {
+                            "type": "string",
+                            "description": "Identificador (UUID) do conjunto de produtos relacionados por grade.",
+                            "nullable": true
+                          },
+                          "produto_agregador_id": {
+                            "type": "integer",
+                            "description": "ID do produto agregador, quando o item é do tipo grade.",
+                            "nullable": true
                           }
                         }
                       }
@@ -48141,6 +48612,121 @@
                       "type": "integer",
                       "description": "Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.",
                       "example": 987
+                    },
+                    "pedido_origem_id": {
+                      "type": "integer",
+                      "description": "Identificador da origem do pedido.",
+                      "nullable": true
+                    },
+                    "contato_nome": {
+                      "type": "string",
+                      "description": "Nome do contato do cliente."
+                    },
+                    "prazo_entrega": {
+                      "type": "string",
+                      "description": "Previsão de entrega."
+                    },
+                    "modalidade_entrega_nome": {
+                      "type": "string",
+                      "description": "Modalidade de entrega. (ex: Sedex)"
+                    },
+                    "possui_informacao_pagamento": {
+                      "type": "boolean",
+                      "description": "Indica se há link de pagamento."
+                    },
+                    "cliente_razao_social": {
+                      "type": "string",
+                      "description": "Razão social do cliente."
+                    },
+                    "cliente_nome_fantasia": {
+                      "type": "string",
+                      "description": "Nome fantasia do cliente.",
+                      "nullable": true
+                    },
+                    "cliente_cnpj": {
+                      "type": "string",
+                      "description": "CNPJ do cliente.",
+                      "nullable": true
+                    },
+                    "cliente_inscricao_estadual": {
+                      "type": "string",
+                      "description": "Inscrição estadual do cliente.",
+                      "nullable": true
+                    },
+                    "cliente_rua": {
+                      "type": "string",
+                      "description": "Rua do cliente.",
+                      "nullable": true
+                    },
+                    "cliente_numero": {
+                      "type": "string",
+                      "description": "Número do endereço.",
+                      "nullable": true
+                    },
+                    "cliente_complemento": {
+                      "type": "string",
+                      "description": "Complemento do endereço.",
+                      "nullable": true
+                    },
+                    "cliente_cep": {
+                      "type": "string",
+                      "description": "CEP.",
+                      "nullable": true
+                    },
+                    "cliente_bairro": {
+                      "type": "string",
+                      "description": "Bairro.",
+                      "nullable": true
+                    },
+                    "cliente_cidade": {
+                      "type": "string",
+                      "description": "Cidade."
+                    },
+                    "cliente_estado": {
+                      "type": "string",
+                      "description": "Estado. (UF)"
+                    },
+                    "cliente_suframa": {
+                      "type": "string",
+                      "description": "SUFRAMA. (se aplicável)"
+                    },
+                    "cliente_telefone": {
+                      "description": "Lista de telefones.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "cliente_email": {
+                      "description": "Lista de emails.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "representada_nome_fantasia": {
+                      "type": "string",
+                      "description": "Nome fantasia da Representada."
+                    },
+                    "representada_razao_social": {
+                      "type": "string",
+                      "description": "Razão Social da Representada."
+                    },
+                    "comissoes_vendedores": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "vendedor_id": {
+                            "type": "integer"
+                          },
+                          "percentual": {
+                            "type": "number",
+                            "format": "double"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "description": "Lista de comissões por vendedor."
                     }
                   },
                   "required": [
@@ -48581,6 +49167,10 @@
                         "id": {
                           "type": "integer",
                           "description": "ID do item do pedido. Com ele o item existente é alterado. Sem ele um item novo é incluído."
+                        },
+                        "preco_liquido": {
+                          "type": "number",
+                          "description": "Preço de venda final do produto. Não pode ser informado junto com `descontos_do_vendedor`, `descontos_de_promocoes` ou `descontos_de_politicas`."
                         }
                       },
                       "required": [

@@ -48,6 +48,7 @@ try {
   const { id, numero, itens } = await mercos.pedidos.create({
     cliente_id: 7172892,
     data_emissao: "2024-10-31",
+    condicao_pagamento: "30 days",
     itens: [{ produto_id: 19176097, quantidade: 20, preco_tabela: 48.6 }],
   });
 } catch (error) {
@@ -142,6 +143,12 @@ Mercos lists are incremental. The cursor is `alterado_apos`, and the
 For incremental sync, store the highest `ultima_alteracao` that you received and pass it as
 `changedAfter` on the next run.
 
+Without `changedAfter`, the SDK asks for everything since `2000-01-01 00:00:00`, the date that Mercos
+documents for the first load. With that exact date, some routes leave out the deleted records. On
+2026-12-21, `/v1/funil` and `/v2/nota_fiscal` did, and products, customers, and categories didn't. To
+get the deleted ones on those routes too, pass `changedAfter: "2000-01-01 00:00:01"`. On the others, a
+deleted record comes with `excluido: true`, so check that field.
+
 `listPages` does the same walk as `list` and yields one array per request, with the repeats
 already dropped. Use it to save progress after each page.
 
@@ -160,7 +167,7 @@ Every error that the SDK throws is a `MercosError`. The `kind` field says what h
 | `timeout`             | No response within `timeoutMs`.                                 |
 | `unexpected_response` | A response outside the contract, such as a 201 with no header.  |
 | `pagination`          | The cursor didn't advance.                                      |
-| `config`              | Invalid options passed to `createMercos`.                       |
+| `config`              | Invalid use of the SDK, refused before any request.             |
 
 The API returns `erros` in four different formats depending on the route. The SDK normalizes
 all of them into `fieldErrors: { campo?: string; mensagem: string }[]`.
@@ -234,14 +241,14 @@ The `paths` and `operations` types cover the 211 documented operations.
 
 ## Other routes
 
-Three generic methods reach the routes that have no named resource. They go through the same
+Four generic methods reach the routes that have no named resource. They go through the same
 queue, retries, pagination, and errors as the named resources.
 
 ```ts
 const titulos = mercos.resource("/v1/titulos");
 const titulo = { cliente_id: 7, data_vencimento: "2026-01-31", numero_documento: "A-1", valor: 10.5 };
 const { id } = await titulos.create(titulo);
-await titulos.update(id, { ...titulo, valor: 12 });
+if (id !== undefined) await titulos.update(id, { ...titulo, valor: 12 });
 
 for await (const etapa of mercos.list("/v1/funil/{funil_id}/etapas", { params: { funil_id: 3 } })) {
   console.log(etapa.titulo);
@@ -256,7 +263,8 @@ const { data, headers } = await mercos.request("POST", "/v1/clientes_tabela_prec
   Its `create` returns `{ id, data }`. The `id` is `undefined` on routes that create no single
   record, such as the batch routes.
 - `list(path)` walks any path whose GET returns a list. It takes `changedAfter`, `filters`, and
-  `params` for the `{name}` segments of the path.
+  `params` for the `{name}` segments of the path. `listPages(path)` does the same walk and gives
+  one array per request.
 - `request(method, path)` sends one request and returns `status`, `headers`, and `data`.
 
 A documented path completes in the editor, and its schema types the parameters, the body, and
@@ -312,9 +320,11 @@ Tested on 2026-09-19 against `sandbox.mercos.com`, where the documentation was a
   quantity, and discount shows less than the real total, so read the order back.
 - The `st` of the product record didn't enter the order: the items came back with `st: 0`. The
   reason is unknown.
-- On a read, an absent value comes as `0` or `""`, not as `null`: `tabela_preco_id: 0`,
-  `transportadora_id: 0`, `observacoes: ""`. The SDK never rewrites response data, so treat a
-  `0` in an ID field as absent.
+- On a read, an absent value comes as `null`, `0`, or `""`, depending on the field, and sometimes in
+  more than one way in the same field: `status_custom_id: null`, `transportadora_id: 0`, and
+  `cliente_cnpj` either `null` or `""`. The SDK never rewrites the response data, so treat `null` and
+  `""` as absent. A `0` means absent only in an ID field: in stock, prices, or freight, it is a real
+  zero. Measured again on 2026-12-21.
 - The documentation writes `alterado_apos` as `2024-04-10T15:45:00`. Most routes take that, and
   `/v1/divisoes` answers 422 to it: it demands the space, `2024-04-10 15:45:00`. Every route that
   the sandbox has took the space, so the SDK always sends it, and turns a `T` in your string into
@@ -327,7 +337,7 @@ Tested on 2026-09-19 against `sandbox.mercos.com`, where the documentation was a
 - A fractional quantity, such as 1.5, and an item with no `tabela_preco_id` are accepted.
 - On 2026-09-20, the order list and the read by ID returned the same 47 fields. Each documented
   schema leaves some out: the list has no `itens`, and the read by ID has no customer fields. The
-  `Pedido` type joins the two.
+  types of the SDK have all of them, in both reads.
 
 On 2026-12-21, after the documentation gained integration codes, the tax reform taxes, and
 multiple warehouses:
