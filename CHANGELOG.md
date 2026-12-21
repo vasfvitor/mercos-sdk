@@ -2,7 +2,7 @@
 
 This project follows [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.6.0 - 2026-12-21
 
 - Fixed in the types: `ProdutoInput` and `ProdutoUpdate` now take `null` in `ipi`, `st`, and
   `comissao`, which is how the documentation says to send a product with none of them.
