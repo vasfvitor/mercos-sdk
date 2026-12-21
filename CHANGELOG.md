@@ -2,7 +2,7 @@
 
 This project follows [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.5.0 - 2026-12-21
 
 The Mercos documentation changed on 2026-12-17: integration codes, the tax reform taxes, multiple
 warehouses, and 42 new operations. The integration codes and the tax fields were checked against
