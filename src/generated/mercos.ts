@@ -22162,7 +22162,7 @@ export interface operations {
                          * @description Link do arquivo.
                          * @example https://armazenamento.com/arquivo.pdf/
                          */
-                        link_pdf?: string;
+                        link_pdf?: string | null;
                         /**
                          * @description Link do arquivo xml em base 64.
                          * @example https://armazenamento.com/arquivo.xml/
@@ -22178,7 +22178,7 @@ export interface operations {
                          * @default 0
                          * @example 1
                          */
-                        pedido_id: number;
+                        pedido_id: number | null;
                         /**
                          * @description Série da nota fiscal. Ex. "001" (tamanho 3 posições).
                          * @example 001
@@ -22304,7 +22304,7 @@ export interface operations {
                          */
                         id: number;
                         /** @example https://arquivos.mercos.com/media/notafiscal/12345678/d2c8e174-5b4d-11f0-8b01-9ac6ff761e59.pdf */
-                        link_pdf?: string;
+                        link_pdf?: string | null;
                         /** @example https://arquivos.mercos.com/media/notafiscal/12345678/d2993906-5b4d-11f0-8b01-9ac6ff761e59.xml */
                         link_xml?: string;
                         /** @example 987654321 */
@@ -22411,7 +22411,7 @@ export interface operations {
                          * @description Link do arquivo.
                          * @example https://armazenamento.com/arquivo2.pdf/
                          */
-                        link_pdf?: string;
+                        link_pdf?: string | null;
                         /**
                          * @description Link do arquivo xml em base 64.
                          * @example https://armazenamento.com/arquivo2.xml/
@@ -22427,7 +22427,7 @@ export interface operations {
                          * @default 0
                          * @example 12
                          */
-                        pedido_id: number;
+                        pedido_id: number | null;
                         /**
                          * @description Série da nota fiscal. Ex. "001" (tamanho 3 posições).
                          * @example 031

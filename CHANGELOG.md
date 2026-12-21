@@ -2,6 +2,14 @@
 
 This project follows [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- A `FormData` body goes out as `multipart/form-data`, in the generic methods. Invoices
+  (`POST` and `PUT` on `/v2/nota_fiscal`) take only that, and now work through the SDK. Their types
+  ask for a `FormData`: before, they took anything, and the SDK sent JSON.
+- Fixed in the types of the generic methods: `pedido_id` and `link_pdf` of an invoice can be `null`.
+- `onAttempt` reports `requestLimit` on a 429: the `limite_de_requisicoes` that Mercos sends.
+
 ## 0.6.0 - 2026-12-21
 
 - Fixed in the types: `ProdutoInput` and `ProdutoUpdate` now take `null` in `ipi`, `st`, and

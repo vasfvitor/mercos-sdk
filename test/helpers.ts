@@ -39,7 +39,7 @@ export function fake(replies: Handler[], options: Partial<MercosOptions> = {}): 
         method: String(init.method),
         url: new URL(url),
         headers: init.headers as Record<string, string>,
-        body: typeof init.body === "string" ? JSON.parse(init.body) : undefined,
+        body: typeof init.body === "string" ? JSON.parse(init.body) : init.body,
       };
       calls.push(call);
       const next = queue.shift();

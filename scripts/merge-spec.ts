@@ -16,7 +16,7 @@ interface Patches {
   records: { paths: string[]; reason: string };
   /** Fields whose declared type is wrong, with the right schema. A dot goes into an object or a list. */
   types: { in: ("reads" | "writes")[]; resource: string; fields: Record<string, Json>; reason: string }[];
-  /** By resource: fields that the reads return as null, though no page says so. */
+  /** By resource: fields that come back as null, though no page says so. */
   nulls: { fields: Record<string, string[]>; reason: string };
   /** Targeted fixes to the final document, by JSON Pointer. One fact, one entry. */
   set: { pointers: string[]; value: unknown; reason: string }[];
@@ -136,7 +136,10 @@ function propertiesOf(schema: Json | undefined): Properties | undefined {
   return ((schema?.items ?? schema) as Json | undefined)?.properties as Properties | undefined;
 }
 
-/** The schemas of a field, one per read or write body of the resource that has it. */
+/**
+ * The schemas of a field, one per route of the resource that has it. "reads" is the record as Mercos
+ * returns it, after a create or an update too, and "writes" is the body that goes out.
+ */
 function fieldsOf(kind: "reads" | "writes", resource: string, name: string): Json[] {
   const routes = ROUTES.map((route) => resource + route);
   const fields: Json[] = [];
@@ -144,7 +147,8 @@ function fieldsOf(kind: "reads" | "writes", resource: string, name: string): Jso
     // A variant is a path with a `#` until it folds.
     if (!routes.includes(path.split("#")[0]!)) continue;
     const { get, post, put } = item as Record<string, { responses?: Properties; requestBody?: Json } | undefined>;
-    for (const body of kind === "reads" ? [get?.responses?.["200"]] : [post?.requestBody, put?.requestBody]) {
+    const returned = [get?.responses?.["200"], post?.responses?.["201"], put?.responses?.["200"]];
+    for (const body of kind === "reads" ? returned : [post?.requestBody, put?.requestBody]) {
       let field = jsonMedia(body)?.schema;
       for (const key of name.split(".")) field = propertiesOf(field)?.[key];
       if (field) fields.push(field);

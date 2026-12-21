@@ -28,10 +28,13 @@ export type DataOf<Op> = Op extends { responses: infer R }
       : unknown
   : unknown;
 
+/** The specification describes the parts of a form, but only a `FormData` can carry its files. */
+type RequestBody<B> = B extends { content: { "multipart/form-data": unknown } } ? FormData : Json<B>;
+
 export type BodyOf<Op> = Op extends { requestBody?: infer B }
   ? [NonNullable<B>] extends [never]
     ? never
-    : Json<B>
+    : RequestBody<B>
   : never;
 
 type QueryOf<Op> = Op extends { parameters: { query?: infer Q } } ? NonNullable<Q> : never;

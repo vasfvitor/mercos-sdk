@@ -43465,7 +43465,8 @@
                       "link_pdf": {
                         "type": "string",
                         "example": "https://armazenamento.com/arquivo.pdf/",
-                        "description": "Link do arquivo."
+                        "description": "Link do arquivo.",
+                        "nullable": true
                       },
                       "empresa_id": {
                         "type": "integer",
@@ -43483,7 +43484,8 @@
                         "type": "integer",
                         "example": 1,
                         "default": 0,
-                        "description": "ID do pedido associado a nota fiscal."
+                        "description": "ID do pedido associado a nota fiscal.",
+                        "nullable": true
                       },
                       "cliente_id": {
                         "type": "integer",
@@ -43655,7 +43657,8 @@
                     },
                     "link_pdf": {
                       "type": "string",
-                      "example": "https://arquivos.mercos.com/media/notafiscal/12345678/d2c8e174-5b4d-11f0-8b01-9ac6ff761e59.pdf"
+                      "example": "https://arquivos.mercos.com/media/notafiscal/12345678/d2c8e174-5b4d-11f0-8b01-9ac6ff761e59.pdf",
+                      "nullable": true
                     },
                     "empresa_id": {
                       "type": "integer",
@@ -43896,7 +43899,8 @@
                     "link_pdf": {
                       "type": "string",
                       "example": "https://armazenamento.com/arquivo2.pdf/",
-                      "description": "Link do arquivo."
+                      "description": "Link do arquivo.",
+                      "nullable": true
                     },
                     "empresa_id": {
                       "type": "integer",
@@ -43914,7 +43918,8 @@
                       "type": "integer",
                       "example": 12,
                       "default": 0,
-                      "description": "ID do pedido associado a nota fiscal."
+                      "description": "ID do pedido associado a nota fiscal.",
+                      "nullable": true
                     },
                     "cliente_id": {
                       "type": "integer",

@@ -23,6 +23,7 @@ test("onAttempt sees every attempt: the 429 with its wait, then the good one", a
         status: 429,
         error: undefined,
         retryInSeconds: 5.5,
+        requestLimit: 1,
       },
       {
         method: "GET",
@@ -32,10 +33,22 @@ test("onAttempt sees every attempt: the 429 with its wait, then the good one", a
         status: 200,
         error: undefined,
         retryInSeconds: undefined,
+        requestLimit: undefined,
       },
     ],
   );
   assert.ok(events.every((event) => event.durationMs >= 0));
+});
+
+test("onAttempt reports the limit of the 429 that ends the call, and none when the 429 has no number", async () => {
+  const limits: (number | undefined)[] = [];
+  const onAttempt = (event: MercosAttempt) => limits.push(event.requestLimit);
+  const { mercos } = fake([THROTTLED, { status: 429, body: "busy" }], { maxRetries: 0, onAttempt });
+
+  await assert.rejects(mercos.tokenStatus(), rejectsWith("rate_limit"));
+  await assert.rejects(mercos.tokenStatus(), rejectsWith("rate_limit"));
+
+  assert.deepEqual(limits, [1, undefined]);
 });
 
 test("onAttempt folds an integration code in the route, as it folds an ID", async () => {

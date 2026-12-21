@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { collect, type ItemOf, type UpdateOf } from "../src/index.ts";
-import { fake, LIMITED, rejectsWith, trackConcurrency } from "./helpers.ts";
+import { fake, LIMITED, rejectsWith, THROTTLED, trackConcurrency } from "./helpers.ts";
 
 const TITULO = { cliente_id: 7, data_vencimento: "2026-01-31", numero_documento: "A-1", valor: 10.5 };
 
@@ -85,6 +85,28 @@ test("a path parameter that the URL would resolve away is refused before any req
   const params = { id: ".." };
   await assert.rejects(mercos.request("GET", "/v2/pedidos/integracao/{id}", { params }), rejectsWith("config"));
   assert.equal(calls.length, 0);
+});
+
+test("a form goes out as it is, with no Content-Type of ours, and again after a 429", async () => {
+  const { mercos, calls } = fake([THROTTLED, { status: 201, body: { id: 9 } }]);
+  const body = new FormData();
+
+  const { data } = await mercos.request("POST", "/v2/nota_fiscal", { body });
+
+  assert.equal(data.id, 9);
+  assert.equal(calls.length, 2);
+  for (const call of calls) {
+    assert.equal(call.body, body);
+    assert.equal("Content-Type" in call.headers, false);
+  }
+});
+
+test("a form from another FormData class isn't sent as JSON", async () => {
+  const { mercos, calls } = fake([{ body: {} }]);
+  const body = { [Symbol.toStringTag]: "FormData" } as unknown as FormData;
+  await mercos.request("POST", "/v2/nota_fiscal", { body });
+  assert.equal(calls[0]!.body, body);
+  assert.equal("Content-Type" in calls[0]!.headers, false);
 });
 
 test("a lowercase method on a loose path still reads like a GET: it retries a gateway error", async () => {
@@ -194,6 +216,8 @@ export async function typeChecks() {
   await mercos.request("POST", "/v1/titulos", { body: { ...TITULO, valor: "10" } });
   // @ts-expect-error: the specification documents no DELETE for this path.
   await mercos.request("DELETE", "/v1/titulos");
+  // @ts-expect-error: an invoice goes as a form, and an object would go as JSON.
+  await mercos.request("PUT", "/v2/nota_fiscal/{id}", { params: { id: 1 }, body: { nota_fiscal: "{}" } });
   // @ts-expect-error: `resource` takes only paths with no parameters.
   mercos.resource("/v1/funil/{funil_id}/etapas");
   // @ts-expect-error: `cliente_id` is required.

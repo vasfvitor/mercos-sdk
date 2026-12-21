@@ -35,6 +35,8 @@ export interface MercosAttempt {
   durationMs: number;
   /** The wait before the next attempt of the same call, when there is one. */
   retryInSeconds: number | undefined;
+  /** How many requests Mercos allows per interval, as a 429 reports it. Absent in any other response. */
+  requestLimit: number | undefined;
 }
 
 /** Options that every client method takes as its last argument. */
@@ -47,6 +49,7 @@ export interface CallOptions {
 
 export interface RequestOptions extends CallOptions {
   query?: Query;
+  /** Goes out as JSON, except a `FormData`, which goes out as `multipart/form-data`. */
   body?: unknown;
 }
 
@@ -107,6 +110,11 @@ function abortable<T>(promise: Promise<T>, signal: AbortSignal | undefined): Pro
   });
 }
 
+/** By tag and not by class: a custom `fetch`, such as undici's, comes with a `FormData` of its own. */
+function isForm(body: unknown): body is FormData {
+  return Object.prototype.toString.call(body) === "[object FormData]";
+}
+
 /** An empty body becomes undefined; text that isn't JSON stays text, like the Mercos 401. */
 function parseBody(text: string): unknown {
   if (text.trim() === "") return undefined;
@@ -124,6 +132,11 @@ function waitSeconds(body: unknown, headers: Headers): number {
   if (raw === null || raw === "") return FALLBACK_WAIT_SECONDS;
   const seconds = Number(raw);
   return Number.isFinite(seconds) && seconds >= 0 ? seconds : FALLBACK_WAIT_SECONDS;
+}
+
+function requestLimit(body: unknown): number | undefined {
+  const limit = (body as { limite_de_requisicoes?: unknown } | undefined)?.limite_de_requisicoes;
+  return typeof limit === "number" ? limit : undefined;
 }
 
 export function createHttp(config: HttpConfig): Http {
@@ -149,14 +162,15 @@ export function createHttp(config: HttpConfig): Http {
 
   async function send<T>(method: string, path: string, options: RequestOptions): Promise<MercosResponse<T>> {
     const url = buildUrl(config.baseUrl, path, options.query);
+    // JSON.stringify(undefined) is already undefined, so a request with no body stays without one.
+    const body = isForm(options.body) ? options.body : JSON.stringify(options.body);
     const headers = {
       Accept: "application/json",
       ApplicationToken: config.applicationToken,
       CompanyToken: config.companyToken,
-      ...(options.body === undefined ? {} : { "Content-Type": "application/json" }),
+      // Only `fetch` knows the boundary of a form, so it has to write that Content-Type itself.
+      ...(typeof body === "string" ? { "Content-Type": "application/json" } : {}),
     };
-    // JSON.stringify(undefined) is already undefined, so a request with no body stays without one.
-    const body = JSON.stringify(options.body);
     const timeoutMs = options.timeoutMs ?? config.timeoutMs;
     // Only a read is safe to repeat. A POST that timed out may have created the order anyway.
     const transientRetries = method === "GET" ? Math.min(TRANSIENT_RETRIES, config.maxRetries) : 0;
@@ -172,7 +186,7 @@ export function createHttp(config: HttpConfig): Http {
       }
       const startedAt = Date.now();
       lastAttemptAt = startedAt;
-      const report = (status: number | undefined, retryInSeconds?: number, error?: "network" | "timeout") => {
+      const report = (status: number | undefined, { retryInSeconds, error, requestLimit }: Partial<MercosAttempt>) => {
         try {
           config.onAttempt?.({
             method,
@@ -183,6 +197,7 @@ export function createHttp(config: HttpConfig): Http {
             error,
             durationMs: Date.now() - startedAt,
             retryInSeconds,
+            requestLimit,
           });
         } catch {
           // An observer must not break a request.
@@ -207,7 +222,7 @@ export function createHttp(config: HttpConfig): Http {
       } catch (cause) {
         if (options.signal?.aborted) throw cause;
         const wait = transientWait();
-        report(undefined, wait, deadline?.aborted ? "timeout" : "network");
+        report(undefined, { retryInSeconds: wait, error: deadline?.aborted ? "timeout" : "network" });
         if (wait !== undefined) {
           await config.sleep(wait * 1000, options.signal);
           continue;
@@ -223,19 +238,16 @@ export function createHttp(config: HttpConfig): Http {
 
       const data = parseBody(text);
 
-      const retryAfterSeconds = response.status === 429 ? waitSeconds(data, response.headers) : undefined;
-      if (
-        retryAfterSeconds !== undefined &&
-        retries < config.maxRetries &&
-        retryAfterSeconds <= config.maxWaitSeconds
-      ) {
+      const limited = response.status === 429;
+      const retryAfterSeconds = limited ? waitSeconds(data, response.headers) : undefined;
+      let wait: number | undefined;
+      if (retryAfterSeconds === undefined) {
+        wait = TRANSIENT_STATUSES.has(response.status) ? transientWait() : undefined;
+      } else if (retries < config.maxRetries && retryAfterSeconds <= config.maxWaitSeconds) {
         retries++;
-        report(response.status, retryAfterSeconds + RETRY_PADDING_SECONDS);
-        await config.sleep((retryAfterSeconds + RETRY_PADDING_SECONDS) * 1000, options.signal);
-        continue;
+        wait = retryAfterSeconds + RETRY_PADDING_SECONDS;
       }
-      const wait = TRANSIENT_STATUSES.has(response.status) ? transientWait() : undefined;
-      report(response.status, wait);
+      report(response.status, { retryInSeconds: wait, requestLimit: limited ? requestLimit(data) : undefined });
       if (wait !== undefined) {
         await config.sleep(wait * 1000, options.signal);
         continue;

@@ -107,9 +107,9 @@ const mercos = createMercos({
 ```
 
 The event has `method`, `path` as sent, `route` with each numeric segment as `{id}`, `attempt`
-starting at 1, `status`, `durationMs`, and `retryInSeconds` when another attempt follows. The
-`status` is `undefined` for a network failure or a timeout, and `error` says which of the two
-it was. The event has no body, query, or
+starting at 1, `status`, `durationMs`, and `retryInSeconds` when another attempt follows. On a
+429, `requestLimit` has the `limite_de_requisicoes`. The `status` is `undefined` for a network
+failure or a timeout, and `error` says which of the two it was. The event has no body, query, or
 header, so logging it can't leak a token or customer data. An error that the function throws is
 ignored.
 
@@ -264,8 +264,20 @@ the result. The schemas are a reconstruction of the documentation and can be wro
 them, type the path as a `string`: `mercos.request("PUT", path as string, { body })`. The same
 goes for a route that Mercos adds later.
 
-The SDK sends only JSON. Creating and updating invoices (`/v2/nota_fiscal`) takes
-`multipart/form-data`, so neither works through it yet.
+A body goes out as JSON, unless it's a `FormData`. Creating and updating an invoice
+(`/v2/nota_fiscal`) takes `multipart/form-data`, with the invoice data in a text field, as JSON:
+
+```ts
+const body = new FormData();
+body.append("arquivo_xml", new Blob([xml], { type: "application/xml" }), "nota.xml");
+body.append("arquivo_pdf", new Blob([pdf], { type: "application/pdf" }), "nota.pdf");
+body.append("nota_fiscal", JSON.stringify({ numero, serie, chave_acesso, valor, data_emissao, cliente_id }));
+
+const { data } = await mercos.request("POST", "/v2/nota_fiscal", { body });
+```
+
+An update needs the XML again, even to only mark the invoice as deleted, and without the PDF
+Mercos removes the stored one. Measured in the sandbox on 2026-12-21.
 
 ## Verified in the sandbox
 

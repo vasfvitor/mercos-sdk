@@ -136,7 +136,7 @@
           }
         }
       },
-      "reason": "The page declares a string and describes a list, and the sandbox returned a list on 2026-12-21. It was empty, so the items follow the example of the page."
+      "reason": "The page declares a string and describes a list, and the sandbox returned a list on 2026-12-21. Its items are strings."
     },
     {
       "in": ["reads"],
@@ -174,7 +174,7 @@
           "type": "integer"
         }
       },
-      "reason": "The list declares another type. The read by ID on the same resource declares this one, and its example shows it. The customers of the sandbox have none of these."
+      "reason": "The list declares another type. The read by ID on the same resource declares this one, and its example shows it. The sandbox returned these in both on 2026-12-21."
     },
     {
       "in": ["reads"],
@@ -235,7 +235,7 @@
           }
         }
       },
-      "reason": "The pages declare a string and describe a list with these fields. The sandbox returned a list and took one on 2026-12-21, both empty."
+      "reason": "The pages declare a string and describe a list with these fields. The sandbox took a list with a phone and returned it on 2026-12-21."
     }
   ],
   "nulls": {
@@ -279,7 +279,8 @@
       "/v1/clientes": ["cnpj"],
       "/v1/tabelas_preco": ["acrescimo", "desconto"],
       "/v1/condicoes_pagamento": ["valor_minimo"],
-      "/v1/transportadoras": ["estado"]
+      "/v1/transportadoras": ["estado"],
+      "/v2/nota_fiscal": ["pedido_id", "link_pdf"]
     },
     "reason": "The sandbox returned null in each of these on 2026-12-21. The pages declare a plain type and say nothing about null."
   },

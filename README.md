@@ -105,9 +105,9 @@ const mercos = createMercos({
 
 O evento tem `method`, `path` como foi enviado, `route` com cada trecho numérico como `{id}`,
 `attempt` a partir de 1, `status`, `durationMs` e `retryInSeconds` quando outra tentativa vem
-depois. O `status` é `undefined` numa falha de rede ou num timeout, e `error` diz qual dos dois
-foi. O evento não tem corpo, query
-nem header, então registrá-lo não vaza token nem dado de cliente. Um erro lançado pela função é
+depois. Num 429, `requestLimit` traz o `limite_de_requisicoes`. O `status` é `undefined` numa
+falha de rede ou num timeout, e `error` diz qual dos dois foi. O evento não tem corpo, query nem
+header, então registrá-lo não vaza token nem dado de cliente. Um erro lançado pela função é
 ignorado.
 
 ### Timeout e falhas passageiras
@@ -260,8 +260,20 @@ o resultado. Os esquemas são uma reconstrução da documentação e podem estar
 ignorá-los, passe o caminho como `string`: `mercos.request("PUT", path as string, { body })`. O
 mesmo vale para uma rota que o Mercos criar depois.
 
-O SDK só envia JSON. A criação e a alteração de notas fiscais (`/v2/nota_fiscal`) são
-`multipart/form-data`, então ainda não funcionam por ele.
+O corpo vai como JSON, a não ser que seja um `FormData`. A criação e a alteração de notas fiscais
+(`/v2/nota_fiscal`) são `multipart/form-data`, com os dados da nota num campo de texto em JSON:
+
+```ts
+const body = new FormData();
+body.append("arquivo_xml", new Blob([xml], { type: "application/xml" }), "nota.xml");
+body.append("arquivo_pdf", new Blob([pdf], { type: "application/pdf" }), "nota.pdf");
+body.append("nota_fiscal", JSON.stringify({ numero, serie, chave_acesso, valor, data_emissao, cliente_id }));
+
+const { data } = await mercos.request("POST", "/v2/nota_fiscal", { body });
+```
+
+A alteração pede o XML de novo, mesmo para só marcar a nota como excluída, e sem o PDF o Mercos
+apaga o que estava guardado. Medido no sandbox em 2026-12-21.
 
 ## Verificado no sandbox
 
