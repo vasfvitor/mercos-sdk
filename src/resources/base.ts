@@ -18,12 +18,12 @@ export interface Created {
   id: number;
 }
 
-/** Without `Filters`, the list accepts only the common options. */
 export interface FindOptions extends CallOptions {
   /** Where the search starts: the record must have changed after it. It takes what `changedAfter` takes. */
   since: string | Date;
 }
 
+/** Without `Filters`, the list accepts only the common options. */
 type ListArgument<Filters extends Query> = [Filters] extends [never] ? ListOptions : ListWithFilters<Filters>;
 
 export interface ReadOnlyResource<T, Filters extends Query = never> {

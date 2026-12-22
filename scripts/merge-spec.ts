@@ -3,7 +3,7 @@
 // normalizes them, drops the drafts, and applies the manual fixes from spec/patches.json.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { BASE_URLS } from "../src/client.ts";
-import { extractOpenApi, readIndex, SPEC_FILE } from "./lib/docs.ts";
+import { extractOpenApi, readIndex, SPEC_FILE, unwrap } from "./lib/docs.ts";
 
 type Json = Record<string, unknown>;
 
@@ -14,16 +14,14 @@ interface Patches {
   variants: Record<string, string>;
   /** Read-by-ID paths whose page declares, and exemplifies, an array, while the API returns one record. */
   records: { paths: string[]; reason: string };
-  /** Paths whose page declares an object, with no useful example, while the API returns a list. */
+  /** Paths whose page declares an object, and shows one or nothing, while the API returns a list. */
   lists: { paths: string[]; reason: string };
   /** Fields whose declared type is wrong, with the right schema. A dot goes into an object or a list. */
   types: { in: ("reads" | "writes")[]; resource: string; fields: Record<string, Json>; reason: string }[];
-  /** Fields that every read of the resource returns, and that at least one of its pages doesn't declare. */
+  /** Fields that every read of the resource returns, and that none of its pages declares. */
   missing: { resource: string; fields: Record<string, Json>; reason: string }[];
-  /** Resources whose reads all return the same record, while each page declares a part of it. */
-  sameRecord: { resources: string[]; reason: string };
-  /** By resource: fields that come back as null, though no page says so. */
-  nulls: { fields: Record<string, string[]>; reason: string };
+  /** By resource: fields that the sandbox returned as null, or took null in. */
+  nulls: { in: ("reads" | "writes")[]; fields: Record<string, string[]>; reason: string }[];
   /** Targeted fixes to the final document, by JSON Pointer. One fact, one entry. A null removes the key. */
   set: { pointers: string[]; value: unknown; reason: string }[];
 }
@@ -66,15 +64,18 @@ function setPointer(doc: Json, pointer: string, value: unknown): void {
 
 type Media = { schema?: Json; example?: unknown; examples?: Record<string, Json> };
 
-/** Two pages publish a field name with a space or a tab at the end, which the API doesn't use. */
-function trimNames(node: unknown): void {
+/** Four pages publish a field name with an accent, or with a space or a tab at the end. The API uses none. */
+function cleanNames(node: unknown): void {
   if (typeof node !== "object" || node === null) return;
   const schema = node as { properties?: Record<string, Json> };
   if (schema.properties)
     schema.properties = Object.fromEntries(
-      Object.entries(schema.properties).map(([name, field]) => [name.trim(), field]),
+      Object.entries(schema.properties).map(([name, field]) => [
+        name.trim().normalize("NFD").replace(/\p{M}/gu, ""),
+        field,
+      ]),
     );
-  for (const child of Object.values(node)) trimNames(child);
+  for (const child of Object.values(node)) cleanNames(child);
 }
 
 /** The JSON part of a request body or of a response. */
@@ -85,10 +86,12 @@ function jsonMedia(body: unknown): Media | undefined {
 /** Fields that every record carries. The pages declare them and almost never mark them as required. */
 const ALWAYS_PRESENT = ["id", "ultima_alteracao"];
 
-/**
- * Whether an example is a list or a single record. Some pages publish the example as a JSON string,
- * not always valid JSON, so for strings the first character decides.
- */
+/** Every example of a body. */
+function examplesOf(media: Media | undefined): unknown[] {
+  return [media?.example, ...Object.values(media?.examples ?? {}).map((example) => example.value)].map(unwrap);
+}
+
+/** Whether an example is a list or a single record. For a string that isn't valid JSON, the first character decides. */
 function container(example: unknown): "list" | "record" | undefined {
   const opening = typeof example === "string" ? example.trimStart()[0] : undefined;
   if (Array.isArray(example) || opening === "[") return "list";
@@ -105,7 +108,7 @@ function fixRecordSchema(path: string, operation: Json): void {
   const schema = content?.schema;
   if (!content || !schema) return;
 
-  const examples = [content.example, ...Object.values(content.examples ?? {}).map((e) => e.value)].map(container);
+  const examples = examplesOf(content).map(container);
   const lists = examples.includes("list");
   const records = examples.includes("record");
   const record = (schema.type === "array" ? schema.items : schema) as Json | undefined;
@@ -139,14 +142,16 @@ const SAYS_NULL = new RegExp(
   "i",
 );
 
-/**
- * Marks a field as nullable when its own description says that Mercos returns or takes null, and the
- * schema doesn't. A field with no type accepts anything already, and OpenAPI allows no `nullable` there.
- */
+/** A field with no type accepts anything already, and OpenAPI allows no `nullable` there. */
+function allowNull(field: Json | undefined): void {
+  if (field?.type) field.nullable = true;
+}
+
+/** Marks a field as nullable when its own description says that Mercos returns or takes null. */
 function declareNulls(node: unknown): void {
   if (typeof node !== "object" || node === null) return;
   for (const field of Object.values(((node as Json).properties ?? {}) as Record<string, Json>))
-    if (field.type && SAYS_NULL.test(String(field.description))) field.nullable = true;
+    if (SAYS_NULL.test(String(field.description))) allowNull(field);
   for (const child of Object.values(node)) declareNulls(child);
 }
 
@@ -195,27 +200,42 @@ function getsOf(resource: string): Json[] {
   });
 }
 
-/** Declares a field in the GETs of the resource that leave it out. */
+/** Declares a field that no page of the resource has, in one GET. `fillFrom` copies it to the others. */
 function addMissing(resource: string, name: string, schema: Json): void {
   const parents = name.split(".");
   const key = parents.pop()!;
-  let added = false;
-  for (const get of getsOf(resource)) {
-    const properties = propertiesOf(schemaAt(get, parents));
-    if (!properties || properties[key]) continue;
-    properties[key] = structuredClone(schema);
-    added = true;
-  }
-  if (!added) throw new Error(`patches.json adds a field that no GET of ${resource} leaves out: ${name}`);
+  const records = getsOf(resource).flatMap((get) => propertiesOf(schemaAt(get, parents)) ?? []);
+  if (!records[0] || records.some((properties) => properties[key]))
+    throw new Error(
+      `patches.json adds a field that a GET of ${resource} has already, or that has no place in it: ${name}`,
+    );
+  records[0][key] = structuredClone(schema);
 }
 
-/** Copies into a record the fields that only the other one declares, at any depth. */
+/** Marks a field as nullable when an example of its own page sends or returns null in it. */
+function nullsFromExample(schema: Json | undefined, example: unknown): void {
+  if (typeof example !== "object" || example === null) return;
+  if (Array.isArray(example)) {
+    for (const item of example) nullsFromExample(schema, item);
+    return;
+  }
+  const properties = propertiesOf(schema);
+  for (const [name, value] of Object.entries(example)) {
+    const field = properties?.[name];
+    if (value !== null) nullsFromExample(field, value);
+    else allowNull(field);
+  }
+}
+
+/** Copies into a record what only the other one declares, at any depth: a field, or that a field can be null. */
 function fillFrom(record: Json, other: Json): void {
   const properties = propertiesOf(record);
   if (!properties) return;
   for (const [name, field] of Object.entries(propertiesOf(other) ?? {}))
-    if (properties[name]) fillFrom(properties[name], field);
-    else properties[name] = structuredClone(field);
+    if (properties[name]) {
+      if (field.nullable) allowNull(properties[name]);
+      fillFrom(properties[name], field);
+    } else properties[name] = structuredClone(field);
 }
 
 /** Replaces the whole schema of a field except its description. */
@@ -273,7 +293,7 @@ for (const page of readIndex()) {
   if (!existsSync(page.file)) throw new Error(`Page missing from the cache: ${page.file}. Run "pnpm spec:fetch".`);
   const fragment = extractOpenApi(readFileSync(page.file, "utf8"));
   if (!fragment) continue;
-  trimNames(fragment);
+  cleanNames(fragment);
 
   for (const [rawPath, item] of Object.entries(fragment.paths as Record<string, Json>)) {
     for (const [method, rawOperation] of Object.entries(item)) {
@@ -321,15 +341,24 @@ for (const { in: kinds, resource, fields } of patches.types)
         if (field.type !== schema.type || schema.items) retype(field, schema);
 for (const { resource, fields } of patches.missing)
   for (const [name, schema] of Object.entries(fields)) addMissing(resource, name, schema);
-for (const resource of patches.sameRecord.resources)
-  for (const record of getsOf(resource)) for (const other of getsOf(resource)) fillFrom(record, other);
-for (const [resource, names] of Object.entries(patches.nulls.fields))
-  for (const name of names)
-    for (const field of fieldsOf("reads", resource, name)) if (field.type) field.nullable = true;
-// After the patches, because they add some of these fields.
-for (const item of Object.values(paths)) requireAlwaysPresent(item.get as Json | undefined);
 openExtraValues(paths);
 declareNulls(paths);
+for (const item of Object.values(paths))
+  for (const { requestBody, responses } of Object.values(item) as { requestBody?: Json; responses?: Properties }[])
+    for (const media of [requestBody, responses?.["200"], responses?.["201"]].map(jsonMedia))
+      for (const example of examplesOf(media)) nullsFromExample(media?.schema, example);
+// On 2026-12-21 the sandbox returned the same fields from the list and from the read by ID, in each of
+// the 19 resources that had a record. The pages declare different parts of it.
+for (const resource of Object.keys(paths)) {
+  const gets = getsOf(resource);
+  for (const record of gets) for (const other of gets) fillFrom(record, other);
+}
+for (const { in: kinds, fields } of patches.nulls)
+  for (const kind of kinds)
+    for (const [resource, names] of Object.entries(fields))
+      for (const name of names) for (const field of fieldsOf(kind, resource, name)) allowNull(field);
+// After the patches, because they add some of these fields.
+for (const item of Object.values(paths)) requireAlwaysPresent(item.get as Json | undefined);
 
 // The divisions page says that accounts with no divisions send `representada_id` wherever the others
 // send `divisao_id`. The route pages document only the second one. This runs after the patches,

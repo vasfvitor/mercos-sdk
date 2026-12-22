@@ -1,3 +1,5 @@
+import { MercosError } from "./errors.ts";
+
 const BRAZIL = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Sao_Paulo",
   hourCycle: "h23",
@@ -15,6 +17,7 @@ const BRAZIL = new Intl.DateTimeFormat("en-CA", {
  * change made at 00:12 UTC.
  */
 export function mercosTimestamp(instant: Date): string {
+  if (Number.isNaN(instant.getTime())) throw new MercosError("config", "The date is invalid.");
   const parts = BRAZIL.formatToParts(instant);
   const part = (type: string) => parts.find((each) => each.type === type)?.value;
   return `${part("year")}-${part("month")}-${part("day")} ${part("hour")}:${part("minute")}:${part("second")}`;

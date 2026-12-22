@@ -11,7 +11,7 @@ import {
 import { PATHS } from "./paths.ts";
 
 export type ProdutoFilters = DivisaoFilters & {
-  /** Whether the list includes deleted products. */
+  /** `true` lists only the deleted products, and `false` only the others. Without it, both come. */
   excluido?: boolean;
 };
 

@@ -147,7 +147,8 @@ Without `changedAfter`, the list has everything, including the deleted records, 
 `excluido: true`. Check that field. The SDK asks from `2000-01-01 00:00:01`, one second after the date
 that Mercos shows for a first load. With the exact date, `2000-01-01 00:00:00`, some routes hide the
 deleted records: on 2026-12-21, `/v1/funil`, `/v1/nota_fiscal`, and `/v2/nota_fiscal` did, and
-products, customers, and categories didn't.
+products, customers, and categories didn't. On products and customers, `filters: { excluido: false }`
+leaves the deleted ones out, and `true` brings only them.
 
 `listPages` does the same walk as `list` and yields one array per request, with the repeats
 already dropped. Use it to save progress after each page.
@@ -168,6 +169,7 @@ Every error that the SDK throws is a `MercosError`. The `kind` field says what h
 | `unexpected_response` | A response outside the contract, such as a 201 with no header.  |
 | `pagination`          | The cursor didn't advance.                                      |
 | `config`              | Invalid use of the SDK, refused before any request.             |
+| `http`                | Any other error status, such as 405.                            |
 
 The API returns `erros` in four different formats depending on the route. The SDK normalizes
 all of them into `fieldErrors: { campo?: string; mensagem: string }[]`.
@@ -195,7 +197,8 @@ masks it before it builds the error.
 
 Every method takes an options object as its last argument. It holds `timeoutMs` and `signal`,
 an `AbortSignal` that cancels the request even while it waits in the queue:
-`mercos.pedidos.get(55, { signal })`.
+`mercos.pedidos.get(55, { signal })`. A cancelled call throws the reason of the `signal`, which isn't a
+`MercosError`.
 
 Orders use version 2 of the API. The `get` method works only in the sandbox. In production,
 Mercos blocks reads by identifier, and the error carries a hint about it.
@@ -335,9 +338,27 @@ Tested on 2026-09-19 against `sandbox.mercos.com`, where the documentation was a
 - Mercos writes `ultima_alteracao` in Brazilian time. On 2026-09-20 a change made at 00:12 UTC
   came back stamped 21:12.
 - A fractional quantity, such as 1.5, and an item with no `tabela_preco_id` are accepted.
-- On 2026-09-20, the order list and the read by ID returned the same 47 fields. Each documented
-  schema leaves some out: the list has no `itens`, and the read by ID has no customer fields. The
-  types of the SDK have all of them, in both reads.
+- A 401 for a rejected token comes as plain text with `Content-Type: text/html`, and the 429 is checked
+  before the authentication. Only the 200 with an empty body from `/v1/token_auth_status` proves that the
+  token is good.
+- The API has no way to status `"1"` (a quote), which Mercos support confirmed as a limitation on
+  2026-09-22: `status` gets a 422 on v1 and v2, `POST /v1/pedidos/{id}/status` changes only the
+  `status_custom_id`, and guessed routes answer 404. What works is the mixed way, measured on 2026-09-25:
+  the Mercos screens create the draft, and `PUT /v2/pedidos/{id}` fills in the customer, the items, and
+  the payment condition, and leaves the status at `"1"`. The API also edits an existing quote without
+  converting it.
+- To find undocumented fields without creating anything, send the candidates along with a key that is
+  certain to be invalid. The v2 routes list every invalid attribute in one message, and the v1 routes give
+  one error per key. A candidate that isn't listed is accepted.
+- `POST /v1/campos_extras` takes `tipo: "1"` (a date), although the page talks only about lists.
+- The read by ID returns one object on every route that the SDK covers, even where the documentation shows
+  a list (`produtos`, `tabelas_preco`, `produtos_tabela_preco`). Outside of them, `/v1/variacoes/{id}`
+  returns a list with one variation. Measured on 2026-12-21.
+- The list and the read by ID return the same fields. Measured on 2026-12-21, on the 19 resources that had
+  a record in the sandbox. The pages document different parts: for orders, the one of the list has no
+  `itens`, and the one of the read by ID has no customer fields. The types of the SDK have all of them, in
+  both.
+- The sandbox answers about one request every 5.5 s before a 429, which is why `minIntervalMs` exists.
 
 On 2026-12-21, after the documentation gained integration codes, the tax reform taxes, and
 multiple warehouses:
@@ -357,6 +378,14 @@ multiple warehouses:
   although the page of the route by code says to send only what changes. `PUT /v2/pedidos/{id}`
   with only `codigo_pedido_integracao` is accepted.
 - The read of a product by code returns one object, although the page shows a list.
+- `GET /v1/pedidos/{id}/status` returns a list, with each custom status that the order had. The page
+  shows one object.
+- A create and an update of a product take `null` in the optional fields, such as `saldo_estoque`,
+  `preco_minimo`, and `unidade`. On a read, the text ones come back as `""`, `st` as `0`, and the others as
+  `null`.
+- In an order, `observacoes`, `data_emissao`, and `condicao_pagamento` don't take `null`: the API answers
+  422, "O tipo NoneType é inválido". `valor_frete`, `transportadora_id`, `tipo_pedido_id`, and
+  `data_criacao` do. Take the first three out of the body when a read brings them as `null`.
 
 ## Development
 
@@ -383,10 +412,12 @@ index with `spec/upstream.json`. It exits with 1 when it did.
 Manual fixes to the specification live in `spec/patches.json`, each with its reason. To see
 what changed in the API, run `pnpm spec` again and read the `git diff` output.
 
-The merge script also repairs three flaws that repeat across the pages. When a page declares an
+The merge script also repairs flaws that repeat across the pages. When a page declares an
 object and its own example shows a list, or the reverse, the example wins. When two pages
 document the same route with different bodies, the bodies become one `oneOf`. When the
-description of a field says that Mercos returns or takes `null`, the field accepts `null`.
+description of a field says that Mercos returns or takes `null`, or the example of the page has one,
+the field accepts `null`. When the list and the read by ID declare different fields, both get all of
+them. And the name of a field loses an accent or a space that the page adds.
 
 The tests use a fake `fetch` and a fake clock, with no network access. The fixtures come from
 the examples in the public documentation.

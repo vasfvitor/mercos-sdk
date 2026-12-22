@@ -144,7 +144,8 @@ Sem `changedAfter`, a lista traz tudo, inclusive os registros excluídos, que v�
 `excluido: true`. Confira esse campo. O SDK pede desde `2000-01-01 00:00:01`, um segundo depois da
 data que o Mercos mostra para a primeira carga. Com a data exata, `2000-01-01 00:00:00`, algumas rotas
 escondem os excluídos: em 2026-12-21, `/v1/funil`, `/v1/nota_fiscal` e `/v2/nota_fiscal` escondiam, e
-produtos, clientes e categorias não.
+produtos, clientes e categorias não. Em produtos e clientes, `filters: { excluido: false }` deixa os
+excluídos de fora, e `true` traz só eles.
 
 `listPages` faz o mesmo percurso de `list` e entrega um array por requisição, já sem os
 repetidos. Serve para salvar o progresso a cada página.
@@ -165,6 +166,7 @@ Todo erro lançado pelo SDK é um `MercosError`. O campo `kind` diz o que aconte
 | `unexpected_response` | Resposta fora do contrato, como um 201 sem `MeusPedidosID`.   |
 | `pagination`          | O cursor não avançou.                                         |
 | `config`              | Uso inválido do SDK, recusado antes de qualquer requisição.   |
+| `http`                | Outro status de erro, como 405.                               |
 
 A API devolve `erros` em quatro formatos diferentes conforme a rota. O SDK normaliza todos
 para `fieldErrors: { campo?: string; mensagem: string }[]`.
@@ -192,7 +194,8 @@ o SDK o mascara antes de montar o erro.
 
 Todo método recebe um objeto de opções como último argumento. Ele tem `timeoutMs` e `signal`, um
 `AbortSignal` que cancela a requisição mesmo enquanto ela espera na fila:
-`mercos.pedidos.get(55, { signal })`.
+`mercos.pedidos.get(55, { signal })`. A chamada cancelada lança o motivo do `signal`, que não é um
+`MercosError`.
 
 Pedidos usam a versão 2 da API. `get` por ID só funciona no sandbox: em produção o Mercos
 bloqueia essa leitura, e o erro traz uma dica a respeito.
@@ -331,9 +334,6 @@ Testado em 2026-09-19 contra `sandbox.mercos.com`, onde a documentação era amb
 - O Mercos grava `ultima_alteracao` no horário do Brasil. Em 2026-09-20, uma alteração feita
   às 00:12 UTC voltou marcada como 21:12.
 - Quantidade fracionada, como 1,5, e item sem `tabela_preco_id` são aceitos.
-- Em 2026-09-20, a lista de pedidos e a leitura por ID devolveram os mesmos 47 campos. Cada
-  esquema documentado deixa alguns de fora: a lista não tem `itens`, e a leitura por ID não tem os
-  campos do cliente. Os tipos do SDK têm todos, nas duas leituras.
 - Um 401 de token recusado vem como texto puro com `Content-Type: text/html`, e o 429 é checado
   antes da autenticação. Só o 200 de corpo vazio em `/v1/token_auth_status` prova que o token vale.
 - Não há caminho para o status `"1"` (Orçamento) pela API, confirmado pelo suporte do Mercos como
@@ -347,7 +347,11 @@ Testado em 2026-09-19 contra `sandbox.mercos.com`, onde a documentação era amb
   por chave. O candidato que não aparece é aceito.
 - `POST /v1/campos_extras` aceita `tipo: "1"` (data), embora a página fale só em lista.
 - A leitura por ID devolve um objeto em todas as rotas que o SDK cobre, mesmo onde a documentação
-  exemplifica uma lista (`produtos`, `tabelas_preco`, `produtos_tabela_preco`).
+  exemplifica uma lista (`produtos`, `tabelas_preco`, `produtos_tabela_preco`). Fora delas,
+  `/v1/variacoes/{id}` devolve uma lista com uma variação. Medido em 2026-12-21.
+- A lista e a leitura por ID devolvem os mesmos campos. Medido em 2026-12-21, nos 19 recursos que
+  tinham registro no sandbox. As páginas documentam partes diferentes: em pedidos, a da lista não tem
+  `itens`, e a da leitura por ID não tem os campos do cliente. Os tipos do SDK têm todos, nas duas.
 - O sandbox responde a cerca de 1 requisição a cada 5,5 s antes do 429; daí o `minIntervalMs`.
 
 Em 2026-12-21, depois que a documentação ganhou códigos de integração, impostos da reforma
@@ -368,6 +372,13 @@ tributária e múltiplos estoques:
   da rota por código diga para enviar só o que muda. O `PUT /v2/pedidos/{id}` com só
   `codigo_pedido_integracao` é aceito.
 - A leitura de um produto por código devolve um objeto, embora a página mostre uma lista.
+- `GET /v1/pedidos/{id}/status` devolve uma lista, com cada status personalizado que o pedido teve. A
+  página mostra um objeto.
+- A criação e a alteração de um produto aceitam `null` nos campos opcionais, como `saldo_estoque`,
+  `preco_minimo` e `unidade`. Na leitura, os de texto voltam `""`, o `st` volta `0` e os outros, `null`.
+- Num pedido, `observacoes`, `data_emissao` e `condicao_pagamento` não aceitam `null`: a API responde
+  422, "O tipo NoneType é inválido". Já `valor_frete`, `transportadora_id`, `tipo_pedido_id` e
+  `data_criacao` aceitam. Tire os três primeiros do corpo quando a leitura os trouxer `null`.
 
 ## Desenvolvimento
 
@@ -394,10 +405,12 @@ data em que o Mercos salvou o arquivo OpenAPI e o hash do índice `llms.txt` com
 Correções manuais da especificação ficam em `spec/patches.json`, cada uma com o motivo. Rodar
 `pnpm spec` de novo e olhar o `git diff` mostra o que mudou na API.
 
-O script de junção também conserta três defeitos que se repetem nas páginas. Quando a página
+O script de junção também conserta defeitos que se repetem nas páginas. Quando a página
 declara um objeto e o próprio exemplo mostra uma lista, ou o contrário, vale o exemplo. Quando duas
 páginas documentam a mesma rota com corpos diferentes, os corpos viram um `oneOf` só. Quando a
-descrição de um campo diz que o Mercos devolve ou aceita `null`, o campo passa a aceitar `null`.
+descrição de um campo diz que o Mercos devolve ou aceita `null`, ou o exemplo da página mostra um, o
+campo passa a aceitar `null`. Quando a lista e a leitura por ID declaram campos diferentes, as duas ficam
+com todos. E o nome de um campo perde o acento ou o espaço que a página põe a mais.
 
 Os testes usam um `fetch` falso e um relógio falso, sem rede. As fixtures vêm dos exemplos da
 documentação pública.

@@ -1,7 +1,7 @@
 // Only the resources the SDK covers go in. The examples come from the public docs, with no real data.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { PATHS } from "../src/resources/paths.ts";
-import { SPEC_FILE } from "./lib/docs.ts";
+import { SPEC_FILE, unwrap } from "./lib/docs.ts";
 
 const OUTPUT_DIR = "test/fixtures";
 const COVERED = new Set<string>(Object.values(PATHS));
@@ -41,16 +41,6 @@ function variantExamples(media: Media | undefined): Map<string, unknown> {
     if (variant !== firstVariant && !variants.has(variant)) variants.set(variant, unwrap(example.value));
   }
   return variants;
-}
-
-/** Some examples were published as JSON inside a string. Text that isn't JSON stays as it is. */
-function unwrap(value: unknown): unknown {
-  if (typeof value !== "string") return value;
-  try {
-    return JSON.parse(value);
-  } catch {
-    return value;
-  }
 }
 
 const spec = JSON.parse(readFileSync(SPEC_FILE, "utf8")) as { paths: Record<string, Record<string, Operation>> };

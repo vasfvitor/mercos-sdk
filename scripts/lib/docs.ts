@@ -58,3 +58,13 @@ export function extractOpenApi(markdown: string): Record<string, unknown> | unde
   const match = markdown.match(/# OpenAPI definition\s*\n+(`{3,})json\n([\s\S]*?)\n\1/);
   return match ? (JSON.parse(match[2]!) as Record<string, unknown>) : undefined;
 }
+
+/** Some examples were published as JSON inside a string. Text that isn't JSON stays as it is. */
+export function unwrap(value: unknown): unknown {
+  if (typeof value !== "string") return value;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return value;
+  }
+}

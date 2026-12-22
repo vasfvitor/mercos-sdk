@@ -2,6 +2,43 @@
 
 This project follows [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+One record of each of 19 resources was read by ID from the sandbox on 2026-12-21, and every response
+example was checked against its own schema.
+
+- **Changed in the types:** more fields can be `null`, because the example of the page has it. Code that
+  reads one of them as a plain value stops compiling and needs a check:
+  - Orders: `observacoes`. Mercos refuses that `null` in a write, so take it out of the body.
+  - Customers: `valor_data`, `valor_arquivo`, and `valor_decimal` of an extra field, as the sandbox returned.
+  - `/v1/titulos`: `data_pagamento`, `numero_parcela`, `numero_documento`, and `link_pdf`.
+  - `/v1/funil/{funil_id}/oportunidades`: `pedido_id`, `motivo_perda_id`, `observacao_resultado`, and
+    `codigo_oportunidade_integracao`.
+  - `/v1/configuracoes_icms_st`: `valor_mva` and `preco_considerado_no_calculo`.
+  - `/v1/variacoes`: `cor` of an item.
+- **Changed in the types:** `/v1/variacoes/{id}` and `/v1/pedidos/{id}/status` return a list, and the types
+  said one record.
+- **Changed in the types:** `itens_variacoes_ids` of a grid product is a list of numbers, not of objects,
+  and `valor_decimal` of a customer's extra field is a number, not a string.
+- Fixed in the types: the list and the read by ID have the same fields, on every resource.
+- Fixed in the types: a write takes `null` where the sandbox took it, so more of what was read goes back:
+  - Products: `unidade`, `observacoes`, `preco_minimo`, `saldo_estoque`, `multiplo`, `peso_bruto`,
+    `largura`, `altura`, `comprimento`, `codigo_ncm`, and `quantidade_itens_na_unidade`.
+  - Customers: `cnpj`, `nome_fantasia`, `rua`, and `numero`.
+  - Orders: `data_criacao`, `tipo_pedido_id`, `transportadora_id`, and `valor_frete`.
+  - `/v1/titulos`: `data_pagamento`, `link_pdf`, and `numero_parcela`. `/v1/transportadoras`: `estado`.
+- Fixed in the types: an update of `/v1/campos_extras` needs no `tipo`, and one of
+  `/v1/campos_extras_cliente` doesn't take it.
+- Added to the types: `numero_parcela` in a write of `/v1/titulos`, `slug` in `/v1/politicas_comerciais`,
+  and `campo_id` of an item in `/v1/campos_extras_cliente`. `excluido`, in an update of `/v1/promocoes`,
+  loses the accent that the page has in it.
+- An invalid `Date` in `changedAfter`, `since`, or `mercosTimestamp` throws a `MercosError` of kind
+  `config`. Before, it threw a `RangeError`.
+- Fixed in the descriptions: `excluido: true`, in the filters of products and customers, lists only the
+  deleted ones. The description said that it included them.
+- The READMEs list the `http` kind of error, and say that a cancelled call throws the reason of its
+  `signal`. The English one has the six notes about the sandbox that only the Portuguese one had.
+
 ## 0.8.0 - 2026-12-21
 
 - **Changed:** a list with no `changedAfter` returns the deleted records on every route, with

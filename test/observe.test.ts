@@ -193,3 +193,9 @@ test("a Date in `since` and in `changedAfter` goes out in Brazilian time, as Mer
     ["2026-09-20 21:12:36", "2026-09-20 21:12:36"],
   );
 });
+
+test("an invalid Date is a config error, before any request", async () => {
+  const { mercos, calls } = fake([]);
+  await assert.rejects(collect(mercos.clientes.list({ changedAfter: new Date("soon") })), rejectsWith("config"));
+  assert.equal(calls.length, 0);
+});

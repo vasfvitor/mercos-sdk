@@ -29,8 +29,8 @@
     "reason": "The pages declare an array and show an array example, but the sandbox returned a single object for these: the read by integration code on 2026-12-21, the others on 2026-09-19."
   },
   "lists": {
-    "paths": ["/v1/nota_fiscal"],
-    "reason": "The page declares an object and its example is empty, but the sandbox returned a list on 2026-12-21."
+    "paths": ["/v1/nota_fiscal", "/v1/variacoes/{id}", "/v1/pedidos/{id}/status"],
+    "reason": "The pages declare an object, and the sandbox returned a list on 2026-12-21: of one variation in the read by ID, and of every status that the order had."
   },
   "types": [
     {
@@ -300,6 +300,29 @@
         }
       },
       "reason": "The update of a grid product declares a string. The other bodies and the prose say a number."
+    },
+    {
+      "in": ["reads"],
+      "resource": "/v1/produtos",
+      "fields": {
+        "produtos_grade.itens_variacoes_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "reason": "The pages declare a list of objects and show a list of IDs. The sandbox returned IDs on 2026-12-21."
+    },
+    {
+      "in": ["reads"],
+      "resource": "/v1/clientes",
+      "fields": {
+        "extras.valor_decimal": {
+          "type": "number"
+        }
+      },
+      "reason": "The pages declare a string. Their prose says a number, and the order pages declare one."
     }
   ],
   "missing": [
@@ -352,77 +375,127 @@
         }
       },
       "reason": "The sandbox returned it in every record on 2026-12-21, and in the read by ID. The pages leave it out."
+    },
+    {
+      "resource": "/v1/campos_extras_cliente",
+      "fields": {
+        "itens.campo_id": {
+          "type": "integer",
+          "description": "Identificador único do campo extra."
+        }
+      },
+      "reason": "The prose and the example of the page have it. The schema leaves it out."
+    },
+    {
+      "resource": "/v1/politicas_comerciais",
+      "fields": {
+        "slug": {
+          "type": "string",
+          "description": "Identificador único da política comercial. Não muda quando a política é modificada."
+        }
+      },
+      "reason": "The prose of the page has it. The schema leaves it out."
     }
   ],
-  "sameRecord": {
-    "resources": ["/v2/pedidos", "/v1/campos_extras"],
-    "reason": "The sandbox returned the same fields from the list and from the read by ID: orders on 2026-09-20, extra fields on 2026-12-21. Each page declares only some of them."
-  },
-  "nulls": {
-    "fields": {
-      "/v1/produtos": [
-        "unidade",
-        "observacoes",
-        "preco_minimo",
-        "saldo_estoque",
-        "multiplo",
-        "peso_bruto",
-        "largura",
-        "altura",
-        "comprimento"
-      ],
-      "/v2/pedidos": [
-        "valor_frete",
-        "condicao_pagamento",
-        "cliente_nome_fantasia",
-        "cliente_cnpj",
-        "cliente_inscricao_estadual",
-        "cliente_rua",
-        "cliente_numero",
-        "cliente_complemento",
-        "cliente_cep",
-        "cliente_bairro",
-        "status_custom_id",
-        "data_criacao",
-        "cupom_de_desconto",
-        "itens.desconto_de_cupom",
-        "extras.valor_decimal",
-        "endereco_entrega.id",
-        "endereco_entrega.cep",
-        "endereco_entrega.endereco",
-        "endereco_entrega.numero",
-        "endereco_entrega.complemento",
-        "endereco_entrega.bairro",
-        "endereco_entrega.cidade",
-        "endereco_entrega.estado",
-        "pedido_origem_id",
-        "itens.grupo_grades",
-        "itens.produto_agregador_id"
-      ],
-      "/v1/clientes": ["cnpj", "nome_fantasia", "rua", "numero"],
-      "/v1/tabelas_preco": ["acrescimo", "desconto"],
-      "/v1/condicoes_pagamento": ["valor_minimo"],
-      "/v1/transportadoras": ["estado"],
-      "/v2/nota_fiscal": ["pedido_id", "link_pdf"],
-      "/v1/configuracoes_icms_st": ["nome_excecao_fiscal", "valor_pmc", "reducao_de_base"],
-      "/v1/pedidos": [
-        "tipo_pedido_id",
-        "condicao_pagamento",
-        "data_criacao",
-        "extras.valor_decimal",
-        "endereco_entrega.id",
-        "endereco_entrega.cep",
-        "endereco_entrega.endereco",
-        "endereco_entrega.numero",
-        "endereco_entrega.complemento",
-        "endereco_entrega.bairro",
-        "endereco_entrega.cidade",
-        "endereco_entrega.estado"
-      ],
-      "/v1/nota_fiscal": ["pedido_id", "link_pdf"]
+  "nulls": [
+    {
+      "in": ["reads"],
+      "fields": {
+        "/v1/produtos": [
+          "unidade",
+          "observacoes",
+          "preco_minimo",
+          "saldo_estoque",
+          "multiplo",
+          "peso_bruto",
+          "largura",
+          "altura",
+          "comprimento"
+        ],
+        "/v2/pedidos": [
+          "valor_frete",
+          "condicao_pagamento",
+          "cliente_nome_fantasia",
+          "cliente_cnpj",
+          "cliente_inscricao_estadual",
+          "cliente_rua",
+          "cliente_numero",
+          "cliente_complemento",
+          "cliente_cep",
+          "cliente_bairro",
+          "status_custom_id",
+          "data_criacao",
+          "cupom_de_desconto",
+          "itens.desconto_de_cupom",
+          "extras.valor_decimal",
+          "endereco_entrega.id",
+          "endereco_entrega.cep",
+          "endereco_entrega.endereco",
+          "endereco_entrega.numero",
+          "endereco_entrega.complemento",
+          "endereco_entrega.bairro",
+          "endereco_entrega.cidade",
+          "endereco_entrega.estado",
+          "pedido_origem_id",
+          "itens.grupo_grades",
+          "itens.produto_agregador_id"
+        ],
+        "/v1/clientes": [
+          "cnpj",
+          "nome_fantasia",
+          "rua",
+          "numero",
+          "extras.valor_data",
+          "extras.valor_arquivo",
+          "extras.valor_decimal"
+        ],
+        "/v1/tabelas_preco": ["acrescimo", "desconto"],
+        "/v1/condicoes_pagamento": ["valor_minimo"],
+        "/v1/transportadoras": ["estado"],
+        "/v2/nota_fiscal": ["pedido_id", "link_pdf"],
+        "/v1/configuracoes_icms_st": ["nome_excecao_fiscal", "valor_pmc", "reducao_de_base"],
+        "/v1/pedidos": [
+          "tipo_pedido_id",
+          "condicao_pagamento",
+          "data_criacao",
+          "extras.valor_decimal",
+          "endereco_entrega.id",
+          "endereco_entrega.cep",
+          "endereco_entrega.endereco",
+          "endereco_entrega.numero",
+          "endereco_entrega.complemento",
+          "endereco_entrega.bairro",
+          "endereco_entrega.cidade",
+          "endereco_entrega.estado"
+        ],
+        "/v1/nota_fiscal": ["pedido_id", "link_pdf"]
+      },
+      "reason": "The sandbox returned null in each of these on 2026-12-21, and the pages declare a plain type. An example already covers some of them, and the measurement holds if the example changes."
     },
-    "reason": "The sandbox returned null in each of these on 2026-12-21. The pages declare a plain type and say nothing about null."
-  },
+    {
+      "in": ["writes"],
+      "fields": {
+        "/v1/produtos": [
+          "unidade",
+          "observacoes",
+          "preco_minimo",
+          "saldo_estoque",
+          "multiplo",
+          "peso_bruto",
+          "largura",
+          "altura",
+          "comprimento",
+          "codigo_ncm",
+          "quantidade_itens_na_unidade"
+        ],
+        "/v1/clientes": ["cnpj", "nome_fantasia", "rua", "numero"],
+        "/v2/pedidos": ["data_criacao", "tipo_pedido_id", "transportadora_id", "valor_frete"],
+        "/v1/titulos": ["data_pagamento", "link_pdf", "numero_parcela"],
+        "/v1/transportadoras": ["estado"]
+      },
+      "reason": "The sandbox took null in each of these on 2026-12-21, in a create and in an update, except quantidade_itens_na_unidade, tested in a create. It refused null in condicao_pagamento, data_emissao, and observacoes of an order, and in numero_documento of a receivable, although a read returns null in some of them."
+    }
+  ],
   "set": [
     {
       "pointers": [
@@ -542,15 +615,6 @@
     },
     {
       "pointers": [
-        "/paths/~1v1~1campos_extras/post/requestBody/content/application~1json/schema/properties/obrigatorio"
-      ],
-      "value": {
-        "type": "boolean"
-      },
-      "reason": "The example sends it, and the schema leaves it out."
-    },
-    {
-      "pointers": [
         "/paths/~1v1~1faturamento~1{id}/put/requestBody/content/application~1json/schema/properties/excluido"
       ],
       "value": {
@@ -592,6 +656,29 @@
       ],
       "value": ["tabela_id", "preco", "produto_id"],
       "reason": "The example creates a link with no ID. The schema requires the ID, which a new link doesn't have."
+    },
+    {
+      "pointers": [
+        "/paths/~1v1~1titulos/post/requestBody/content/application~1json/schema/properties/numero_parcela",
+        "/paths/~1v1~1titulos~1{id}/put/requestBody/content/application~1json/schema/properties/numero_parcela"
+      ],
+      "value": {
+        "type": "integer",
+        "description": "Número da parcela do título."
+      },
+      "reason": "The prose of the page documents it for a create and an update. The schemas leave it out."
+    },
+    {
+      "pointers": [
+        "/paths/~1v1~1campos_extras_cliente~1{id}/put/requestBody/content/application~1json/schema/properties/tipo"
+      ],
+      "value": null,
+      "reason": "The sandbox answered 422 to it on 2026-12-21: \"extra keys not allowed\"."
+    },
+    {
+      "pointers": ["/paths/~1v1~1campos_extras~1{id}/put/requestBody/content/application~1json/schema/required"],
+      "value": ["nome"],
+      "reason": "The schema requires tipo too, and the sandbox took an update without it on 2026-12-21."
     }
   ]
 }

@@ -21,7 +21,7 @@ import type {
 import type { CrudResource, DivisaoFilters, IntegrationCodeAccess, ReadOnlyResource } from "./base.ts";
 
 export type ClienteFilters = {
-  /** Whether the list includes deleted customers. */
+  /** `true` lists only the deleted customers, and `false` only the others. Without it, both come. */
   excluido?: boolean;
 };
 

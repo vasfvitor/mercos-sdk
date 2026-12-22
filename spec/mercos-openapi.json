@@ -1424,7 +1424,7 @@
                     "type": "string",
                     "description": "Nome do campo extra."
                   },
-                  "obrigatório": {
+                  "obrigatorio": {
                     "type": "boolean",
                     "description": "Indica se o campo é de preenchimento obrigatório."
                   },
@@ -1468,9 +1468,6 @@
                       "type": "object"
                     },
                     "description": "Lista de itens disponíveis."
-                  },
-                  "obrigatorio": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -1594,6 +1591,10 @@
                             },
                             "ordem": {
                               "type": "integer"
+                            },
+                            "campo_id": {
+                              "type": "integer",
+                              "description": "Identificador único do campo extra."
                             }
                           }
                         },
@@ -2053,10 +2054,6 @@
                     "type": "string",
                     "description": "Nome do campo extra."
                   },
-                  "tipo": {
-                    "type": "string",
-                    "description": "(\"0\") Texto, (\"1\") Data, (\"2\") Numérico, (\"3\") Lista, (\"4\") Arquivo."
-                  },
                   "obrigatorio": {
                     "type": "boolean",
                     "description": "Indica obrigatoriedade do campo extra."
@@ -2461,7 +2458,6 @@
                   }
                 },
                 "required": [
-                  "tipo",
                   "nome"
                 ]
               }
@@ -3393,6 +3389,14 @@
                             },
                             "estado": {
                               "type": "string"
+                            },
+                            "ultima_alteracao": {
+                              "type": "string",
+                              "example": "2023-06-28 15:08:26"
+                            },
+                            "complemento": {
+                              "type": "string",
+                              "example": ""
                             }
                           },
                           "type": "object"
@@ -3421,11 +3425,13 @@
                             },
                             "valor_data": {
                               "type": "string",
-                              "description": "Retorna uma data se o campo for do tipo data."
+                              "description": "Retorna uma data se o campo for do tipo data.",
+                              "nullable": true
                             },
                             "valor_decimal": {
-                              "type": "string",
-                              "description": "Retorna um Double se o campo for do tipo numérico."
+                              "description": "Retorna um Double se o campo for do tipo numérico.",
+                              "type": "number",
+                              "nullable": true
                             },
                             "nome_arquivo": {
                               "type": "string",
@@ -3433,7 +3439,8 @@
                             },
                             "valor_arquivo": {
                               "type": "string",
-                              "description": "Retorna o valor do arquivo se o campo for do tipo arquivo."
+                              "description": "Retorna o valor do arquivo se o campo for do tipo arquivo.",
+                              "nullable": true
                             },
                             "valor_lista": {
                               "type": "array",
@@ -3739,7 +3746,8 @@
                   },
                   "nome_fantasia": {
                     "type": "string",
-                    "description": "Nome fantasia (pessoa jurídica) / Apelido (pessoa física)."
+                    "description": "Nome fantasia (pessoa jurídica) / Apelido (pessoa física).",
+                    "nullable": true
                   },
                   "tipo": {
                     "type": "string",
@@ -3747,7 +3755,8 @@
                   },
                   "cnpj": {
                     "type": "string",
-                    "description": "CNPJ para pessoa jurídica, CPF para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação."
+                    "description": "CNPJ para pessoa jurídica, CPF para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação.",
+                    "nullable": true
                   },
                   "codigo_cliente_integracao": {
                     "type": "string",
@@ -3765,11 +3774,13 @@
                   },
                   "rua": {
                     "type": "string",
-                    "description": "Rua do endereço do cliente."
+                    "description": "Rua do endereço do cliente.",
+                    "nullable": true
                   },
                   "numero": {
                     "type": "string",
-                    "description": "Número do endereço do cliente."
+                    "description": "Número do endereço do cliente.",
+                    "nullable": true
                   },
                   "complemento": {
                     "type": "string",
@@ -5177,7 +5188,16 @@
                       "type": "array",
                       "items": {
                         "type": "object",
-                        "properties": {}
+                        "properties": {
+                          "limite_disponivel": {
+                            "type": "number",
+                            "format": "float"
+                          },
+                          "limite_total": {
+                            "type": "number",
+                            "format": "float"
+                          }
+                        }
                       },
                       "description": "Lista de objetos LimiteCreditoCliente, cada elemento da lista é um objeto no formato: \\{\"limite_disponivel\": Float, \"limite_total\": Float\\}"
                     },
@@ -5306,11 +5326,13 @@
                           },
                           "valor_data": {
                             "type": "string",
-                            "description": "Retorna uma data se o campo for do tipo data."
+                            "description": "Retorna uma data se o campo for do tipo data.",
+                            "nullable": true
                           },
                           "valor_decimal": {
-                            "type": "string",
-                            "description": "Retorna um Double se o campo for do tipo numérico."
+                            "description": "Retorna um Double se o campo for do tipo numérico.",
+                            "type": "number",
+                            "nullable": true
                           },
                           "nome_arquivo": {
                             "type": "string",
@@ -5318,7 +5340,8 @@
                           },
                           "valor_arquivo": {
                             "type": "string",
-                            "description": "Retorna o valor do arquivo se o campo for do tipo arquivo."
+                            "description": "Retorna o valor do arquivo se o campo for do tipo arquivo.",
+                            "nullable": true
                           },
                           "valor_lista": {
                             "type": "array",
@@ -5422,6 +5445,18 @@
                       "example": [
                         987
                       ]
+                    },
+                    "motivo_bloqueio_id": {
+                      "type": "integer",
+                      "description": "Identificador único do motivo de bloqueio do cliente."
+                    },
+                    "segmento_id": {
+                      "type": "integer",
+                      "description": "Identificador do segmento do cliente para diferenciação em relatórios e políticas comerciais. Ex: 123."
+                    },
+                    "rede_id": {
+                      "type": "integer",
+                      "description": "Identificador da rede do cliente para diferenciação em relatórios. Ex: 456."
                     }
                   },
                   "required": [
@@ -5626,7 +5661,8 @@
                   },
                   "nome_fantasia": {
                     "type": "string",
-                    "description": "Nome fantasia (pessoa jurídica) / Apelido (pessoa física)."
+                    "description": "Nome fantasia (pessoa jurídica) / Apelido (pessoa física).",
+                    "nullable": true
                   },
                   "tipo": {
                     "type": "string",
@@ -5634,7 +5670,8 @@
                   },
                   "cnpj": {
                     "type": "string",
-                    "description": "CNPJ para pessoa jurídica, CPF para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação."
+                    "description": "CNPJ para pessoa jurídica, CPF para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação.",
+                    "nullable": true
                   },
                   "codigo_cliente_integracao": {
                     "type": "string",
@@ -5652,11 +5689,13 @@
                   },
                   "rua": {
                     "type": "string",
-                    "description": "Rua do endereço do cliente."
+                    "description": "Rua do endereço do cliente.",
+                    "nullable": true
                   },
                   "numero": {
                     "type": "string",
-                    "description": "Número do endereço do cliente."
+                    "description": "Número do endereço do cliente.",
+                    "nullable": true
                   },
                   "complemento": {
                     "type": "string",
@@ -6172,7 +6211,16 @@
                       "type": "array",
                       "items": {
                         "type": "object",
-                        "properties": {}
+                        "properties": {
+                          "limite_disponivel": {
+                            "type": "number",
+                            "format": "float"
+                          },
+                          "limite_total": {
+                            "type": "number",
+                            "format": "float"
+                          }
+                        }
                       },
                       "description": "Lista de objetos LimiteCreditoCliente, cada elemento da lista é um objeto no formato: \\{\"limite_disponivel\": Float, \"limite_total\": Float\\}"
                     },
@@ -6301,11 +6349,13 @@
                           },
                           "valor_data": {
                             "type": "string",
-                            "description": "Retorna uma data se o campo for do tipo data."
+                            "description": "Retorna uma data se o campo for do tipo data.",
+                            "nullable": true
                           },
                           "valor_decimal": {
-                            "type": "string",
-                            "description": "Retorna um Double se o campo for do tipo numérico."
+                            "description": "Retorna um Double se o campo for do tipo numérico.",
+                            "type": "number",
+                            "nullable": true
                           },
                           "nome_arquivo": {
                             "type": "string",
@@ -6313,7 +6363,8 @@
                           },
                           "valor_arquivo": {
                             "type": "string",
-                            "description": "Retorna o valor do arquivo se o campo for do tipo arquivo."
+                            "description": "Retorna o valor do arquivo se o campo for do tipo arquivo.",
+                            "nullable": true
                           },
                           "valor_lista": {
                             "type": "array",
@@ -6417,6 +6468,18 @@
                       "example": [
                         987
                       ]
+                    },
+                    "motivo_bloqueio_id": {
+                      "type": "integer",
+                      "description": "Identificador único do motivo de bloqueio do cliente."
+                    },
+                    "segmento_id": {
+                      "type": "integer",
+                      "description": "Identificador do segmento do cliente para diferenciação em relatórios e políticas comerciais. Ex: 123."
+                    },
+                    "rede_id": {
+                      "type": "integer",
+                      "description": "Identificador da rede do cliente para diferenciação em relatórios. Ex: 456."
                     }
                   },
                   "required": [
@@ -6621,7 +6684,8 @@
                   },
                   "nome_fantasia": {
                     "type": "string",
-                    "description": "Nome fantasia (pessoa jurídica) / Apelido (pessoa física)."
+                    "description": "Nome fantasia (pessoa jurídica) / Apelido (pessoa física).",
+                    "nullable": true
                   },
                   "tipo": {
                     "type": "string",
@@ -6629,7 +6693,8 @@
                   },
                   "cnpj": {
                     "type": "string",
-                    "description": "CNPJ para pessoa jurídica, CPF para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação."
+                    "description": "CNPJ para pessoa jurídica, CPF para pessoa física. Aceita CNPJ no formato numérico (14 dígitos) ou alfanumérico (14 caracteres com letras A-Z permitidas nos 12 primeiros). Apenas números, sem pontuação.",
+                    "nullable": true
                   },
                   "codigo_cliente_integracao": {
                     "type": "string",
@@ -6647,11 +6712,13 @@
                   },
                   "rua": {
                     "type": "string",
-                    "description": "Rua do endereço do cliente."
+                    "description": "Rua do endereço do cliente.",
+                    "nullable": true
                   },
                   "numero": {
                     "type": "string",
-                    "description": "Número do endereço do cliente."
+                    "description": "Número do endereço do cliente.",
+                    "nullable": true
                   },
                   "complemento": {
                     "type": "string",
@@ -14907,7 +14974,8 @@
                       "valor_mva": {
                         "type": "number",
                         "format": "double",
-                        "description": "A Margem de Valor Agregado (em percentual). Utilizado quando `tipo_st` for `\"MVA\"`."
+                        "description": "A Margem de Valor Agregado (em percentual). Utilizado quando `tipo_st` for `\"MVA\"`.",
+                        "nullable": true
                       },
                       "valor_pmc": {
                         "type": "number",
@@ -14933,7 +15001,8 @@
                       },
                       "preco_considerado_no_calculo": {
                         "type": "string",
-                        "description": "Utilizado quando tipo_st for `\"MVA\"`. Define o preço base do cálculo: `\"PRECO_LIQUIDO\"` (padrão) ou `\"TABELA_DE_PRECO\"`."
+                        "description": "Utilizado quando tipo_st for `\"MVA\"`. Define o preço base do cálculo: `\"PRECO_LIQUIDO\"` (padrão) ou `\"TABELA_DE_PRECO\"`.",
+                        "nullable": true
                       },
                       "reducao_de_base": {
                         "type": "number",
@@ -15372,7 +15441,8 @@
                     "valor_mva": {
                       "type": "number",
                       "format": "double",
-                      "description": "A Margem de Valor Agregado (em percentual). Utilizado quando `tipo_st` for `\"MVA\"`."
+                      "description": "A Margem de Valor Agregado (em percentual). Utilizado quando `tipo_st` for `\"MVA\"`.",
+                      "nullable": true
                     },
                     "valor_pmc": {
                       "type": "number",
@@ -15398,7 +15468,8 @@
                     },
                     "preco_considerado_no_calculo": {
                       "type": "string",
-                      "description": "Utilizado quando tipo_st for `\"MVA\"`. Define o preço base do cálculo: `\"PRECO_LIQUIDO\"` (padrão) ou `\"TABELA_DE_PRECO\"`."
+                      "description": "Utilizado quando tipo_st for `\"MVA\"`. Define o preço base do cálculo: `\"PRECO_LIQUIDO\"` (padrão) ou `\"TABELA_DE_PRECO\"`.",
+                      "nullable": true
                     },
                     "reducao_de_base": {
                       "type": "number",
@@ -24080,15 +24151,18 @@
                       },
                       "pedido_id": {
                         "type": "integer",
-                        "description": "Identificador do pedido vinculado (se houver)."
+                        "description": "Identificador do pedido vinculado (se houver).",
+                        "nullable": true
                       },
                       "motivo_perda_id": {
                         "type": "integer",
-                        "description": "Identificador do motivo de perda (quando status é `3` - PERDIDA)."
+                        "description": "Identificador do motivo de perda (quando status é `3` - PERDIDA).",
+                        "nullable": true
                       },
                       "observacao_resultado": {
                         "type": "string",
-                        "description": "Observação sobre o resultado da oportunidade."
+                        "description": "Observação sobre o resultado da oportunidade.",
+                        "nullable": true
                       },
                       "uuid": {
                         "type": "string",
@@ -24103,7 +24177,8 @@
                       "codigo_oportunidade_integracao": {
                         "type": "string",
                         "example": "OP-1000",
-                        "description": "Código da oportunidade no sistema que está integrando ao Mercos."
+                        "description": "Código da oportunidade no sistema que está integrando ao Mercos.",
+                        "nullable": true
                       },
                       "data_de_criacao": {
                         "type": "string",
@@ -27774,7 +27849,8 @@
                       "observacoes": {
                         "type": "string",
                         "example": "Envio após 1 dia útil.",
-                        "description": "Informações adicionais que o vendedor registrou no pedido."
+                        "description": "Informações adicionais que o vendedor registrou no pedido.",
+                        "nullable": true
                       },
                       "numero": {
                         "type": "integer",
@@ -28748,10 +28824,15 @@
                     },
                     "divisao_id": {
                       "description": "Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões."
+                    },
+                    "ultima_alteracao": {
+                      "type": "string",
+                      "example": "2017-02-20 09:19:20"
                     }
                   },
                   "required": [
-                    "id"
+                    "id",
+                    "ultima_alteracao"
                   ]
                 }
               }
@@ -29351,34 +29432,37 @@
                   }
                 },
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "integer",
-                      "example": 99,
-                      "default": 0
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "example": 99,
+                        "default": 0
+                      },
+                      "status_id": {
+                        "type": "integer",
+                        "example": 3,
+                        "default": 0
+                      },
+                      "status_nome": {
+                        "type": "string",
+                        "example": "Emitindo NF-e"
+                      },
+                      "data_criacao": {
+                        "type": "string",
+                        "example": "2017-02-21 10:50:35"
+                      },
+                      "anotacao": {
+                        "type": "string",
+                        "example": "Anotação da troca de status"
+                      }
                     },
-                    "status_id": {
-                      "type": "integer",
-                      "example": 3,
-                      "default": 0
-                    },
-                    "status_nome": {
-                      "type": "string",
-                      "example": "Emitindo NF-e"
-                    },
-                    "data_criacao": {
-                      "type": "string",
-                      "example": "2017-02-21 10:50:35"
-                    },
-                    "anotacao": {
-                      "type": "string",
-                      "example": "Anotação da troca de status"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ]
+                    "required": [
+                      "id"
+                    ]
+                  }
                 }
               }
             }
@@ -30666,6 +30750,10 @@
                           }
                         },
                         "description": "Lista contendo os ids das regras desta política comercial: "
+                      },
+                      "slug": {
+                        "type": "string",
+                        "description": "Identificador único da política comercial. Não muda quando a política é modificada."
                       }
                     },
                     "required": [
@@ -30921,6 +31009,10 @@
                         }
                       },
                       "description": "Lista contendo os ids das regras desta política comercial: "
+                    },
+                    "slug": {
+                      "type": "string",
+                      "description": "Identificador único da política comercial. Não muda quando a política é modificada."
                     }
                   },
                   "required": [
@@ -31163,11 +31255,10 @@
                               "description": "Código de referência do produto"
                             },
                             "itens_variacoes_ids": {
-                              "type": "array",
                               "description": "Lista de itens de variação IDs que devem ser vinculadas ao produto grade.",
+                              "type": "array",
                               "items": {
-                                "properties": {},
-                                "type": "object"
+                                "type": "integer"
                               }
                             },
                             "itens_variacoes_nomes": {
@@ -31732,23 +31823,27 @@
                       "unidade": {
                         "type": "string",
                         "default": "UN",
-                        "description": "Unidade de medida do produto, por exemplo \"Kg\" ou \"Cx\". Opcional."
+                        "description": "Unidade de medida do produto, por exemplo \"Kg\" ou \"Cx\". Opcional.",
+                        "nullable": true
                       },
                       "quantidade_itens_na_unidade": {
                         "type": "integer",
                         "minimum": 1,
                         "maximum": 999999999,
-                        "description": "Quantidade de itens contidos em uma unidade do produto, por exemplo 12 para uma caixa com 12 itens. Número inteiro entre 1 e 999999999. Opcional."
+                        "description": "Quantidade de itens contidos em uma unidade do produto, por exemplo 12 para uma caixa com 12 itens. Número inteiro entre 1 e 999999999. Opcional.",
+                        "nullable": true
                       },
                       "observacoes": {
                         "type": "string",
                         "default": "Cadastro de teste",
-                        "description": "Utilize para guardar quaisquer informações que não tenham campos específicos."
+                        "description": "Utilize para guardar quaisquer informações que não tenham campos específicos.",
+                        "nullable": true
                       },
                       "codigo_ncm": {
                         "type": "string",
                         "default": "2828.90.11",
-                        "description": "Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST."
+                        "description": "Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST.",
+                        "nullable": true
                       },
                       "preco_tabela": {
                         "type": "number",
@@ -31760,7 +31855,8 @@
                         "type": "number",
                         "format": "double",
                         "default": "1",
-                        "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro)."
+                        "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro).",
+                        "nullable": true
                       },
                       "moeda": {
                         "type": "string",
@@ -31771,7 +31867,8 @@
                         "type": "number",
                         "format": "double",
                         "default": "100",
-                        "description": "Saldo de estoque do produto. Valor máximo suportado: 9999999.99"
+                        "description": "Saldo de estoque do produto. Valor máximo suportado: 9999999.99",
+                        "nullable": true
                       },
                       "ipi": {
                         "type": "number",
@@ -31809,31 +31906,36 @@
                         "type": "number",
                         "format": "double",
                         "default": "1",
-                        "description": "Múltiplo de venda do produto."
+                        "description": "Múltiplo de venda do produto.",
+                        "nullable": true
                       },
                       "peso_bruto": {
                         "type": "number",
                         "format": "double",
                         "default": "5",
-                        "description": "Peso bruto do produto em kg (com até 3 casas decimais)."
+                        "description": "Peso bruto do produto em kg (com até 3 casas decimais).",
+                        "nullable": true
                       },
                       "largura": {
                         "type": "number",
                         "format": "double",
                         "default": "10",
-                        "description": "Largura da embalagem do produto em centímetros (com até 5 casas decimais)."
+                        "description": "Largura da embalagem do produto em centímetros (com até 5 casas decimais).",
+                        "nullable": true
                       },
                       "altura": {
                         "type": "number",
                         "format": "double",
                         "default": "10",
-                        "description": "Altura da embalagem do produto em centímetros (com até 5 casas decimais)."
+                        "description": "Altura da embalagem do produto em centímetros (com até 5 casas decimais).",
+                        "nullable": true
                       },
                       "comprimento": {
                         "type": "number",
                         "format": "double",
                         "default": "10",
-                        "description": "Comprimento da embalagem do produto em centímetros (com até 5 casas decimais)."
+                        "description": "Comprimento da embalagem do produto em centímetros (com até 5 casas decimais).",
+                        "nullable": true
                       },
                       "peso_dimensoes_unitario": {
                         "description": "Indica se o peso bruto e as dimensões (Largura, Altura e Comprimento) informadas são unitárias. Em caso de caixa master esse campo deve ser enviado como falso.",
@@ -31900,21 +32002,25 @@
                       },
                       "unidade": {
                         "type": "string",
-                        "description": "Unidade de medida do produto, por exemplo \"Kg\" ou \"Cx\". Opcional."
+                        "description": "Unidade de medida do produto, por exemplo \"Kg\" ou \"Cx\". Opcional.",
+                        "nullable": true
                       },
                       "quantidade_itens_na_unidade": {
                         "type": "integer",
                         "minimum": 1,
                         "maximum": 999999999,
-                        "description": "Quantidade de itens contidos em uma unidade do produto, por exemplo 12 para uma caixa com 12 itens. Número inteiro entre 1 e 999999999. Opcional."
+                        "description": "Quantidade de itens contidos em uma unidade do produto, por exemplo 12 para uma caixa com 12 itens. Número inteiro entre 1 e 999999999. Opcional.",
+                        "nullable": true
                       },
                       "observacoes": {
                         "type": "string",
-                        "description": "Utilize para guardar quaisquer informações que não tenham campos específicos."
+                        "description": "Utilize para guardar quaisquer informações que não tenham campos específicos.",
+                        "nullable": true
                       },
                       "codigo_ncm": {
                         "type": "string",
-                        "description": "Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST."
+                        "description": "Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST.",
+                        "nullable": true
                       },
                       "preco_tabela": {
                         "type": "number",
@@ -31925,7 +32031,8 @@
                       "preco_minimo": {
                         "type": "number",
                         "format": "double",
-                        "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro)."
+                        "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro).",
+                        "nullable": true
                       },
                       "moeda": {
                         "type": "string",
@@ -31934,7 +32041,8 @@
                       "saldo_estoque": {
                         "type": "number",
                         "format": "double",
-                        "description": "Saldo de estoque do produto. Valor máximo suportado: 9999999.99."
+                        "description": "Saldo de estoque do produto. Valor máximo suportado: 9999999.99.",
+                        "nullable": true
                       },
                       "ipi": {
                         "type": "number",
@@ -31967,27 +32075,32 @@
                       "multiplo": {
                         "type": "number",
                         "format": "double",
-                        "description": "Múltiplo de venda do produto."
+                        "description": "Múltiplo de venda do produto.",
+                        "nullable": true
                       },
                       "peso_bruto": {
                         "type": "number",
                         "format": "double",
-                        "description": "Peso bruto do produto em kg, com até 3 casas decimais."
+                        "description": "Peso bruto do produto em kg, com até 3 casas decimais.",
+                        "nullable": true
                       },
                       "largura": {
                         "type": "number",
                         "format": "double",
-                        "description": "Largura da embalagem do produto em centímetros, com até 5 casas decimais."
+                        "description": "Largura da embalagem do produto em centímetros, com até 5 casas decimais.",
+                        "nullable": true
                       },
                       "altura": {
                         "type": "number",
                         "format": "double",
-                        "description": "Altura da embalagem do produto em centímetros, com até 5 casas decimais."
+                        "description": "Altura da embalagem do produto em centímetros, com até 5 casas decimais.",
+                        "nullable": true
                       },
                       "comprimento": {
                         "type": "number",
                         "format": "double",
-                        "description": "Comprimento da embalagem do produto em centímetros, com até 5 casas decimais."
+                        "description": "Comprimento da embalagem do produto em centímetros, com até 5 casas decimais.",
+                        "nullable": true
                       },
                       "peso_dimensoes_unitario": {
                         "description": "Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false.",
@@ -32095,7 +32208,8 @@
                       },
                       "preco_minimo": {
                         "type": "number",
-                        "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro)."
+                        "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro).",
+                        "nullable": true
                       },
                       "ipi": {
                         "type": "number",
@@ -32117,15 +32231,18 @@
                       },
                       "unidade": {
                         "type": "string",
-                        "description": "Unidade de medida do produto. Ex: `\"Kg\"` ou `\"Cx\"`. Opcional."
+                        "description": "Unidade de medida do produto. Ex: `\"Kg\"` ou `\"Cx\"`. Opcional.",
+                        "nullable": true
                       },
                       "saldo_estoque": {
                         "type": "number",
-                        "description": "Saldo de estoque do produto. Valor máximo suportado: `9999999.99`"
+                        "description": "Saldo de estoque do produto. Valor máximo suportado: `9999999.99`",
+                        "nullable": true
                       },
                       "observacoes": {
                         "type": "string",
-                        "description": "Utilize para guardar quaisquer informações que não tenham campos específicos."
+                        "description": "Utilize para guardar quaisquer informações que não tenham campos específicos.",
+                        "nullable": true
                       },
                       "excluido": {
                         "type": "boolean",
@@ -32141,7 +32258,8 @@
                       },
                       "codigo_ncm": {
                         "type": "string",
-                        "description": "Código NCM (Nomenclatura Comum do Mercosul), utilizado para cálculo automático do ST."
+                        "description": "Código NCM (Nomenclatura Comum do Mercosul), utilizado para cálculo automático do ST.",
+                        "nullable": true
                       },
                       "multiplo": {
                         "nullable": true,
@@ -32152,22 +32270,26 @@
                       "peso_bruto": {
                         "type": "number",
                         "format": "double",
-                        "description": "Peso bruto do produto em kg (até 3 casas decimais)."
+                        "description": "Peso bruto do produto em kg (até 3 casas decimais).",
+                        "nullable": true
                       },
                       "largura": {
                         "type": "number",
                         "format": "double",
-                        "description": "Largura da embalagem em centímetros (até 5 casas decimais)."
+                        "description": "Largura da embalagem em centímetros (até 5 casas decimais).",
+                        "nullable": true
                       },
                       "altura": {
                         "type": "number",
                         "format": "double",
-                        "description": "Altura da embalagem em centímetros (até 5 casas decimais)."
+                        "description": "Altura da embalagem em centímetros (até 5 casas decimais).",
+                        "nullable": true
                       },
                       "comprimento": {
                         "type": "number",
                         "format": "double",
-                        "description": "Comprimento da embalagem em centímetros (até 5 casas decimais)."
+                        "description": "Comprimento da embalagem em centímetros (até 5 casas decimais).",
+                        "nullable": true
                       },
                       "peso_dimensoes_unitario": {
                         "description": "Indica se o peso bruto e as dimensões são unitárias. Em caixa master, envie `false`.",
@@ -33479,11 +33601,10 @@
                             "description": "Código de referência do produto"
                           },
                           "itens_variacoes_ids": {
-                            "type": "array",
                             "description": "Lista de itens de variação IDs que devem ser vinculadas ao produto grade.",
+                            "type": "array",
                             "items": {
-                              "properties": {},
-                              "type": "object"
+                              "type": "integer"
                             }
                           },
                           "itens_variacoes_nomes": {
@@ -33981,7 +34102,8 @@
                       },
                       "unidade": {
                         "type": "string",
-                        "description": "Unidade de medida do produto, por exemplo \"Kg\" ou \"Cx\". Opcional."
+                        "description": "Unidade de medida do produto, por exemplo \"Kg\" ou \"Cx\". Opcional.",
+                        "nullable": true
                       },
                       "quantidade_itens_na_unidade": {
                         "type": "integer",
@@ -33992,11 +34114,13 @@
                       },
                       "observacoes": {
                         "type": "string",
-                        "description": "Utilize para guardar quaisquer informações que não tenham campos específicos."
+                        "description": "Utilize para guardar quaisquer informações que não tenham campos específicos.",
+                        "nullable": true
                       },
                       "codigo_ncm": {
                         "type": "string",
-                        "description": "Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST."
+                        "description": "Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST.",
+                        "nullable": true
                       },
                       "preco_tabela": {
                         "type": "number",
@@ -34007,7 +34131,8 @@
                       "preco_minimo": {
                         "type": "number",
                         "format": "double",
-                        "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro)."
+                        "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro).",
+                        "nullable": true
                       },
                       "moeda": {
                         "type": "string",
@@ -34016,7 +34141,8 @@
                       "saldo_estoque": {
                         "type": "number",
                         "format": "double",
-                        "description": "Saldo de estoque do produto. Valor máximo suportado: 9999999.99."
+                        "description": "Saldo de estoque do produto. Valor máximo suportado: 9999999.99.",
+                        "nullable": true
                       },
                       "ipi": {
                         "type": "number",
@@ -34049,27 +34175,32 @@
                       "multiplo": {
                         "type": "number",
                         "format": "double",
-                        "description": "Múltiplo de venda do produto."
+                        "description": "Múltiplo de venda do produto.",
+                        "nullable": true
                       },
                       "peso_bruto": {
                         "type": "number",
                         "format": "double",
-                        "description": "Peso bruto do produto em kg, com até 3 casas decimais."
+                        "description": "Peso bruto do produto em kg, com até 3 casas decimais.",
+                        "nullable": true
                       },
                       "largura": {
                         "type": "number",
                         "format": "double",
-                        "description": "Largura da embalagem do produto em centímetros, com até 5 casas decimais."
+                        "description": "Largura da embalagem do produto em centímetros, com até 5 casas decimais.",
+                        "nullable": true
                       },
                       "altura": {
                         "type": "number",
                         "format": "double",
-                        "description": "Altura da embalagem do produto em centímetros, com até 5 casas decimais."
+                        "description": "Altura da embalagem do produto em centímetros, com até 5 casas decimais.",
+                        "nullable": true
                       },
                       "comprimento": {
                         "type": "number",
                         "format": "double",
-                        "description": "Comprimento da embalagem do produto em centímetros, com até 5 casas decimais."
+                        "description": "Comprimento da embalagem do produto em centímetros, com até 5 casas decimais.",
+                        "nullable": true
                       },
                       "peso_dimensoes_unitario": {
                         "description": "Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false.",
@@ -34135,7 +34266,8 @@
                       },
                       "unidade": {
                         "type": "string",
-                        "description": "Unidade de medida do produto, por exemplo \"Kg\" ou \"Cx\". Opcional."
+                        "description": "Unidade de medida do produto, por exemplo \"Kg\" ou \"Cx\". Opcional.",
+                        "nullable": true
                       },
                       "quantidade_itens_na_unidade": {
                         "type": "integer",
@@ -34146,11 +34278,13 @@
                       },
                       "observacoes": {
                         "type": "string",
-                        "description": "Utilize para guardar quaisquer informações que não tenham campos específicos."
+                        "description": "Utilize para guardar quaisquer informações que não tenham campos específicos.",
+                        "nullable": true
                       },
                       "codigo_ncm": {
                         "type": "string",
-                        "description": "Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST."
+                        "description": "Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST.",
+                        "nullable": true
                       },
                       "preco_tabela": {
                         "type": "number",
@@ -34161,7 +34295,8 @@
                       "preco_minimo": {
                         "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro).",
                         "type": "number",
-                        "format": "double"
+                        "format": "double",
+                        "nullable": true
                       },
                       "moeda": {
                         "type": "string",
@@ -34170,7 +34305,8 @@
                       "saldo_estoque": {
                         "type": "number",
                         "format": "double",
-                        "description": "Saldo de estoque do produto. Valor máximo suportado: 9999999.99."
+                        "description": "Saldo de estoque do produto. Valor máximo suportado: 9999999.99.",
+                        "nullable": true
                       },
                       "ipi": {
                         "type": "number",
@@ -34203,27 +34339,32 @@
                       "multiplo": {
                         "type": "number",
                         "format": "double",
-                        "description": "Múltiplo de venda do produto."
+                        "description": "Múltiplo de venda do produto.",
+                        "nullable": true
                       },
                       "peso_bruto": {
                         "type": "number",
                         "format": "double",
-                        "description": "Peso bruto do produto em kg, com até 3 casas decimais."
+                        "description": "Peso bruto do produto em kg, com até 3 casas decimais.",
+                        "nullable": true
                       },
                       "largura": {
                         "type": "number",
                         "format": "double",
-                        "description": "Largura da embalagem do produto em centímetros, com até 5 casas decimais."
+                        "description": "Largura da embalagem do produto em centímetros, com até 5 casas decimais.",
+                        "nullable": true
                       },
                       "altura": {
                         "type": "number",
                         "format": "double",
-                        "description": "Altura da embalagem do produto em centímetros, com até 5 casas decimais."
+                        "description": "Altura da embalagem do produto em centímetros, com até 5 casas decimais.",
+                        "nullable": true
                       },
                       "comprimento": {
                         "type": "number",
                         "format": "double",
-                        "description": "Comprimento da embalagem do produto em centímetros, com até 5 casas decimais."
+                        "description": "Comprimento da embalagem do produto em centímetros, com até 5 casas decimais.",
+                        "nullable": true
                       },
                       "peso_dimensoes_unitario": {
                         "description": "Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false.",
@@ -34330,7 +34471,8 @@
                       },
                       "preco_minimo": {
                         "type": "number",
-                        "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro)."
+                        "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro).",
+                        "nullable": true
                       },
                       "ipi": {
                         "type": "number",
@@ -34352,15 +34494,18 @@
                       },
                       "unidade": {
                         "type": "string",
-                        "description": "Unidade de medida do produto. Ex: `\"Kg\"` ou `\"Cx\"`. Opcional."
+                        "description": "Unidade de medida do produto. Ex: `\"Kg\"` ou `\"Cx\"`. Opcional.",
+                        "nullable": true
                       },
                       "saldo_estoque": {
                         "type": "number",
-                        "description": "Saldo de estoque do produto. Valor máximo suportado: `9999999.99`"
+                        "description": "Saldo de estoque do produto. Valor máximo suportado: `9999999.99`",
+                        "nullable": true
                       },
                       "observacoes": {
                         "type": "string",
-                        "description": "Utilize para guardar quaisquer informações que não tenham campos específicos."
+                        "description": "Utilize para guardar quaisquer informações que não tenham campos específicos.",
+                        "nullable": true
                       },
                       "excluido": {
                         "type": "boolean",
@@ -34376,7 +34521,8 @@
                       },
                       "codigo_ncm": {
                         "type": "string",
-                        "description": "Código NCM (Nomenclatura Comum do Mercosul), utilizado para cálculo automático do ST."
+                        "description": "Código NCM (Nomenclatura Comum do Mercosul), utilizado para cálculo automático do ST.",
+                        "nullable": true
                       },
                       "multiplo": {
                         "nullable": true,
@@ -34385,19 +34531,23 @@
                       },
                       "peso_bruto": {
                         "type": "number",
-                        "description": "Peso bruto do produto em kg (até 3 casas decimais)."
+                        "description": "Peso bruto do produto em kg (até 3 casas decimais).",
+                        "nullable": true
                       },
                       "largura": {
                         "type": "number",
-                        "description": "Largura da embalagem em centímetros (até 5 casas decimais)."
+                        "description": "Largura da embalagem em centímetros (até 5 casas decimais).",
+                        "nullable": true
                       },
                       "altura": {
                         "type": "number",
-                        "description": "Altura da embalagem em centímetros (até 5 casas decimais)."
+                        "description": "Altura da embalagem em centímetros (até 5 casas decimais).",
+                        "nullable": true
                       },
                       "comprimento": {
                         "type": "number",
-                        "description": "Comprimento da embalagem em centímetros (até 5 casas decimais)."
+                        "description": "Comprimento da embalagem em centímetros (até 5 casas decimais).",
+                        "nullable": true
                       },
                       "peso_dimensoes_unitario": {
                         "description": "Indica se o peso bruto e as dimensões são unitárias. Em caixa master, envie `false`.",
@@ -34729,11 +34879,10 @@
                             "description": "Código de referência do produto"
                           },
                           "itens_variacoes_ids": {
-                            "type": "array",
                             "description": "Lista de itens de variação IDs que devem ser vinculadas ao produto grade.",
+                            "type": "array",
                             "items": {
-                              "properties": {},
-                              "type": "object"
+                              "type": "integer"
                             }
                           },
                           "itens_variacoes_nomes": {
@@ -35228,7 +35377,8 @@
                   },
                   "unidade": {
                     "type": "string",
-                    "description": "Unidade de medida do produto, por exemplo \"Kg\" ou \"Cx\". Opcional."
+                    "description": "Unidade de medida do produto, por exemplo \"Kg\" ou \"Cx\". Opcional.",
+                    "nullable": true
                   },
                   "quantidade_itens_na_unidade": {
                     "type": "integer",
@@ -35239,11 +35389,13 @@
                   },
                   "observacoes": {
                     "type": "string",
-                    "description": "Utilize para guardar quaisquer informações que não tenham campos específicos."
+                    "description": "Utilize para guardar quaisquer informações que não tenham campos específicos.",
+                    "nullable": true
                   },
                   "codigo_ncm": {
                     "type": "string",
-                    "description": "Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST."
+                    "description": "Código do NCM - Nomenclatura Comum do Mercosul, utilizado para cálculo automático do ST.",
+                    "nullable": true
                   },
                   "preco_tabela": {
                     "type": "number",
@@ -35254,7 +35406,8 @@
                   "preco_minimo": {
                     "type": "number",
                     "format": "double",
-                    "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro)."
+                    "description": "Preço mínimo do produto para o recurso da Rentabilidade (apenas Plano Ouro).",
+                    "nullable": true
                   },
                   "moeda": {
                     "type": "string",
@@ -35263,7 +35416,8 @@
                   "saldo_estoque": {
                     "type": "number",
                     "format": "double",
-                    "description": "Saldo de estoque do produto. Valor máximo suportado: 9999999.99."
+                    "description": "Saldo de estoque do produto. Valor máximo suportado: 9999999.99.",
+                    "nullable": true
                   },
                   "ipi": {
                     "type": "number",
@@ -35296,27 +35450,32 @@
                   "multiplo": {
                     "type": "number",
                     "format": "double",
-                    "description": "Múltiplo de venda do produto."
+                    "description": "Múltiplo de venda do produto.",
+                    "nullable": true
                   },
                   "peso_bruto": {
                     "type": "number",
                     "format": "double",
-                    "description": "Peso bruto do produto em kg, com até 3 casas decimais."
+                    "description": "Peso bruto do produto em kg, com até 3 casas decimais.",
+                    "nullable": true
                   },
                   "largura": {
                     "type": "number",
                     "format": "double",
-                    "description": "Largura da embalagem do produto em centímetros, com até 5 casas decimais."
+                    "description": "Largura da embalagem do produto em centímetros, com até 5 casas decimais.",
+                    "nullable": true
                   },
                   "altura": {
                     "type": "number",
                     "format": "double",
-                    "description": "Altura da embalagem do produto em centímetros, com até 5 casas decimais."
+                    "description": "Altura da embalagem do produto em centímetros, com até 5 casas decimais.",
+                    "nullable": true
                   },
                   "comprimento": {
                     "type": "number",
                     "format": "double",
-                    "description": "Comprimento da embalagem do produto em centímetros, com até 5 casas decimais."
+                    "description": "Comprimento da embalagem do produto em centímetros, com até 5 casas decimais.",
+                    "nullable": true
                   },
                   "peso_dimensoes_unitario": {
                     "description": "Indica se o peso bruto e as dimensões (largura, altura e comprimento) informadas são unitárias. Em caso de caixa master, esse campo deve ser enviado como false.",
@@ -36440,7 +36599,7 @@
                     "type": "string",
                     "description": "Data final da promoção."
                   },
-                  "excluído": {
+                  "excluido": {
                     "type": "boolean",
                     "description": "Indica se a promoção será excluída."
                   },
@@ -39423,7 +39582,8 @@
                       "numero_documento": {
                         "type": "string",
                         "example": "123456789012/1231",
-                        "description": "Número de documento do título. Ex: “123456789012”."
+                        "description": "Número de documento do título. Ex: “123456789012”.",
+                        "nullable": true
                       },
                       "observacao": {
                         "type": "string",
@@ -39439,12 +39599,14 @@
                       "link_pdf": {
                         "type": "string",
                         "example": "titulos/42936/d86e9940-4512-11ef-9d83-ae5ea2cb9b99.pdf",
-                        "description": "URL do arquivo PDF referente ao título."
+                        "description": "URL do arquivo PDF referente ao título.",
+                        "nullable": true
                       },
                       "data_pagamento": {
                         "type": "string",
                         "format": "date",
-                        "description": "Data de pagamento do título. Ex.: 2015-11-22."
+                        "description": "Data de pagamento do título. Ex.: 2015-11-22.",
+                        "nullable": true
                       },
                       "origem": {
                         "type": "string",
@@ -39453,7 +39615,8 @@
                       },
                       "numero_parcela": {
                         "type": "integer",
-                        "description": "Número da parcela do título. Ex: 4"
+                        "description": "Número da parcela do título. Ex: 4",
+                        "nullable": true
                       },
                       "pedido_id": {
                         "type": "integer",
@@ -39657,7 +39820,8 @@
                   },
                   "data_pagamento": {
                     "type": "string",
-                    "description": "Data de pagamento do título. Ex.: 2015-11-22"
+                    "description": "Data de pagamento do título. Ex.: 2015-11-22",
+                    "nullable": true
                   },
                   "numero_documento": {
                     "type": "string",
@@ -39674,7 +39838,8 @@
                   },
                   "link_pdf": {
                     "type": "string",
-                    "description": "URL do arquivo PDF referente ao título (Caso sejam enviados link_pdf e arquivo_pdf, apenas link_pdf será considerado)."
+                    "description": "URL do arquivo PDF referente ao título (Caso sejam enviados link_pdf e arquivo_pdf, apenas link_pdf será considerado).",
+                    "nullable": true
                   },
                   "arquivo_pdf": {
                     "type": "string",
@@ -39683,6 +39848,11 @@
                   "excluido": {
                     "type": "boolean",
                     "description": "Indica se o título está excluído."
+                  },
+                  "numero_parcela": {
+                    "type": "integer",
+                    "description": "Número da parcela do título.",
+                    "nullable": true
                   }
                 },
                 "required": [
@@ -40354,7 +40524,8 @@
                     "numero_documento": {
                       "type": "string",
                       "example": "123456789012/1231",
-                      "description": "Número de documento do título. Ex: “123456789012”."
+                      "description": "Número de documento do título. Ex: “123456789012”.",
+                      "nullable": true
                     },
                     "observacao": {
                       "type": "string",
@@ -40370,12 +40541,14 @@
                     "link_pdf": {
                       "type": "string",
                       "example": "titulos/42936/d86e9940-4512-11ef-9d83-ae5ea2cb9b99.pdf",
-                      "description": "URL do arquivo PDF referente ao título."
+                      "description": "URL do arquivo PDF referente ao título.",
+                      "nullable": true
                     },
                     "data_pagamento": {
                       "type": "string",
                       "format": "date",
-                      "description": "Data de pagamento do título. Ex.: 2015-11-22."
+                      "description": "Data de pagamento do título. Ex.: 2015-11-22.",
+                      "nullable": true
                     },
                     "origem": {
                       "type": "string",
@@ -40384,7 +40557,8 @@
                     },
                     "numero_parcela": {
                       "type": "integer",
-                      "description": "Número da parcela do título. Ex: 4"
+                      "description": "Número da parcela do título. Ex: 4",
+                      "nullable": true
                     },
                     "pedido_id": {
                       "type": "integer",
@@ -40616,7 +40790,8 @@
                   },
                   "data_pagamento": {
                     "type": "string",
-                    "description": "Data de pagamento do título. Ex.: 2015-11-22"
+                    "description": "Data de pagamento do título. Ex.: 2015-11-22",
+                    "nullable": true
                   },
                   "valor": {
                     "type": "number",
@@ -40628,7 +40803,8 @@
                   },
                   "link_pdf": {
                     "type": "string",
-                    "description": "URL do arquivo PDF referente ao título (Caso sejam enviados link_pdf e arquivo_pdf, apenas link_pdf será considerado)."
+                    "description": "URL do arquivo PDF referente ao título (Caso sejam enviados link_pdf e arquivo_pdf, apenas link_pdf será considerado).",
+                    "nullable": true
                   },
                   "arquivo_pdf": {
                     "type": "string",
@@ -40637,6 +40813,11 @@
                   "excluido": {
                     "type": "boolean",
                     "description": "Indica se o título está excluído."
+                  },
+                  "numero_parcela": {
+                    "type": "integer",
+                    "description": "Número da parcela do título.",
+                    "nullable": true
                   }
                 },
                 "required": [
@@ -40938,7 +41119,8 @@
                   },
                   "estado": {
                     "type": "string",
-                    "description": "Sigla da unidade federativa (UF) da transportadora."
+                    "description": "Sigla da unidade federativa (UF) da transportadora.",
+                    "nullable": true
                   },
                   "informacoes_adicionais": {
                     "type": "string",
@@ -41258,7 +41440,8 @@
                   },
                   "estado": {
                     "type": "string",
-                    "description": "Sigla da unidade federativa (UF) da transportadora."
+                    "description": "Sigla da unidade federativa (UF) da transportadora.",
+                    "nullable": true
                   },
                   "informacoes_adicionais": {
                     "type": "string",
@@ -42416,7 +42599,8 @@
                             "cor": {
                               "type": "string",
                               "example": "",
-                              "description": "Código da cor no formato hexadecimal."
+                              "description": "Código da cor no formato hexadecimal.",
+                              "nullable": true
                             },
                             "ultima_alteracao": {
                               "type": "string",
@@ -42907,87 +43091,91 @@
                   }
                 },
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "integer",
-                      "example": 24872,
-                      "default": 0,
-                      "description": "Identificador único da Variação."
-                    },
-                    "nome": {
-                      "type": "string",
-                      "example": "tamanho",
-                      "description": "Nome da Variação."
-                    },
-                    "ordem": {
-                      "type": "integer",
-                      "example": 0,
-                      "default": 0,
-                      "description": "Ordem da Variação."
-                    },
-                    "excluido": {
-                      "type": "boolean",
-                      "example": false,
-                      "default": true,
-                      "description": "Indica se Variação está excluída."
-                    },
-                    "ultima_alteracao": {
-                      "type": "string",
-                      "example": "2025-04-09 15:55:41",
-                      "description": "Data e hora da última modificação desta Variação no Mercos."
-                    },
-                    "itens_variacao": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "integer",
-                            "example": 40293,
-                            "default": 0,
-                            "description": "Identificador único do Item de Variação."
-                          },
-                          "nome": {
-                            "type": "string",
-                            "example": "P",
-                            "description": "Nome do Item de Variação."
-                          },
-                          "cor": {
-                            "type": "string",
-                            "example": "",
-                            "description": "Código da cor no formato hexadecimal."
-                          },
-                          "ultima_alteracao": {
-                            "type": "string",
-                            "example": "2025-04-09 15:55:35",
-                            "description": "Data e hora da última modificação do Item de Variação no Mercos."
-                          },
-                          "excluido": {
-                            "type": "boolean",
-                            "example": false,
-                            "default": true,
-                            "description": "Indica se a Variação está excluída."
-                          }
-                        }
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "example": 24872,
+                        "default": 0,
+                        "description": "Identificador único da Variação."
                       },
-                      "description": "Lista de Itens de Variação associados a esta Variação."
+                      "nome": {
+                        "type": "string",
+                        "example": "tamanho",
+                        "description": "Nome da Variação."
+                      },
+                      "ordem": {
+                        "type": "integer",
+                        "example": 0,
+                        "default": 0,
+                        "description": "Ordem da Variação."
+                      },
+                      "excluido": {
+                        "type": "boolean",
+                        "example": false,
+                        "default": true,
+                        "description": "Indica se Variação está excluída."
+                      },
+                      "ultima_alteracao": {
+                        "type": "string",
+                        "example": "2025-04-09 15:55:41",
+                        "description": "Data e hora da última modificação desta Variação no Mercos."
+                      },
+                      "itens_variacao": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "example": 40293,
+                              "default": 0,
+                              "description": "Identificador único do Item de Variação."
+                            },
+                            "nome": {
+                              "type": "string",
+                              "example": "P",
+                              "description": "Nome do Item de Variação."
+                            },
+                            "cor": {
+                              "type": "string",
+                              "example": "",
+                              "description": "Código da cor no formato hexadecimal.",
+                              "nullable": true
+                            },
+                            "ultima_alteracao": {
+                              "type": "string",
+                              "example": "2025-04-09 15:55:35",
+                              "description": "Data e hora da última modificação do Item de Variação no Mercos."
+                            },
+                            "excluido": {
+                              "type": "boolean",
+                              "example": false,
+                              "default": true,
+                              "description": "Indica se a Variação está excluída."
+                            }
+                          }
+                        },
+                        "description": "Lista de Itens de Variação associados a esta Variação."
+                      },
+                      "representada_id": {
+                        "type": "integer",
+                        "description": "Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.",
+                        "example": 987
+                      },
+                      "divisao_id": {
+                        "type": "integer",
+                        "description": "Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.",
+                        "example": 987
+                      }
                     },
-                    "representada_id": {
-                      "type": "integer",
-                      "description": "Identificador da representada do registro. Retornado quando a sua conta **não é** uma indústria com divisões.",
-                      "example": 987
-                    },
-                    "divisao_id": {
-                      "type": "integer",
-                      "description": "Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.",
-                      "example": 987
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "ultima_alteracao"
-                  ]
+                    "required": [
+                      "id",
+                      "ultima_alteracao"
+                    ]
+                  }
                 }
               }
             }
@@ -44557,7 +44745,8 @@
                       },
                       "observacoes": {
                         "type": "string",
-                        "description": "Observações do pedido."
+                        "description": "Observações do pedido.",
+                        "nullable": true
                       },
                       "data_emissao": {
                         "type": "string",
@@ -45717,7 +45906,8 @@
                       },
                       "data_criacao": {
                         "type": "string",
-                        "description": "Data de criação do pedido. Pode ser diferente da `data_emissao`, já que um pedido pode ter sido criado em uma data e emitido em outra. Este campo somente será preenchido se for enviado no POST, pois representa a data em que o pedido foi criado (não confundir com a data de inserção no banco de dados)"
+                        "description": "Data de criação do pedido. Pode ser diferente da `data_emissao`, já que um pedido pode ter sido criado em uma data e emitido em outra. Este campo somente será preenchido se for enviado no POST, pois representa a data em que o pedido foi criado (não confundir com a data de inserção no banco de dados)",
+                        "nullable": true
                       },
                       "data_emissao": {
                         "type": "string",
@@ -45730,7 +45920,8 @@
                       },
                       "transportadora_id": {
                         "type": "integer",
-                        "description": "ID da transportadora."
+                        "description": "ID da transportadora.",
+                        "nullable": true
                       },
                       "criador_id": {
                         "type": "integer",
@@ -45742,7 +45933,8 @@
                       },
                       "tipo_pedido_id": {
                         "type": "integer",
-                        "description": "ID do tipo de pedido. Deve ser informado somente se houver integração com a entidade Tipo de Pedido."
+                        "description": "ID do tipo de pedido. Deve ser informado somente se houver integração com a entidade Tipo de Pedido.",
+                        "nullable": true
                       },
                       "forma_pagamento_id": {
                         "type": "integer",
@@ -45765,7 +45957,8 @@
                       "valor_frete": {
                         "type": "number",
                         "format": "double",
-                        "description": "Valor do frete aplicado ao pedido."
+                        "description": "Valor do frete aplicado ao pedido.",
+                        "nullable": true
                       },
                       "observacoes": {
                         "type": "string",
@@ -45966,7 +46159,8 @@
                       },
                       "data_criacao": {
                         "type": "string",
-                        "description": "Data de criação do pedido. Pode ser diferente da `data_emissao`, já que um pedido pode ter sido criado em uma data e emitido em outra. Este campo somente será preenchido se for enviado no POST, pois representa a data em que o pedido foi criado (não confundir com a data de inserção no banco de dados)."
+                        "description": "Data de criação do pedido. Pode ser diferente da `data_emissao`, já que um pedido pode ter sido criado em uma data e emitido em outra. Este campo somente será preenchido se for enviado no POST, pois representa a data em que o pedido foi criado (não confundir com a data de inserção no banco de dados).",
+                        "nullable": true
                       },
                       "data_emissao": {
                         "type": "string",
@@ -45979,7 +46173,8 @@
                       },
                       "transportadora_id": {
                         "type": "integer",
-                        "description": "ID da transportadora."
+                        "description": "ID da transportadora.",
+                        "nullable": true
                       },
                       "criador_id": {
                         "type": "integer",
@@ -45991,7 +46186,8 @@
                       },
                       "tipo_pedido_id": {
                         "type": "integer",
-                        "description": "ID do tipo de pedido. Deve ser informado somente se houver integração com a entidade `Tipo de Pedido`."
+                        "description": "ID do tipo de pedido. Deve ser informado somente se houver integração com a entidade `Tipo de Pedido`.",
+                        "nullable": true
                       },
                       "forma_pagamento_id": {
                         "type": "integer",
@@ -46014,7 +46210,8 @@
                       "valor_frete": {
                         "type": "number",
                         "format": "double",
-                        "description": "Valor do frete aplicado ao pedido."
+                        "description": "Valor do frete aplicado ao pedido.",
+                        "nullable": true
                       },
                       "observacoes": {
                         "type": "string",
@@ -46872,7 +47069,8 @@
                     "observacoes": {
                       "type": "string",
                       "example": "Envio após 1 dia útil.",
-                      "description": "Observações do pedido."
+                      "description": "Observações do pedido.",
+                      "nullable": true
                     },
                     "numero": {
                       "type": "integer",
@@ -47059,15 +47257,6 @@
                       "description": "Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.",
                       "example": 987
                     },
-                    "pedido_origem_id": {
-                      "type": "integer",
-                      "description": "Identificador da origem do pedido.",
-                      "nullable": true
-                    },
-                    "contato_nome": {
-                      "type": "string",
-                      "description": "Nome do contato do cliente."
-                    },
                     "prazo_entrega": {
                       "type": "string",
                       "description": "Previsão de entrega."
@@ -47173,6 +47362,15 @@
                         "type": "object"
                       },
                       "description": "Lista de comissões por vendedor."
+                    },
+                    "pedido_origem_id": {
+                      "type": "integer",
+                      "description": "Identificador da origem do pedido.",
+                      "nullable": true
+                    },
+                    "contato_nome": {
+                      "type": "string",
+                      "description": "Nome do contato do cliente."
                     }
                   },
                   "required": [
@@ -47410,7 +47608,8 @@
                       },
                       "data_criacao": {
                         "type": "string",
-                        "description": "Data de criação do pedido. Pode ser diferente da `data_emissao`, já que um pedido pode ter sido criado em uma data e emitido em outra. Este campo somente será preenchido se for enviado no POST, pois representa a data em que o pedido foi criado (não confundir com a data de inserção no banco de dados)."
+                        "description": "Data de criação do pedido. Pode ser diferente da `data_emissao`, já que um pedido pode ter sido criado em uma data e emitido em outra. Este campo somente será preenchido se for enviado no POST, pois representa a data em que o pedido foi criado (não confundir com a data de inserção no banco de dados).",
+                        "nullable": true
                       },
                       "data_emissao": {
                         "type": "string",
@@ -47423,7 +47622,8 @@
                       },
                       "transportadora_id": {
                         "type": "integer",
-                        "description": "ID da transportadora."
+                        "description": "ID da transportadora.",
+                        "nullable": true
                       },
                       "criador_id": {
                         "type": "integer",
@@ -47435,7 +47635,8 @@
                       },
                       "tipo_pedido_id": {
                         "type": "integer",
-                        "description": "ID do tipo de pedido. Deve ser informado **somente se houver integração com a entidade `Tipo de Pedido`.**"
+                        "description": "ID do tipo de pedido. Deve ser informado **somente se houver integração com a entidade `Tipo de Pedido`.**",
+                        "nullable": true
                       },
                       "forma_pagamento_id": {
                         "type": "integer",
@@ -47458,7 +47659,8 @@
                       "valor_frete": {
                         "type": "number",
                         "format": "double",
-                        "description": "Valor do frete aplicado ao pedido."
+                        "description": "Valor do frete aplicado ao pedido.",
+                        "nullable": true
                       },
                       "observacoes": {
                         "type": "string",
@@ -47645,7 +47847,8 @@
                       },
                       "data_criacao": {
                         "type": "string",
-                        "description": "Data de criação do pedido. Pode ser diferente da `data_emissao`, já que um pedido pode ter sido criado em uma data e emitido em outra. Este campo somente será preenchido se for enviado no POST, pois representa a data em que o pedido foi criado (não confundir com a data de inserção no banco de dados)."
+                        "description": "Data de criação do pedido. Pode ser diferente da `data_emissao`, já que um pedido pode ter sido criado em uma data e emitido em outra. Este campo somente será preenchido se for enviado no POST, pois representa a data em que o pedido foi criado (não confundir com a data de inserção no banco de dados).",
+                        "nullable": true
                       },
                       "data_emissao": {
                         "type": "string",
@@ -47658,7 +47861,8 @@
                       },
                       "transportadora_id": {
                         "type": "integer",
-                        "description": "ID da transportadora."
+                        "description": "ID da transportadora.",
+                        "nullable": true
                       },
                       "criador_id": {
                         "type": "integer",
@@ -47670,7 +47874,8 @@
                       },
                       "tipo_pedido_id": {
                         "type": "integer",
-                        "description": "ID do tipo de pedido. Deve ser informado **somente se houver integração com a entidade `Tipo de Pedido`.**"
+                        "description": "ID do tipo de pedido. Deve ser informado **somente se houver integração com a entidade `Tipo de Pedido`.**",
+                        "nullable": true
                       },
                       "forma_pagamento_id": {
                         "type": "integer",
@@ -47693,7 +47898,8 @@
                       "valor_frete": {
                         "type": "number",
                         "format": "double",
-                        "description": "Valor do frete."
+                        "description": "Valor do frete.",
+                        "nullable": true
                       },
                       "observacoes": {
                         "type": "string",
@@ -48430,7 +48636,8 @@
                     "observacoes": {
                       "type": "string",
                       "example": "Envio após 1 dia útil.",
-                      "description": "Observações do pedido."
+                      "description": "Observações do pedido.",
+                      "nullable": true
                     },
                     "numero": {
                       "type": "integer",
@@ -48617,15 +48824,6 @@
                       "description": "Identificador da divisão do registro. Retornado no lugar de `representada_id` quando a sua conta **é** uma indústria com divisões.",
                       "example": 987
                     },
-                    "pedido_origem_id": {
-                      "type": "integer",
-                      "description": "Identificador da origem do pedido.",
-                      "nullable": true
-                    },
-                    "contato_nome": {
-                      "type": "string",
-                      "description": "Nome do contato do cliente."
-                    },
                     "prazo_entrega": {
                       "type": "string",
                       "description": "Previsão de entrega."
@@ -48731,6 +48929,15 @@
                         "type": "object"
                       },
                       "description": "Lista de comissões por vendedor."
+                    },
+                    "pedido_origem_id": {
+                      "type": "integer",
+                      "description": "Identificador da origem do pedido.",
+                      "nullable": true
+                    },
+                    "contato_nome": {
+                      "type": "string",
+                      "description": "Nome do contato do cliente."
                     }
                   },
                   "required": [
@@ -48965,7 +49172,8 @@
                   },
                   "data_criacao": {
                     "type": "string",
-                    "description": "Data de criação do pedido. Pode ser diferente da `data_emissao`, já que um pedido pode ter sido criado em uma data e emitido em outra. Este campo somente será preenchido se for enviado no POST, pois representa a data em que o pedido foi criado (não confundir com a data de inserção no banco de dados)."
+                    "description": "Data de criação do pedido. Pode ser diferente da `data_emissao`, já que um pedido pode ter sido criado em uma data e emitido em outra. Este campo somente será preenchido se for enviado no POST, pois representa a data em que o pedido foi criado (não confundir com a data de inserção no banco de dados).",
+                    "nullable": true
                   },
                   "data_emissao": {
                     "type": "string",
@@ -48978,7 +49186,8 @@
                   },
                   "transportadora_id": {
                     "type": "integer",
-                    "description": "ID da transportadora."
+                    "description": "ID da transportadora.",
+                    "nullable": true
                   },
                   "criador_id": {
                     "type": "integer",
@@ -48990,7 +49199,8 @@
                   },
                   "tipo_pedido_id": {
                     "type": "integer",
-                    "description": "ID do tipo de pedido. Deve ser informado **somente se houver integração com a entidade `Tipo de Pedido`.**"
+                    "description": "ID do tipo de pedido. Deve ser informado **somente se houver integração com a entidade `Tipo de Pedido`.**",
+                    "nullable": true
                   },
                   "forma_pagamento_id": {
                     "type": "integer",
@@ -49013,7 +49223,8 @@
                   "valor_frete": {
                     "type": "number",
                     "format": "double",
-                    "description": "Valor do frete aplicado ao pedido."
+                    "description": "Valor do frete aplicado ao pedido.",
+                    "nullable": true
                   },
                   "observacoes": {
                     "type": "string",

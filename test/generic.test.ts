@@ -152,7 +152,7 @@ export async function typeChecks() {
   // The by-ID sibling of this path names its parameter `{tag_id}`, and the update type still resolves.
   const tag: UpdateOf<"/v1/tags_de_clientes"> = { nome: "VIP" };
   const { data } = await mercos.request("GET", "/v1/titulos/{id}", { params: { id: 1 } });
-  const documento: string | undefined = data.numero_documento;
+  const vencimento: string | undefined = data.data_vencimento;
 
   // The spec patches: the prose of the pages documents these filters, and the schemas left them out.
   mercos.list("/v2/pedidos", { filters: { status_custom: [0, 4], registros_por_pagina: 15, status: "2" } });
@@ -202,6 +202,15 @@ export async function typeChecks() {
   is<string | undefined>(pedido.itens?.[0]?.produto_nome);
   is<number | undefined>((await mercos.condicoesPagamento.get(1)).representada_id);
   is<number | undefined>((await collect(mercos.list("/v1/nota_fiscal")))[0]?.empresa_id);
+  is<number[] | undefined>(produtos_grade?.[0]?.itens_variacoes_ids);
+  is<number | null | undefined>(cliente.extras?.[0]?.valor_decimal);
+  // These two return a list, and the pages say a record.
+  is<number | undefined>((await mercos.request("GET", "/v1/variacoes/{id}", { params: { id: 1 } })).data[0]?.id);
+  const historico = await mercos.request("GET", "/v1/pedidos/{id}/status", { params: { id: 1 } });
+  is<number | undefined>(historico.data[0]?.status_id);
+  // The example of the page has null here, on the list and not on the read by ID.
+  // @ts-expect-error: a receivable with no document number.
+  is<string | undefined>(data.numero_documento);
   // The account names its variations, so any name goes, and none is certain to be there.
   for (const variacao of produtos_grade?.[0]?.itens_variacoes_nomes ?? []) {
     is<string | undefined>(variacao.Material);
@@ -221,7 +230,14 @@ export async function typeChecks() {
   const motivos = [{ nome: "Novo Motivo" }, { id: 101, excluido: true }];
   await mercos.request("POST", "/v1/funil/{funil_id}/motivos_de_perda", { params: { funil_id: 3 }, body: motivos });
   is<InputOf<"/v1/produtos_tabela_preco_em_lote">>([{ tabela_id: 64, preco: 21, produto_id: 1332 }]);
-  // What was read goes back in a write.
+  // What was read goes back in a write, the nulls included.
+  await mercos.produtos.update(1, { nome: "Caixa", preco_tabela: 10, unidade, saldo_estoque: null });
+  const { rua, numero, nome_fantasia } = cliente;
+  await mercos.clientes.update(1, { razao_social: "Ana", tipo: "F", rua, numero, nome_fantasia });
+  const { transportadora_id, valor_frete } = pedido;
+  await mercos.pedidos.update(1, { transportadora_id, valor_frete });
+  // @ts-expect-error: Mercos refuses null in the notes of an order, although it can return one.
+  await mercos.pedidos.update(1, { observacoes: null });
   await mercos.produtos.update(1, { nome: "Caixa", preco_tabela: 10, exibir_no_b2b, peso_dimensoes_unitario });
   await mercos.request("PUT", "/v1/transportadoras/{id}", { params: { id: 1 }, body: { nome: "Rápida", telefones } });
   // The value of an extra field depends on the field, so a write takes any and a read has to check.
@@ -246,5 +262,5 @@ export async function typeChecks() {
   // @ts-expect-error: `cliente_id` is required.
   await mercos.resource("/v1/titulos").create({ valor: 1 });
 
-  return [valor, tag, documento, nome, codigo, notATag];
+  return [valor, tag, vencimento, nome, codigo, notATag];
 }
