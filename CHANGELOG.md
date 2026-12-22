@@ -2,7 +2,7 @@
 
 This project follows [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.8.0 - 2026-12-21
 
 - **Changed:** a list with no `changedAfter` returns the deleted records on every route, with
   `excluido: true`. Before, `/v1/funil`, `/v1/nota_fiscal`, and `/v2/nota_fiscal` left them out, and
