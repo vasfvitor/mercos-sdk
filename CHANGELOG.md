@@ -2,7 +2,7 @@
 
 This project follows [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.9.0 - 2026-12-22
 
 One record of each of 19 resources was read by ID from the sandbox on 2026-12-21, and every response
 example was checked against its own schema.
