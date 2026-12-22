@@ -26330,7 +26330,8 @@
                       "link_pdf": {
                         "type": "string",
                         "example": "https://armazenamento.com/arquivo2.pdf/",
-                        "description": "Link do arquivo PDF."
+                        "description": "Link do arquivo PDF.",
+                        "nullable": true
                       },
                       "ultima_alteracao": {
                         "type": "string",
@@ -26342,7 +26343,8 @@
                         "type": "integer",
                         "example": 12,
                         "default": 0,
-                        "description": "ID do pedido associado à nota fiscal."
+                        "description": "ID do pedido associado à nota fiscal.",
+                        "nullable": true
                       },
                       "cliente_id": {
                         "type": "integer",
@@ -26693,7 +26695,8 @@
                     "link_pdf": {
                       "type": "string",
                       "example": "https://armazenamento.com/arquivo2.pdf/",
-                      "description": "Link do arquivo PDF."
+                      "description": "Link do arquivo PDF.",
+                      "nullable": true
                     },
                     "ultima_alteracao": {
                       "type": "string",
@@ -26705,7 +26708,8 @@
                       "type": "integer",
                       "example": 12,
                       "default": 0,
-                      "description": "ID do pedido associado à nota fiscal."
+                      "description": "ID do pedido associado à nota fiscal.",
+                      "nullable": true
                     },
                     "cliente_id": {
                       "type": "integer",

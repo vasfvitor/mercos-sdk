@@ -4,15 +4,21 @@ This project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Changed:** a list with no `changedAfter` returns the deleted records on every route, with
+  `excluido: true`. Before, `/v1/funil`, `/v1/nota_fiscal`, and `/v2/nota_fiscal` left them out, and
+  other routes didn't. The SDK now asks from `2000-01-01 00:00:01`, because those three hide the deleted
+  records from `00:00:00`. Check `excluido` if you list them with no date.
+
 All 44 list routes with no path parameter were read from the sandbox on 2026-12-21. In the 16 that
 returned records, and in `/v1/nota_fiscal`, these are the types that didn't match:
 
-- **Changed in the types:** 18 more fields can be `null`. Code that reads one of them as a plain value
+- **Changed in the types:** 20 more fields can be `null`. Code that reads one of them as a plain value
   stops compiling and needs a check.
   - Customers: `nome_fantasia`, `rua`, and `numero`.
   - `/v1/configuracoes_icms_st`: `nome_excecao_fiscal`, `valor_pmc`, and `reducao_de_base`.
   - `/v1/pedidos`: `tipo_pedido_id`, `condicao_pagamento`, `data_criacao`, `valor_decimal` of an extra
     field, and all eight fields of `endereco_entrega`.
+  - `/v1/nota_fiscal`: `pedido_id` and `link_pdf`.
 - Fixed in the types: `itens_variacoes_nomes` of a grid product has the variation names of the account.
   Before, a read had only `cor` and `tamanho`.
 - Fixed in the types: `/v1/nota_fiscal` returns a list, so `mercos.list("/v1/nota_fiscal")` has a type.
@@ -34,8 +40,7 @@ returned records, and in `/v1/nota_fiscal`, these are the types that didn't matc
   - `condicoes_pagamento_liberadas` is a list of IDs, `excluido` of a customer's extra field is a boolean,
     and `preco_minimo` is a number in every product body.
   - `obrigatorio` in a new extra field, and `excluido` in an update of `/v1/faturamento`.
-- The READMEs say that a list with no `changedAfter` leaves out the deleted records on some routes,
-  and how to get them. The first order example has the payment condition that Mercos requires, and the
+- Fixed in the READMEs: the first order example has the payment condition that Mercos requires, and the
   receivables example compiles. An absent value can also come as `null`, which the READMEs denied.
 
 ## 0.7.0 - 2026-12-21

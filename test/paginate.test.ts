@@ -25,7 +25,8 @@ test("three pages: an unsorted page, repeats dropped, and the server's exact cur
   );
   assert.deepEqual(
     calls.map((call) => call.url.searchParams.get("alterado_apos")),
-    ["2000-01-01 00:00:00", "2024-01-02 10:00:00", "2024-01-03 10:00:00"],
+    // Not at 00:00:00: from that instant, `/v1/funil` and the invoice routes hide the deleted records.
+    ["2000-01-01 00:00:01", "2024-01-02 10:00:00", "2024-01-03 10:00:00"],
   );
 });
 

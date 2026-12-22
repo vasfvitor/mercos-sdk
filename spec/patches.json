@@ -418,7 +418,8 @@
         "endereco_entrega.bairro",
         "endereco_entrega.cidade",
         "endereco_entrega.estado"
-      ]
+      ],
+      "/v1/nota_fiscal": ["pedido_id", "link_pdf"]
     },
     "reason": "The sandbox returned null in each of these on 2026-12-21. The pages declare a plain type and say nothing about null."
   },

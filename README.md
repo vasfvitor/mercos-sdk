@@ -140,11 +140,11 @@ As listagens do Mercos são incrementais. O cursor é `alterado_apos`, e o heade
 Para sincronizar de forma incremental, guarde a maior `ultima_alteracao` que você recebeu e
 passe-a em `changedAfter` na próxima execução.
 
-Sem `changedAfter`, o SDK pede tudo desde `2000-01-01 00:00:00`, a data que o Mercos documenta para
-a primeira carga. Com essa data exata, algumas rotas deixam de fora os registros excluídos. Em
-2026-12-21, `/v1/funil` e `/v2/nota_fiscal` deixavam, e produtos, clientes e categorias não. Para
-receber os excluídos também nessas rotas, passe `changedAfter: "2000-01-01 00:00:01"`. Nas outras,
-um registro excluído vem com `excluido: true`, então confira esse campo.
+Sem `changedAfter`, a lista traz tudo, inclusive os registros excluídos, que vêm com
+`excluido: true`. Confira esse campo. O SDK pede desde `2000-01-01 00:00:01`, um segundo depois da
+data que o Mercos mostra para a primeira carga. Com a data exata, `2000-01-01 00:00:00`, algumas rotas
+escondem os excluídos: em 2026-12-21, `/v1/funil`, `/v1/nota_fiscal` e `/v2/nota_fiscal` escondiam, e
+produtos, clientes e categorias não.
 
 `listPages` faz o mesmo percurso de `list` e entrega um array por requisição, já sem os
 repetidos. Serve para salvar o progresso a cada página.

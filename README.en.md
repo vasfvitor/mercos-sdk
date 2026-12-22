@@ -143,11 +143,11 @@ Mercos lists are incremental. The cursor is `alterado_apos`, and the
 For incremental sync, store the highest `ultima_alteracao` that you received and pass it as
 `changedAfter` on the next run.
 
-Without `changedAfter`, the SDK asks for everything since `2000-01-01 00:00:00`, the date that Mercos
-documents for the first load. With that exact date, some routes leave out the deleted records. On
-2026-12-21, `/v1/funil` and `/v2/nota_fiscal` did, and products, customers, and categories didn't. To
-get the deleted ones on those routes too, pass `changedAfter: "2000-01-01 00:00:01"`. On the others, a
-deleted record comes with `excluido: true`, so check that field.
+Without `changedAfter`, the list has everything, including the deleted records, which come with
+`excluido: true`. Check that field. The SDK asks from `2000-01-01 00:00:01`, one second after the date
+that Mercos shows for a first load. With the exact date, `2000-01-01 00:00:00`, some routes hide the
+deleted records: on 2026-12-21, `/v1/funil`, `/v1/nota_fiscal`, and `/v2/nota_fiscal` did, and
+products, customers, and categories didn't.
 
 `listPages` does the same walk as `list` and yields one array per request, with the repeats
 already dropped. Use it to save progress after each page.

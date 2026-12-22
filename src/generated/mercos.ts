@@ -14138,7 +14138,7 @@ export interface operations {
                          * @description Link do arquivo PDF.
                          * @example https://armazenamento.com/arquivo2.pdf/
                          */
-                        link_pdf?: string;
+                        link_pdf?: string | null;
                         /**
                          * @description Link do arquivo XML em base 64.
                          * @example https://armazenamento.com/arquivo2.xml/
@@ -14154,7 +14154,7 @@ export interface operations {
                          * @default 0
                          * @example 12
                          */
-                        pedido_id: number;
+                        pedido_id: number | null;
                         /**
                          * @description Série da nota fiscal. Ex: `"001"` (3 posições)
                          * @example 031
@@ -14344,7 +14344,7 @@ export interface operations {
                          * @description Link do arquivo PDF.
                          * @example https://armazenamento.com/arquivo2.pdf/
                          */
-                        link_pdf?: string;
+                        link_pdf?: string | null;
                         /**
                          * @description Link do arquivo XML em base 64.
                          * @example https://armazenamento.com/arquivo2.xml/
@@ -14360,7 +14360,7 @@ export interface operations {
                          * @default 0
                          * @example 12
                          */
-                        pedido_id: number;
+                        pedido_id: number | null;
                         /**
                          * @description Série da nota fiscal. Ex: `"001"` (3 posições)
                          * @example 031
